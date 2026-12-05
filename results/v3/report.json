@@ -1,0 +1,1801 @@
+{
+  "depth_margin_or": 0.85,
+  "designs": {
+    "grid": {
+      "n_items": 800,
+      "runs": 3,
+      "atom_filter": "v1",
+      "atom_set_sha256": "fbc512c2500a39af0907dce87df173d6f793f13219fbe1ba78cb19dabf8dd4a6",
+      "generator": "balanced_v3 v1",
+      "served_models": {},
+      "shortcut_check": {
+        "cells": 40,
+        "max_abs_deviation_from_half": 0.0,
+        "ok": true
+      },
+      "analysis": {
+        "depths": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sizes": [
+          14,
+          28,
+          56,
+          112
+        ],
+        "depth_margin_or": 0.85,
+        "models": {
+          "negation_blind": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 800,
+              "accuracy": 0.53,
+              "wilson_95": [
+                0.495,
+                0.564
+              ]
+            },
+            "by_cell": {
+              "d2:L014": {
+                "n": 40,
+                "accuracy": 0.525,
+                "wilson_95": [
+                  0.375,
+                  0.671
+                ]
+              },
+              "d2:L028": {
+                "n": 40,
+                "accuracy": 0.625,
+                "wilson_95": [
+                  0.47,
+                  0.758
+                ]
+              },
+              "d2:L056": {
+                "n": 40,
+                "accuracy": 0.45,
+                "wilson_95": [
+                  0.307,
+                  0.602
+                ]
+              },
+              "d2:L112": {
+                "n": 40,
+                "accuracy": 0.45,
+                "wilson_95": [
+                  0.307,
+                  0.602
+                ]
+              },
+              "d3:L014": {
+                "n": 40,
+                "accuracy": 0.6,
+                "wilson_95": [
+                  0.446,
+                  0.737
+                ]
+              },
+              "d3:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d3:L056": {
+                "n": 40,
+                "accuracy": 0.525,
+                "wilson_95": [
+                  0.375,
+                  0.671
+                ]
+              },
+              "d3:L112": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d4:L014": {
+                "n": 40,
+                "accuracy": 0.625,
+                "wilson_95": [
+                  0.47,
+                  0.758
+                ]
+              },
+              "d4:L028": {
+                "n": 40,
+                "accuracy": 0.525,
+                "wilson_95": [
+                  0.375,
+                  0.671
+                ]
+              },
+              "d4:L056": {
+                "n": 40,
+                "accuracy": 0.525,
+                "wilson_95": [
+                  0.375,
+                  0.671
+                ]
+              },
+              "d4:L112": {
+                "n": 40,
+                "accuracy": 0.475,
+                "wilson_95": [
+                  0.329,
+                  0.625
+                ]
+              },
+              "d5:L014": {
+                "n": 40,
+                "accuracy": 0.575,
+                "wilson_95": [
+                  0.422,
+                  0.715
+                ]
+              },
+              "d5:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d5:L056": {
+                "n": 40,
+                "accuracy": 0.525,
+                "wilson_95": [
+                  0.375,
+                  0.671
+                ]
+              },
+              "d5:L112": {
+                "n": 40,
+                "accuracy": 0.525,
+                "wilson_95": [
+                  0.375,
+                  0.671
+                ]
+              },
+              "d6:L014": {
+                "n": 40,
+                "accuracy": 0.6,
+                "wilson_95": [
+                  0.446,
+                  0.737
+                ]
+              },
+              "d6:L028": {
+                "n": 40,
+                "accuracy": 0.575,
+                "wilson_95": [
+                  0.422,
+                  0.715
+                ]
+              },
+              "d6:L056": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d6:L112": {
+                "n": 40,
+                "accuracy": 0.475,
+                "wilson_95": [
+                  0.329,
+                  0.625
+                ]
+              }
+            },
+            "by_operator_and_label": {
+              "and met": {
+                "n": 200,
+                "accuracy": 0.055,
+                "wilson_95": [
+                  0.031,
+                  0.096
+                ]
+              },
+              "and not met": {
+                "n": 200,
+                "accuracy": 0.985,
+                "wilson_95": [
+                  0.957,
+                  0.995
+                ]
+              },
+              "or met": {
+                "n": 200,
+                "accuracy": 0.23,
+                "wilson_95": [
+                  0.177,
+                  0.293
+                ]
+              },
+              "or not met": {
+                "n": 200,
+                "accuracy": 0.85,
+                "wilson_95": [
+                  0.794,
+                  0.893
+                ]
+              }
+            },
+            "regression": {
+              "estimable": true,
+              "n": 800,
+              "se_type": "cluster-robust (800 clusters)",
+              "terms": {
+                "depth": {
+                  "odds_ratio": 1.057,
+                  "or_ci95": [
+                    0.898,
+                    1.244
+                  ],
+                  "p": 0.5038
+                },
+                "log2 leaves": {
+                  "odds_ratio": 0.685,
+                  "or_ci95": [
+                    0.55,
+                    0.853
+                  ],
+                  "p": 0.0007
+                },
+                "depth x log2 leaves": {
+                  "odds_ratio": 1.008,
+                  "or_ci95": [
+                    0.87,
+                    1.167
+                  ],
+                  "p": 0.9198
+                },
+                "cell AND met": {
+                  "odds_ratio": 0.001,
+                  "or_ci95": [
+                    0.0,
+                    0.003
+                  ],
+                  "p": 0.0
+                },
+                "cell OR met": {
+                  "odds_ratio": 0.004,
+                  "or_ci95": [
+                    0.001,
+                    0.014
+                  ],
+                  "p": 0.0
+                },
+                "cell OR not met": {
+                  "odds_ratio": 0.084,
+                  "or_ci95": [
+                    0.025,
+                    0.289
+                  ],
+                  "p": 0.0001
+                }
+              }
+            },
+            "depth_equivalence": {
+              "margin": 0.1625,
+              "p_lower": 0.0043,
+              "p_upper": 0.099,
+              "p_tost": 0.099,
+              "ci": [
+                -0.0811369229346392,
+                0.192235753335468
+              ],
+              "ci_level": 0.9,
+              "equivalent": false,
+              "or_ci90": [
+                0.922,
+                1.212
+              ]
+            }
+          },
+          "operator_shortcut": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 800,
+              "accuracy": 0.5,
+              "wilson_95": [
+                0.465,
+                0.535
+              ]
+            },
+            "by_cell": {
+              "d2:L014": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d2:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d2:L056": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d2:L112": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d3:L014": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d3:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d3:L056": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d3:L112": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d4:L014": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d4:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d4:L056": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d4:L112": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d5:L014": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d5:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d5:L056": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d5:L112": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d6:L014": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d6:L028": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d6:L056": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "d6:L112": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              }
+            },
+            "by_operator_and_label": {
+              "and met": {
+                "n": 200,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.019
+                ]
+              },
+              "and not met": {
+                "n": 200,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.981,
+                  1.0
+                ]
+              },
+              "or met": {
+                "n": 200,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.981,
+                  1.0
+                ]
+              },
+              "or not met": {
+                "n": 200,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.019
+                ]
+              }
+            },
+            "regression": {
+              "estimable": false,
+              "reason": "singular matrix: a predictor is constant or a linear combination of others",
+              "n": 800
+            }
+          },
+          "rule_based": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 800,
+              "accuracy": 1.0,
+              "wilson_95": [
+                0.995,
+                1.0
+              ]
+            },
+            "by_cell": {
+              "d2:L014": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d2:L028": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d2:L056": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d2:L112": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d3:L014": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d3:L028": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d3:L056": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d3:L112": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d4:L014": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d4:L028": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d4:L056": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d4:L112": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d5:L014": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d5:L028": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d5:L056": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d5:L112": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d6:L014": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d6:L028": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d6:L056": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "d6:L112": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              }
+            },
+            "by_operator_and_label": {
+              "and met": {
+                "n": 200,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.981,
+                  1.0
+                ]
+              },
+              "and not met": {
+                "n": 200,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.981,
+                  1.0
+                ]
+              },
+              "or met": {
+                "n": 200,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.981,
+                  1.0
+                ]
+              },
+              "or not met": {
+                "n": 200,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.981,
+                  1.0
+                ]
+              }
+            },
+            "regression": {
+              "estimable": false,
+              "reason": "outcome is constant",
+              "n": 800
+            }
+          }
+        }
+      }
+    },
+    "flat": {
+      "n_items": 360,
+      "runs": 3,
+      "atom_filter": "v1",
+      "atom_set_sha256": "fbc512c2500a39af0907dce87df173d6f793f13219fbe1ba78cb19dabf8dd4a6",
+      "generator": "balanced_v3 v1",
+      "served_models": {},
+      "shortcut_check": {
+        "cells": 10,
+        "max_abs_deviation_from_half": 0.0,
+        "ok": true
+      },
+      "analysis": {
+        "sizes": [
+          7,
+          14,
+          28,
+          56,
+          112
+        ],
+        "models": {
+          "negation_blind": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 360,
+              "accuracy": 0.833,
+              "wilson_95": [
+                0.791,
+                0.868
+              ]
+            },
+            "by_size_operator_side": {
+              "and L007 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L007 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L014 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L014 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L028 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L028 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L056 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L056 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L112 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L112 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L007 settled": {
+                "n": 18,
+                "accuracy": 0.333,
+                "wilson_95": [
+                  0.163,
+                  0.563
+                ]
+              },
+              "or L007 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L014 settled": {
+                "n": 18,
+                "accuracy": 0.333,
+                "wilson_95": [
+                  0.163,
+                  0.563
+                ]
+              },
+              "or L014 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L028 settled": {
+                "n": 18,
+                "accuracy": 0.333,
+                "wilson_95": [
+                  0.163,
+                  0.563
+                ]
+              },
+              "or L028 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L056 settled": {
+                "n": 18,
+                "accuracy": 0.333,
+                "wilson_95": [
+                  0.163,
+                  0.563
+                ]
+              },
+              "or L056 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L112 settled": {
+                "n": 18,
+                "accuracy": 0.333,
+                "wilson_95": [
+                  0.163,
+                  0.563
+                ]
+              },
+              "or L112 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              }
+            },
+            "settled_by_k": {
+              "k=1": {
+                "n": 60,
+                "accuracy": 0.667,
+                "wilson_95": [
+                  0.541,
+                  0.773
+                ]
+              },
+              "k=2": {
+                "n": 60,
+                "accuracy": 0.667,
+                "wilson_95": [
+                  0.541,
+                  0.773
+                ]
+              },
+              "k=4": {
+                "n": 60,
+                "accuracy": 0.667,
+                "wilson_95": [
+                  0.541,
+                  0.773
+                ]
+              }
+            },
+            "settled_by_position": {
+              "start": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "middle": {
+                "n": 60,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.377,
+                  0.623
+                ]
+              },
+              "end": {
+                "n": 60,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.377,
+                  0.623
+                ]
+              }
+            },
+            "settled_regression": {
+              "estimable": false,
+              "reason": "singular matrix: a predictor is constant or a linear combination of others",
+              "n": 180
+            }
+          },
+          "operator_shortcut": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 360,
+              "accuracy": 0.5,
+              "wilson_95": [
+                0.449,
+                0.551
+              ]
+            },
+            "by_size_operator_side": {
+              "and L007 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L007 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "and L014 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L014 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "and L028 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L028 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "and L056 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L056 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "and L112 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L112 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "or L007 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L007 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "or L014 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L014 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "or L028 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L028 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "or L056 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L056 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              },
+              "or L112 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L112 all required": {
+                "n": 18,
+                "accuracy": 0.0,
+                "wilson_95": [
+                  0.0,
+                  0.176
+                ]
+              }
+            },
+            "settled_by_k": {
+              "k=1": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "k=2": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "k=4": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              }
+            },
+            "settled_by_position": {
+              "start": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "middle": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "end": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              }
+            },
+            "settled_regression": {
+              "estimable": false,
+              "reason": "outcome is constant",
+              "n": 180
+            }
+          },
+          "rule_based": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 360,
+              "accuracy": 1.0,
+              "wilson_95": [
+                0.989,
+                1.0
+              ]
+            },
+            "by_size_operator_side": {
+              "and L007 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L007 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L014 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L014 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L028 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L028 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L056 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L056 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L112 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "and L112 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L007 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L007 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L014 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L014 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L028 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L028 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L056 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L056 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L112 settled": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              },
+              "or L112 all required": {
+                "n": 18,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.824,
+                  1.0
+                ]
+              }
+            },
+            "settled_by_k": {
+              "k=1": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "k=2": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "k=4": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              }
+            },
+            "settled_by_position": {
+              "start": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "middle": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              },
+              "end": {
+                "n": 60,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.94,
+                  1.0
+                ]
+              }
+            },
+            "settled_regression": {
+              "estimable": false,
+              "reason": "outcome is constant",
+              "n": 180
+            }
+          }
+        }
+      }
+    },
+    "not_pairs": {
+      "n_items": 240,
+      "runs": 3,
+      "atom_filter": "v1",
+      "atom_set_sha256": "fbc512c2500a39af0907dce87df173d6f793f13219fbe1ba78cb19dabf8dd4a6",
+      "generator": "balanced_v3 v1",
+      "served_models": {},
+      "shortcut_check": {
+        "cells": 8,
+        "max_abs_deviation_from_half": 0.0,
+        "ok": true
+      },
+      "analysis": {
+        "sizes": [
+          14,
+          56
+        ],
+        "n_pairs": 80,
+        "models": {
+          "negation_blind": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 240,
+              "accuracy": 0.433,
+              "wilson_95": [
+                0.372,
+                0.497
+              ]
+            },
+            "by_version": {
+              "whole": {
+                "n": 80,
+                "accuracy": 0.438,
+                "wilson_95": [
+                  0.334,
+                  0.547
+                ]
+              },
+              "one_level": {
+                "n": 80,
+                "accuracy": 0.425,
+                "wilson_95": [
+                  0.323,
+                  0.534
+                ]
+              },
+              "to_atoms": {
+                "n": 80,
+                "accuracy": 0.438,
+                "wilson_95": [
+                  0.334,
+                  0.547
+                ]
+              }
+            },
+            "by_version_and_label": {
+              "whole met": {
+                "n": 40,
+                "accuracy": 0.025,
+                "wilson_95": [
+                  0.004,
+                  0.129
+                ]
+              },
+              "whole not met": {
+                "n": 40,
+                "accuracy": 0.85,
+                "wilson_95": [
+                  0.709,
+                  0.929
+                ]
+              },
+              "one_level met": {
+                "n": 40,
+                "accuracy": 0.15,
+                "wilson_95": [
+                  0.071,
+                  0.291
+                ]
+              },
+              "one_level not met": {
+                "n": 40,
+                "accuracy": 0.7,
+                "wilson_95": [
+                  0.546,
+                  0.819
+                ]
+              },
+              "to_atoms met": {
+                "n": 40,
+                "accuracy": 0.075,
+                "wilson_95": [
+                  0.026,
+                  0.199
+                ]
+              },
+              "to_atoms not met": {
+                "n": 40,
+                "accuracy": 0.8,
+                "wilson_95": [
+                  0.652,
+                  0.895
+                ]
+              }
+            },
+            "mcnemar_whole_vs_pushed": [
+              {
+                "replicate": 0,
+                "versus": "one_level",
+                "whole_right_other_wrong": 10,
+                "whole_wrong_other_right": 9,
+                "mcnemar_exact_p": 1.0
+              },
+              {
+                "replicate": 0,
+                "versus": "to_atoms",
+                "whole_right_other_wrong": 8,
+                "whole_wrong_other_right": 8,
+                "mcnemar_exact_p": 1.0
+              }
+            ]
+          },
+          "operator_shortcut": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 240,
+              "accuracy": 0.5,
+              "wilson_95": [
+                0.437,
+                0.563
+              ]
+            },
+            "by_version": {
+              "whole": {
+                "n": 80,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.393,
+                  0.607
+                ]
+              },
+              "one_level": {
+                "n": 80,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.393,
+                  0.607
+                ]
+              },
+              "to_atoms": {
+                "n": 80,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.393,
+                  0.607
+                ]
+              }
+            },
+            "by_version_and_label": {
+              "whole met": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "whole not met": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "one_level met": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "one_level not met": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "to_atoms met": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              },
+              "to_atoms not met": {
+                "n": 40,
+                "accuracy": 0.5,
+                "wilson_95": [
+                  0.352,
+                  0.648
+                ]
+              }
+            },
+            "mcnemar_whole_vs_pushed": [
+              {
+                "replicate": 0,
+                "versus": "one_level",
+                "whole_right_other_wrong": 0,
+                "whole_wrong_other_right": 0,
+                "mcnemar_exact_p": 1.0
+              },
+              {
+                "replicate": 0,
+                "versus": "to_atoms",
+                "whole_right_other_wrong": 0,
+                "whole_wrong_other_right": 0,
+                "mcnemar_exact_p": 1.0
+              }
+            ]
+          },
+          "rule_based": {
+            "replicates": [
+              0
+            ],
+            "overall": {
+              "n": 240,
+              "accuracy": 1.0,
+              "wilson_95": [
+                0.984,
+                1.0
+              ]
+            },
+            "by_version": {
+              "whole": {
+                "n": 80,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.954,
+                  1.0
+                ]
+              },
+              "one_level": {
+                "n": 80,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.954,
+                  1.0
+                ]
+              },
+              "to_atoms": {
+                "n": 80,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.954,
+                  1.0
+                ]
+              }
+            },
+            "by_version_and_label": {
+              "whole met": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "whole not met": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "one_level met": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "one_level not met": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "to_atoms met": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              },
+              "to_atoms not met": {
+                "n": 40,
+                "accuracy": 1.0,
+                "wilson_95": [
+                  0.912,
+                  1.0
+                ]
+              }
+            },
+            "mcnemar_whole_vs_pushed": [
+              {
+                "replicate": 0,
+                "versus": "one_level",
+                "whole_right_other_wrong": 0,
+                "whole_wrong_other_right": 0,
+                "mcnemar_exact_p": 1.0
+              },
+              {
+                "replicate": 0,
+                "versus": "to_atoms",
+                "whole_right_other_wrong": 0,
+                "whole_wrong_other_right": 0,
+                "mcnemar_exact_p": 1.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

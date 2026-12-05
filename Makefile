@@ -13,7 +13,7 @@ else
 VENV_PY = .venv/bin/python
 endif
 
-.PHONY: help setup check data run-offline run-llm paper supplement verify verify-paper annotate-export annotate-report finish release clean revision run-size-matched run-size-sweep
+.PHONY: help setup check data run-offline run-llm paper supplement verify verify-paper annotate-export annotate-report finish release clean revision run-size-matched run-size-sweep v3-items v3-offline run-v3 v3-report chia-sizes released-checks
 
 help:
 	@echo "CriteriaLogic — make targets (in the order you need them)"
@@ -34,6 +34,14 @@ help:
 	@echo "  run-size-matched size-matched set on gpt-4o-mini, prompt v2   <- needs a key"
 	@echo "  run-size-sweep   fixed-depth size sweep on gpt-4o-mini, prompt v2   <- needs a key"
 	@echo "  release          pre-release gate: clean tree, tests, verify, no placeholders"
+	@echo ""
+	@echo "  v3 designs (docs/V3_DESIGN.md): labels balanced within each root operator"
+	@echo "  v3-items         build the grid, flat and NOT-pair item sets (deterministic, no key)"
+	@echo "  v3-offline       oracle, negation-blind and operator-rule runs on every v3 design (no key)"
+	@echo "  run-v3           MODEL= V3_LLM= V3_PROMPT= V3_REPS= V3_ARGS=   <- needs a key"
+	@echo "  v3-report        analyse every v3 result file -> results/v3/report.md"
+	@echo "  chia-sizes       CHIA=path/to/chia_with_scope.zip -> results/chia_sizes.md"
+	@echo "  released-checks  operator rule, outer NOT, currency and fragments on the released sets"
 
 setup:
 	$(PY) -m venv .venv
@@ -114,3 +122,35 @@ run-size-matched:
 
 run-size-sweep:
 	$(PY) scripts/run_size_sweep.py --model $(MODEL)
+
+# --- v3 designs: labels balanced within each root operator (docs/V3_DESIGN.md) ---------
+V3_LLM ?= gpt-4o-mini
+V3_PROMPT ?= 3
+V3_REPS ?= 2
+V3_ARGS ?=
+
+v3-items:
+	$(PY) scripts/run_v3.py --build-only
+
+v3-offline:
+	$(PY) scripts/run_v3.py
+
+# Requires the key for the chosen adapter. Examples:
+#   make run-v3 MODEL=openai V3_LLM=gpt-4o-mini
+#   make run-v3 MODEL=openai V3_LLM=gpt-4o-mini V3_PROMPT=3-cot
+#   make run-v3 MODEL=openai V3_LLM=o4-mini V3_ARGS="--reasoning-effort medium"
+#   make run-v3 MODEL=openrouter V3_LLM=meta-llama/llama-3.3-70b-instruct
+#   make run-v3 MODEL=openai_per_condition V3_LLM=gpt-4o-mini
+run-v3:
+	$(PY) scripts/run_v3.py --model $(MODEL) --llm-model $(V3_LLM) --prompt-version $(V3_PROMPT) \
+	  --replicates $(V3_REPS) $(V3_ARGS)
+
+v3-report:
+	$(PY) scripts/v3_report.py
+
+chia-sizes:
+	@test -n "$(CHIA)" || (echo "Set CHIA=path/to/chia_with_scope.zip (https://doi.org/10.6084/m9.figshare.11855817)" && exit 1)
+	$(PY) scripts/chia_sizes.py --chia $(CHIA) $(if $(wildcard results/v3/report.json),--v3-report results/v3/report.json,)
+
+released-checks:
+	$(PY) scripts/released_set_checks.py

@@ -410,7 +410,7 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
 
 ## 21. "Present, not currently active" is rendered for facts the oracle counts as met
 
-- **Status:** open — mitigated, not removed
+- **Status:** open for the released sets — mitigated, not removed; removed in the v3 designs (entry 31)
 - **Location:** `criterialogic/data/synthetic.py::_sample_fact_for_atom` (sets `current` only
   for atoms with a `current` qualifier); `criterialogic/models/llm_api.py::render_patient` (v2
   states currency for every present finding); `criterialogic/oracle.py` (an untimed atom is met
@@ -525,3 +525,62 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
   (`results/size_checks.md`: 1,000 of 1,000 simulated replicates detect the original
   effect; size-only predictions 0.716, 0.650, 0.578, 0.503 and 0.427), and S3 includes
   them. Version 0.3.1; the Zenodo DOIs are in `CITATION.cff` and the README.
+
+## 28. The balanced designs' labels can be read off the root operator
+
+- **Status:** resolved-in-code for the v3 designs — **the author decides the wording**; the
+  released sets are unchanged
+- **Location:** `criterialogic/tasks/size_matched.py::_fill_level` (fills a half-met quota
+  from independently sampled facts); `criterialogic/models/naive.py::OperatorShortcutModel`;
+  `scripts/released_set_checks.py`
+- **Problem.** The label is balanced overall but not within the root operator: a large AND
+  is rarely met by chance and a large OR usually is. A rule that never reads the patient
+  (AND means "not met", OR means "met", flipped under a root NOT) scores 0.770, 0.700,
+  0.840, 0.950 and 0.970 on the size sweep at 7-112 leaves, against 0.700, 0.670, 0.580,
+  0.580 and 0.530 for gpt-4o-mini, and 0.910, 0.720, 0.710, 0.700 and 0.750 on the
+  size-matched set at depths 2-6, against 0.720, 0.710, 0.650, 0.660 and 0.700
+  (`results/released_set_checks.md`). The rule beats the model at every level of both sets.
+- **Resolution in code.** `criterialogic/tasks/balanced.py` chooses the label first and
+  balances it within every (root operator, label) cell; the rule scores exactly 0.5 in every
+  cell, and `scripts/v3_report.py` checks this on every run.
+
+## 29. Some atoms are sentence fragments
+
+- **Status:** resolved-in-code for the v3 designs; the released sets are unchanged
+- **Location:** `criterialogic/data/loaders/ctgov.py` (pattern extraction);
+  `criterialogic/data/atom_filters.py::FRAGMENTS`, `::TOO_GENERIC`
+- **Problem.** 30 of the pool's 369 distinct entity texts are pieces of sentences ("well",
+  "following agents", "by a board-certified dermatologist") and 6 are too generic to judge
+  ("treatment", "drugs"). 326 of the 500 size-matched items and 397 of the 500 size-sweep
+  items contain at least one (`results/released_set_checks.md`).
+- **Resolution in code.** The v3 generators drop all 36, listed by hand with a reason each.
+  A test fails if a rebuilt pool contains a fragment-like text nobody has decided on.
+
+## 30. The missing-fact rule was described wrongly
+
+- **Status:** resolved-in-code (docstring and prompt v3) — **the author decides the
+  manuscript wording**
+- **Location:** `criterialogic/oracle.py` (module docstring, `_eval_atom`, `is_met`);
+  `criterialogic/models/llm_api.py::_SYSTEM_V2`, `::_SYSTEM_V3`
+- **Problem.** The oracle reads an unlisted condition as absent (false), an unlisted
+  measurement as unknown, and an expression still unknown at the top as not met. The
+  docstring said that any leaf without a fact is unknown and that unknown is never treated
+  as not met; the manuscript describes a missing fact as unknown. Prompt v2 asks for "the value the criterion
+  implies for an undocumented finding", which can be read leaf by leaf; under a NOT that
+  reading can give the opposite label to the oracle.
+- **Resolution in code.** The docstring describes the behaviour, which is unchanged. Prompt v3
+  states the rule as the oracle applies it, and the v3 generators never leave a measurement
+  unlisted, so no v3 label depends on it.
+
+## 31. Currency is recorded only where an atom asks about it (v3)
+
+- **Status:** resolved-in-code for the v3 designs (see entry 21 for the released sets)
+- **Location:** `criterialogic/tasks/balanced.py::fact_for_atom`;
+  `criterialogic/models/llm_api.py::_render_patient_v3`; `criterialogic/oracle.py::Fact.current`
+- **Problem.** Renderer v2 writes "not currently active" for 14,263 of the size sweep's
+  14,756 present findings and 4,480 of the size-matched set's 4,640; 10,091 and 3,114 of
+  those sit on atoms with no time limit, which the oracle counts as met
+  (`results/released_set_checks.md`).
+- **Resolution in code.** `Fact.current` may be `None` (not recorded). The v3 generators record
+  currency only for atoms with a `current` qualifier, renderer v3 prints it only when it is
+  recorded, and it words a recency as a duration for duration constraints.

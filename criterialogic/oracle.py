@@ -5,9 +5,25 @@ criterion's logical expression is satisfied. It serves two roles:
    perfect system should produce).
 2. The engine behind the **rule-based baseline** (the deterministic floor of
    the baseline ladder), which evaluates an already-structured form.
-Three-valued logic is used: a leaf whose fact is absent evaluates to ``None``
-(*unknown*). ``None`` propagates through AND/OR with Kleene semantics so that
-"unknown" is never silently treated as "not met".
+How a leaf is decided when the record says nothing about it:
+
+* An **unlisted condition** (no fact for the entity, and the atom has no numeric
+  threshold) is *false*: the record is read closed-world, as "not present".
+* A fact recorded as **absent / negative** is *false*.
+* An **unlisted measurement** (no fact for an entity whose atom has a numeric threshold)
+  is *unknown* (``None``), and so is a windowed temporal atom whose fact has no recency.
+
+Unknown propagates through AND/OR/NOT with Kleene's strong three-valued semantics, so an
+unknown leaf only matters where it can change the outcome. :func:`is_met` then resolves
+an expression that is still unknown at the top to *not met* (``unknown_is_met=False``).
+In words: a criterion counts as met only if the record shows that it is met.
+
+Earlier versions of this docstring said that any leaf with no fact is unknown and that
+unknown is never treated as not met. The first holds only for measurements, and the
+second describes :func:`evaluate`, not :func:`is_met`; the manuscript describes a missing
+fact as unknown. The behaviour has not changed, only the description. Prompt v3 states this rule to the model
+(see :mod:`criterialogic.models.llm_api`), and the v3 generators never leave a
+measurement unlisted, so no v3 gold label depends on it.
 """
 from __future__ import annotations
 
@@ -33,7 +49,12 @@ class Fact(BaseModel):
     present: bool = True
     value: float | None = None  # measured value for measurement/observation/person entities
     days_ago: float | None = None  # recency of the most recent occurrence, relative to anchor
-    current: bool = False  # is the state ongoing/active at the anchor
+    #: Is the state ongoing/active at the anchor. ``None`` means currency was not recorded;
+    #: a CURRENT-scoped atom then evaluates to unknown. The released sets always store a
+    #: bool (default False). The v3 generators record currency only for entities whose
+    #: atom asks about current status, so the prompt never says "not currently active"
+    #: about a finding the criterion places no time limit on.
+    current: bool | None = False
 class PatientFacts(BaseModel):
     """A synthetic (or harmonized) structured patient record: entity text -> Fact."""
     record_id: str
@@ -114,6 +135,23 @@ def evaluate(expr: Expression, facts: PatientFacts) -> bool | None:
         vals = [evaluate(op, facts) for op in expr.operands]
         return _and(vals) if expr.operator is BoolOp.AND else _or(vals)
     raise TypeError(f"Unknown expression node: {type(expr)!r}")
+def evaluate_leaves(expr: Expression, leaf_value) -> bool | None:
+    """Kleene evaluation with each atom's value supplied by ``leaf_value(atom)``.
+
+    The per-condition adapter uses this: a model judges each atom on its own, and the
+    AND/OR/NOT structure is applied here, with the same connectives as :func:`evaluate`.
+    """
+    if isinstance(expr, Atom):
+        return leaf_value(expr)
+    if isinstance(expr, Not):
+        inner = evaluate_leaves(expr.operand, leaf_value)
+        return None if inner is None else (not inner)
+    if isinstance(expr, BooleanGroup):
+        vals = [evaluate_leaves(op, leaf_value) for op in expr.operands]
+        return _and(vals) if expr.operator is BoolOp.AND else _or(vals)
+    raise TypeError(f"Unknown expression node: {type(expr)!r}")
+
+
 def is_met(form: LogicalForm, facts: PatientFacts, unknown_is_met: bool = False) -> bool:
     """Collapse three-valued evaluation to a met/not-met decision.
     Polarity is preserved upstream; this returns truth of the *expression*.

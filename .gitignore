@@ -54,6 +54,30 @@ results/missing/*
 !results/missing/selective_accuracy_corrected.json
 !results/missing/suspect_items.json
 !results/missing/SUSPECT_ITEMS.md
+# v3 designs: the item sets and every per-run result file are tracked, like the v0.3 runs.
+!data/processed/v3/
+data/processed/v3/*
+!data/processed/v3/*.json
+!results/v3/
+results/v3/*
+!results/v3/report.md
+!results/v3/report.json
+!results/v3/grid/
+!results/v3/flat/
+!results/v3/not_pairs/
+results/v3/grid/*
+results/v3/flat/*
+results/v3/not_pairs/*
+!results/v3/grid/*.json
+!results/v3/flat/*.json
+!results/v3/not_pairs/*.json
+!results/released_set_checks.json
+!results/released_set_checks.md
+!results/chia_sizes.json
+!results/chia_sizes.md
+!results/chia_sizes.png
+# Third-party corpora (e.g. Chia) are downloaded here and never committed.
+data/external/
 *.pyc
 __pycache__/
 *.egg-info/
