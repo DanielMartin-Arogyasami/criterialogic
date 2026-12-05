@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from criterialogic.eval.report import render_report
@@ -67,15 +68,20 @@ def main() -> None:
     for name in names:
         kwargs = {"model": args.llm_model, "prompt_version": "2"} if name in LLM_MODELS else {}
         model = REGISTRY[name](**kwargs)
+        # The released runs keep their file names; any other LLM gets its model ID in
+        # the name, so a second OpenRouter or Together model cannot overwrite the first.
+        tag = name
+        if name in LLM_MODELS and args.llm_model != "gpt-4o-mini":
+            tag = f"{name}__" + re.sub(r"[^A-Za-z0-9._-]+", "_", args.llm_model).strip("_")
         res = run_task(model, items, seed=args.seed)
-        out = outdir / f"compositional__{name}.json"
+        out = outdir / f"compositional__{tag}.json"
         out.write_text(json.dumps(res, indent=2, default=str), encoding="utf-8", newline="\n")
-        (outdir / f"report__{name}.md").write_text(render_report([res]), encoding="utf-8", newline="\n")
+        (outdir / f"report__{tag}.md").write_text(render_report([res]), encoding="utf-8", newline="\n")
         s = analyse_by_size(f"Fixed-depth size sweep: {name}", str(items_path), str(out), args.n_permutations)
         sets.append(s)
-        (outdir / f"structure__{name}.json").write_text(json.dumps(s, indent=2), encoding="utf-8", newline="\n")
-        (outdir / f"structure__{name}.md").write_text(to_markdown_by_size([s]), encoding="utf-8", newline="\n")
-        print(f"[wrote] {out}, report__{name}.md, structure__{name}.json/.md")
+        (outdir / f"structure__{tag}.json").write_text(json.dumps(s, indent=2), encoding="utf-8", newline="\n")
+        (outdir / f"structure__{tag}.md").write_text(to_markdown_by_size([s]), encoding="utf-8", newline="\n")
+        print(f"[wrote] {out}, report__{tag}.md, structure__{tag}.json/.md")
 
     print("\n" + to_markdown_by_size(sets))
 

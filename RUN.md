@@ -175,3 +175,30 @@ python scripts/size_checks.py
 
 `make revision` runs the offline steps; `make run-size-matched` and `make run-size-sweep` run the LLM steps.
 How to check the Arm 1 verdicts: `annotation/ARM1_VERIFICATION.md`.
+
+## 9. v3 designs: labels balanced within each root operator
+
+What changed and why: `docs/V3_DESIGN.md`. The released sets above are untouched.
+
+```bash
+# why v3: the operator rule, the outer NOT, currency and fragments on the released sets
+python scripts/released_set_checks.py                  # -> results/released_set_checks.md
+
+# build the three item sets (deterministic), then the offline check (no key)
+python scripts/run_v3.py --build-only                  # -> data/processed/v3/{grid,flat,not_pairs}.json
+python scripts/run_v3.py                               # oracle, negation-blind, operator rule
+
+# real runs; two replicates each; result files are named by adapter, model, prompt and replicate
+python scripts/run_v3.py --model openai --llm-model gpt-4o-mini --replicates 2
+python scripts/run_v3.py --model openai --llm-model gpt-4o-mini --prompt-version 3-cot --replicates 2
+python scripts/run_v3.py --model openai_per_condition --llm-model gpt-4o-mini --replicates 2
+python scripts/run_v3.py --model openai --llm-model <reasoning model> --reasoning-effort medium --replicates 2
+python scripts/run_v3.py --model openrouter --llm-model <open-weight model ID> --replicates 2
+
+# the analysis, and real criterion sizes from Chia (download it first; see docs/V3_DESIGN.md)
+python scripts/v3_report.py                            # -> results/v3/report.md
+python scripts/chia_sizes.py --chia data/external/chia_with_scope.zip --v3-report results/v3/report.json
+```
+
+`make v3-items`, `make v3-offline`, `make run-v3 MODEL=... V3_LLM=...`, `make v3-report` and
+`make chia-sizes CHIA=...` do the same.

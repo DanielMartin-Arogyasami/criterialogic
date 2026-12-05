@@ -17,8 +17,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-llm = ["openai>=1.40"]
+llm = ["openai>=1.58"]  # 1.58 added reasoning_effort
 dev = ["pytest>=8", "ruff>=0.5"]
+plot = ["matplotlib>=3.7"]
 
 [project.scripts]
 criterialogic-eval = "criterialogic.cli:main"

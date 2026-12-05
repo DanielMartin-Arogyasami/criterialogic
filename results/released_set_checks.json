@@ -1,0 +1,89 @@
+{
+  "generated_by": "scripts/released_set_checks.py",
+  "size-matched": {
+    "by": "depth",
+    "operator_rule_vs_model": {
+      "2": {
+        "operator_rule": 0.91,
+        "gpt_4o_mini": 0.72,
+        "n": 100
+      },
+      "3": {
+        "operator_rule": 0.72,
+        "gpt_4o_mini": 0.71,
+        "n": 100
+      },
+      "4": {
+        "operator_rule": 0.71,
+        "gpt_4o_mini": 0.65,
+        "n": 100
+      },
+      "5": {
+        "operator_rule": 0.7,
+        "gpt_4o_mini": 0.66,
+        "n": 100
+      },
+      "6": {
+        "operator_rule": 0.75,
+        "gpt_4o_mini": 0.7,
+        "n": 100
+      }
+    },
+    "operator_rule_overall": 0.758,
+    "outer_not_inner_true": {
+      "n": 46,
+      "wrong": 43,
+      "rationale_mentions_exclusion": 37
+    },
+    "currency": {
+      "present_findings": 4640,
+      "rendered_not_currently_active": 4480,
+      "of_which_on_untimed_atoms": 3114
+    },
+    "items_with_excluded_atoms": 326,
+    "n_items": 500
+  },
+  "size sweep": {
+    "by": "n_leaves",
+    "operator_rule_vs_model": {
+      "7": {
+        "operator_rule": 0.77,
+        "gpt_4o_mini": 0.7,
+        "n": 100
+      },
+      "14": {
+        "operator_rule": 0.7,
+        "gpt_4o_mini": 0.67,
+        "n": 100
+      },
+      "28": {
+        "operator_rule": 0.84,
+        "gpt_4o_mini": 0.58,
+        "n": 100
+      },
+      "56": {
+        "operator_rule": 0.95,
+        "gpt_4o_mini": 0.58,
+        "n": 100
+      },
+      "112": {
+        "operator_rule": 0.97,
+        "gpt_4o_mini": 0.53,
+        "n": 100
+      }
+    },
+    "operator_rule_overall": 0.846,
+    "outer_not_inner_true": {
+      "n": 46,
+      "wrong": 45,
+      "rationale_mentions_exclusion": 45
+    },
+    "currency": {
+      "present_findings": 14756,
+      "rendered_not_currently_active": 14263,
+      "of_which_on_untimed_atoms": 10091
+    },
+    "items_with_excluded_atoms": 397,
+    "n_items": 500
+  }
+}

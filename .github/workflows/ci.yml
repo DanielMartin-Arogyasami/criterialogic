@@ -17,5 +17,8 @@ jobs:
       - run: pytest -q
       - run: python scripts/preflight.py   # environment + data + both arms, no network or key
       - run: python scripts/run_eval.py --limit 40 --n-per-depth 8 --max-depth 3 --outdir /tmp/ci-smoke
+      # v3 designs at a small size: generation, the offline runs and the analysis end to end.
+      - run: python scripts/run_v3.py --n-per-cell 4 --n-per-combo 1 --items-dir /tmp/v3-items --outdir /tmp/v3-results
+      - run: python scripts/v3_report.py --items-dir /tmp/v3-items --results-dir /tmp/v3-results --out /tmp/v3-results/report
       # The committed numbers extract must match the released artifacts. This is the gate.
       - run: python scripts/collect_paper_data.py --verify

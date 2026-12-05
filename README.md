@@ -94,6 +94,24 @@ and a parameter change invalidates the cache rather than silently reusing it.
 The offline analyses that go with these runs (per-depth structure, the Arm 1 re-score) are
 in `RUN.md` §8; `make revision` runs them.
 
+## v3 designs (in progress)
+
+The size-matched set and the size sweep balance the label overall but not within the
+root operator, so a rule that reads only the operator (AND means "not met", OR means
+"met") scores up to 0.97 on them. The v3 designs choose the label first and balance it
+within every (root operator, label) cell, drop 36 fragment or too-generic atoms, record
+currency only where a criterion asks about it, and come with prompt v3, a step-by-step
+variant, a per-condition adapter that applies the logic in code, replicate runs, and the
+dated model recorded for every call. Three designs: a depth × size grid, a flat
+AND/OR test of how many conditions fail and where, and a whole-criterion NOT in three
+equivalent forms. See [`docs/V3_DESIGN.md`](docs/V3_DESIGN.md).
+
+```bash
+make v3-items && make v3-offline                  # no key
+make run-v3 MODEL=openai V3_LLM=gpt-4o-mini       # two replicates by default
+make v3-report                                    # results/v3/report.md
+```
+
 ## Leaderboard
 
 Updated by hand. There is no hosted site, no automatic scoring, and no UI — see
@@ -120,6 +138,12 @@ Depth 3 throughout; the columns are the number of conditions, with groups and NO
 the same ratio; half the items met at every size. Odds ratio per doubling 0.833
 [0.732, 0.948], likelihood-ratio p = 0.0052; permutation p for a decline 0.0024. Details:
 [`results/size_sweep/structure__openai.md`](results/size_sweep/structure__openai.md).
+
+> **Caveat on both tables above.** In these two sets the label is balanced overall but not
+> within the root operator. A rule that never reads the patient (AND means "not met", OR
+> means "met", flipped under a root NOT) scores 0.77, 0.70, 0.84, 0.95 and 0.97 on the size
+> sweep and 0.91, 0.72, 0.71, 0.70 and 0.75 on the size-matched set, above gpt-4o-mini at
+> every level of both (`make released-checks`). The v3 designs (`docs/V3_DESIGN.md`) remove this.
 
 ### Arm 2 — the original sets, in which depth and size vary together
 

@@ -75,7 +75,9 @@ def currency_ambiguous_leaves(expr: Expression, facts: PatientFacts) -> int:
     n = 0
     for a in leaf_atoms(expr):
         f = facts.get(a.entity.text)
-        if a.temporal is None and f is not None and f.present and not f.current:
+        # ``is False``, not ``not``: v3 items leave currency unrecorded (None) where no
+        # atom asks about it, and an unrecorded currency is not rendered at all.
+        if a.temporal is None and f is not None and f.present and f.current is False:
             n += 1
     return n
 
