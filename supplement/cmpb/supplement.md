@@ -490,7 +490,7 @@ Time windows that the patient met were judged not met in 2,527 of 5,016 cases (5
 
 ## S4. Prompts
 
-The prompts are defined in `criterialogic/models/llm_api.py`; the patient renderer is renderer v3. Each call sends one system message and one user message. Prompt 3 and the step-by-step prompt share the user message and differ only in the system message; the per-condition prompt lists the conditions without the logical structure. The adapter requests JSON output (`response_format` of type `json_object`) and temperature 0, and sets the reasoning effort where the model has one; it sets no limit on output length.
+The prompts are defined in `criterialogic/models/llm_api.py` (patient renderer v3). Prompt 3 and the step-by-step prompt share the user message; the per-condition prompt lists the conditions without the logical structure. The adapter requests JSON output (`response_format` of type `json_object`) and temperature 0, sets the reasoning effort where the model has one, and sets no limit on output length. The example item is `grid:d2:L014:000`: depth 2, 14 conditions, gold label "met".
 
 ### S4.1 System message, prompt 3
 
@@ -548,7 +548,7 @@ How to read the patient findings:
 Respond with ONLY a JSON object: {"conditions": [{"id": <number>, "holds": <true|false|null>, "confidence": <0.0-1.0>}, ...]}, with one entry for every condition, in order. confidence is your calibrated probability that your answer for that condition is correct.
 ```
 
-### S4.4 User message for one grid item (`grid:d2:L014:000`: depth 2, 14 conditions), prompt 3 and step by step
+### S4.4 User message, prompt 3 and step by step
 
 ```
 CRITERION:
@@ -610,8 +610,6 @@ PATIENT FINDINGS (a finding that is not listed is absent):
 
 For each numbered condition, does it hold for this patient?
 ```
-
-The gold label of this item is "met".
 
 ## S5. Real-criteria arm: mapped registry criteria, their verification, and gpt-4o-mini's accuracy
 
@@ -1058,9 +1056,9 @@ licence-restricted component.
   240 items); see `docs/V3_DESIGN.md` and `data/processed/v3/`. They drop 36 fragment or
   too-generic atoms and use at most one atom per entity in an item. Released with two runs
   each of six setups of three OpenAI models (gpt-4o-mini with three prompts, gpt-6-luna
-  with reasoning off and high, gpt-6.2-sol), every per-item answer with the dated model and
-  token use of each call (`results/v3/`), and the numbers and figures of the paper
-  (`results/cmpb/`).
+  with reasoning off and high, gpt-6.2-sol), every per-item answer with the model identifier
+  that the API returned and the token use of each call (`results/v3/`), and the numbers
+  and figures of the paper (`results/cmpb/`).
 
 The committed snapshot: 300 studies, frame recorded field by field in
 `data/ctgov_cache/MANIFEST.json`, fetched 2026-08-29, atoms from trials first posted

@@ -101,8 +101,8 @@ root operator, so a rule that reads only the operator (AND means "not met", OR m
 "met") scores up to 0.97 on them. The v3 designs choose the label first and balance it
 within every (root operator, label) cell, drop 36 fragment or too-generic atoms, record
 currency only where a criterion asks about it, and come with prompt v3, a step-by-step
-variant, a per-condition adapter that applies the logic in code, replicate runs, and the
-dated model recorded for every call. Three designs: a depth × size grid, a flat
+variant, a per-condition adapter that applies the logic in code, replicate runs, and a
+record of the model identifier that the API returned for every call. Three designs: a depth × size grid, a flat
 AND/OR test of how many conditions fail and where, and a whole-criterion NOT in three
 equivalent forms. See [`docs/V3_DESIGN.md`](docs/V3_DESIGN.md).
 

@@ -518,18 +518,17 @@ def s4() -> str:
     _, user = OpenAILLMModel._build_prompt(SimpleNamespace(prompt_version="3"), item)
     _, user_pc = PerConditionMixin._build_prompt(SimpleNamespace(), item)
     s = ["## S4. Prompts", "",
-         "The prompts are defined in `criterialogic/models/llm_api.py`; the patient renderer is renderer v3. Each "
-         "call sends one system message and one user message. Prompt 3 and the step-by-step prompt share the user "
-         "message and differ only in the system message; the per-condition prompt lists the conditions without the "
+         "The prompts are defined in `criterialogic/models/llm_api.py` (patient renderer v3). Prompt 3 and the "
+         "step-by-step prompt share the user message; the per-condition prompt lists the conditions without the "
          "logical structure. The adapter requests JSON output (`response_format` of type `json_object`) and "
-         "temperature 0, and sets the reasoning effort where the model has one; it sets no limit on output length.", "",
+         "temperature 0, sets the reasoning effort where the model has one, and sets no limit on output length. "
+         f"The example item is `{EXAMPLE_ITEM}`: depth 2, 14 conditions, gold label "
+         f"\"{'met' if item.gold else 'not met'}\".", "",
          "### S4.1 System message, prompt 3", "", code(system_prompt("3")),
          "### S4.2 System message, step by step", "", code(system_prompt("3-cot")),
          "### S4.3 System message, per condition", "", code(system_prompt("3-pc")),
-         f"### S4.4 User message for one grid item (`{EXAMPLE_ITEM}`: depth 2, 14 conditions), prompt 3 and step by step",
-         "", code(user),
-         "### S4.5 User message for the same item, per condition", "", code(user_pc),
-         f"The gold label of this item is \"{'met' if item.gold else 'not met'}\".", ""]
+         "### S4.4 User message, prompt 3 and step by step", "", code(user),
+         "### S4.5 User message for the same item, per condition", "", code(user_pc)]
     return "\n".join(s)
 
 

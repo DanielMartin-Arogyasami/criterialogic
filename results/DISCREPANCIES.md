@@ -660,3 +660,17 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
   conditions printed 0.909; 131 of 144 is 0.910).
 - **Resolution in code.** Accuracy at a size is pooled from the cells' counts and rounded half
   up, as in `results/cmpb/numbers.json`. The Chia shares are unchanged.
+
+## 38. "Dated model" where the API returned an undated name
+
+- **Status:** documented (0.4.1)
+- **Location:** `docs/V3_DESIGN.md`, `scripts/run_v3.py` and comments in
+  `criterialogic/models/llm_api.py`; corrected in `README.md` and `DATASHEET.md`
+- **Problem.** These files say that each v3 result file records the dated model that
+  answered each call. What the adapter records is the model identifier that the API
+  returned. For gpt-4o-mini that is the dated snapshot `gpt-4o-mini-2024-07-18`; for
+  gpt-6-luna and gpt-6.2-sol the API returned the undated names `gpt-6-luna` and
+  `gpt-6.2-sol`, so those runs do not pin a dated model.
+- **Resolution.** `README.md` and `DATASHEET.md` now say "the model identifier that the API
+  returned", and Table S3.1 of the CMPB supplement lists it for each setup. The design
+  document, the runner and the adapter are left as committed before the runs (57eab29).
