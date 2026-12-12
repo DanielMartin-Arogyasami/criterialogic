@@ -76,6 +76,13 @@ results/v3/not_pairs/*
 !results/chia_sizes.json
 !results/chia_sizes.md
 !results/chia_sizes.png
+# The CMPB paper: its numbers (scripts/cmpb_numbers.py) and figures (scripts/cmpb_figures.py).
+!results/cmpb/
+results/cmpb/*
+!results/cmpb/numbers.json
+!results/cmpb/numbers.md
+!results/cmpb/figure1_sizes_accuracy.png
+!results/cmpb/figure2_depth_by_size.png
 # Third-party corpora (e.g. Chia) are downloaded here and never committed.
 data/external/
 *.pyc

@@ -1,6 +1,6 @@
 # Datasheet for CriteriaLogic
 
-Following *Datasheets for Datasets* (Gebru et al., 2021). Covers release 0.3.1.
+Following *Datasheets for Datasets* (Gebru et al., 2021). Covers release 0.4.0.
 
 ## Motivation
 
@@ -40,6 +40,17 @@ licence-restricted component.
   while depth varies, and the **fixed-depth size sweep** (`scripts/run_size_sweep.py`) holds
   depth at 3 while the number of leaves doubles from 7 to 112, with the gold label half met
   at every size.
+- **v3 designs (release 0.4.0).** Three further sets choose each item's label first and
+  balance it within every (root operator, label) cell, so a rule that reads only the
+  operator scores 0.5: a **grid** crossing depth 2–6 with 14, 28, 56 and 112 conditions
+  (40 items per cell, 800 items), a **flat** design (one AND or OR over 7–112 conditions,
+  360 items) and **NOT pairs** (a whole-criterion NOT in three logically equivalent forms,
+  240 items); see `docs/V3_DESIGN.md` and `data/processed/v3/`. They drop 36 fragment or
+  too-generic atoms and use at most one atom per entity in an item. Released with two runs
+  each of six setups of three OpenAI models (gpt-4o-mini with three prompts, gpt-6-luna
+  with reasoning off and high, gpt-6.2-sol), every per-item answer with the dated model and
+  token use of each call (`results/v3/`), and the numbers and figures of the paper
+  (`results/cmpb/`).
 
 The committed snapshot: 300 studies, frame recorded field by field in
 `data/ctgov_cache/MANIFEST.json`, fetched 2026-08-29, atoms from trials first posted
