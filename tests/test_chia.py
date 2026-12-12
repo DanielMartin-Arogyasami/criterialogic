@@ -1,7 +1,14 @@
 """Chia criterion sizes, on a small hand-made corpus in the released brat format."""
 import zipfile
 
-from criterialogic.data.chia import criteria_from_document, load_chia, parse_ann, size_summary
+from criterialogic.data.chia import (
+    criteria_from_document,
+    load_chia,
+    parse_ann,
+    size_summary,
+    trial_of,
+    trial_summary,
+)
 
 DOC = "Type 2 diabetes and HbA1c > 7%\n\nNo insulin or sulfonylurea within 3 months\n"
 #      0         1         2         3          4         5         6         7
@@ -48,3 +55,24 @@ def test_load_from_zip_and_summarise(tmp_path):
     assert s["quantiles"]["p50"] == 2 and s["max"] == 2
     assert s["share_at_least"]["2"] == round(2 / 3, 4) and s["share_at_least"]["7"] == 0.0
     assert s["with_or_group"] == round(1 / 3, 4)
+
+
+def test_trial_sizes_add_up_both_lists(tmp_path):
+    z = tmp_path / "chia.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("chia_with_scope/NCT1_inc.txt", DOC)          # two criteria, 2 + 2 entities
+        f.writestr("chia_with_scope/NCT1_inc.ann", ANN)
+        f.writestr("chia_with_scope/NCT1_exc.txt", "Pregnancy\n\nnone listed\n")
+        f.writestr("chia_with_scope/NCT1_exc.ann", "T1\tCondition 0 9\tPregnancy")
+        f.writestr("chia_with_scope/NCT2_exc.txt", "Pregnancy\n")
+        f.writestr("chia_with_scope/NCT2_exc.ann", "T1\tCondition 0 9\tPregnancy")
+        f.writestr("chia_with_scope/NCT3_inc.txt", "no annotation here\n")
+        f.writestr("chia_with_scope/NCT3_inc.ann", "")
+    assert trial_of("NCT00050349_inc") == "NCT00050349" and trial_of("NCT00050349_exc") == "NCT00050349"
+    t = trial_summary(load_chia(z))
+    assert t["n_trials"] == 2  # NCT3 has no annotated criterion
+    assert t["criteria_per_trial"]["max"] == 3 and t["conditions_per_trial"]["max"] == 5
+    assert t["inclusion_conditions_per_trial"]["max"] == 4 and t["exclusion_conditions_per_trial"]["max"] == 1
+    assert t["conditions_per_trial"]["p50"] == 3.0 and t["conditions_per_trial"]["mean"] == 3.0
+    assert t["share_at_least"]["4"] == 0.5 and t["share_at_least"]["7"] == 0.0
+    assert t["exclusion_share_at_least"]["2"] == 0.0

@@ -11,7 +11,9 @@ is git-ignored, so the corpus is never committed.
 
 Writes results/chia_sizes.json and results/chia_sizes.md: the number of domain entities
 per criterion (the analogue of a CriteriaLogic leaf), its quantiles, and the share of
-real criteria at or above each benchmark size. With --v3-report, the table adds each
+real criteria at or above each benchmark size; then the same per whole trial, adding up
+both of its lists, because a patient's eligibility combines all of a trial's criteria
+("trials" in the JSON). With --v3-report, the table adds each
 model's v3 accuracy at that size (grid, averaged over depth; flat, both sides), so the
 paper can say how much of real practice the failing sizes cover. --plot needs
 matplotlib (pip install -e ".[plot]").
@@ -25,7 +27,7 @@ import argparse
 import json
 from pathlib import Path
 
-from criterialogic.data.chia import load_chia, size_summary
+from criterialogic.data.chia import load_chia, size_summary, trial_summary
 
 
 def _pct(x: float | None) -> str:
@@ -60,10 +62,13 @@ def main() -> None:
 
     rows = load_chia(args.chia)
     summary = size_summary(rows)
+    trials = trial_summary(rows)
+    summary["trials"] = trials
     acc = _accuracy_by_size(json.loads(Path(args.v3_report).read_text(encoding="utf-8"))) if args.v3_report else {}
     summary["accuracy_by_size"] = acc
 
     q = summary["quantiles"]
+    tc, tn = trials["conditions_per_trial"], trials["criteria_per_trial"]
     lines = ["# Criterion size in Chia", "",
              f"{summary['n_criteria_with_entities']} criteria with at least one annotated domain entity, "
              f"from {summary['n_documents']} inclusion/exclusion lists "
@@ -71,14 +76,26 @@ def main() -> None:
              f"Domain entities per criterion: mean {summary['mean']}, median {q['p50']}, 75th percentile "
              f"{q['p75']}, 90th {q['p90']}, 95th {q['p95']}, 99th {q['p99']}, maximum {summary['max']}.",
              f"Criteria with an OR group: {_pct(summary['with_or_group'])}; with a negation: "
-             f"{_pct(summary['with_negation'])}.", ""]
+             f"{_pct(summary['with_negation'])}.", "",
+             "## Whole trials", "",
+             "A patient's eligibility combines all of a trial's criteria: each inclusion criterion holds "
+             "and no exclusion criterion applies. Added up over both lists of each of the "
+             f"{trials['n_trials']} trials with at least one annotated criterion:", "",
+             f"- criteria per trial: median {tn['p50']} (interquartile range {tn['p25']}-{tn['p75']}), "
+             f"90th percentile {tn['p90']}, maximum {tn['max']};",
+             f"- domain entities per trial: mean {tc['mean']}, median {tc['p50']} (interquartile range "
+             f"{tc['p25']}-{tc['p75']}), 90th percentile {tc['p90']}, 95th {tc['p95']}, maximum {tc['max']};",
+             f"- inclusion list alone: median {trials['inclusion_conditions_per_trial']['p50']}; "
+             f"exclusion list alone: median {trials['exclusion_conditions_per_trial']['p50']}.", ""]
     models = sorted(acc)
     lines.append("| leaves (benchmark size) | share of Chia criteria at least this size | "
+                 "share of Chia trials at least this size | "
                  + " | ".join(models) + (" |" if models else ""))
-    lines.append("|---|---|" + "---|" * len(models))
+    lines.append("|---|---|---|" + "---|" * len(models))
     for t, share in summary["share_at_least"].items():
         cells = [f"{acc[m][int(t)]:.3f}" if int(t) in acc[m] else "–" for m in models]
-        lines.append(f"| {t} | {_pct(share)} | " + " | ".join(cells) + (" |" if models else ""))
+        lines.append(f"| {t} | {_pct(share)} | {_pct(trials['share_at_least'].get(t))} | "
+                     + " | ".join(cells) + (" |" if models else ""))
     md = "\n".join(lines) + "\n"
 
     out = Path(args.out)
