@@ -185,3 +185,50 @@ def size_summary(rows: list[dict], thresholds: Iterable[int] = (2, 4, 7, 14, 28,
             out[f"{lst}_median"] = round(_quantile(sub, 0.5), 2)
             out[f"{lst}_p95"] = round(_quantile(sub, 0.95), 2)
     return out
+
+
+def trial_of(source: str) -> str:
+    """The trial a list belongs to: ``NCT00050349_inc`` -> ``NCT00050349``."""
+    return re.sub(r"_(inc|exc)$", "", source)
+
+
+def trial_summary(rows: list[dict], thresholds: Iterable[int] = (2, 4, 7, 14, 28, 56, 112)) -> dict:
+    """Per trial: its criteria and domain entities added up over both of its lists.
+
+    Deciding whether a patient can join a trial combines every one of its criteria (each
+    inclusion criterion holds and no exclusion criterion applies), so the size of that one
+    question is the trial's total, not one criterion's. Trials with no annotated criterion
+    are left out, as lines with no entity are in ``size_summary``.
+    """
+    per: dict[str, dict[str, int]] = {}
+    for r in rows:
+        if r["domain_entities"] <= 0:
+            continue
+        t = per.setdefault(trial_of(r["source"]),
+                           {"criteria": 0, "conditions": 0, "inclusion": 0, "exclusion": 0})
+        t["criteria"] += 1
+        t["conditions"] += r["domain_entities"]
+        if r.get("list") in ("inclusion", "exclusion"):
+            t[r["list"]] += r["domain_entities"]
+    n = len(per)
+
+    def dist(key: str) -> dict:
+        vals = sorted(v[key] for v in per.values())
+        return {"mean": round(sum(vals) / n, 2) if n else None,
+                **{f"p{int(q * 100)}": round(_quantile(vals, q), 2) for q in (0.1, 0.25, 0.5, 0.75, 0.9, 0.95)},
+                "max": vals[-1] if vals else None}
+
+    def share(key: str) -> dict:
+        return {str(t): round(sum(1 for v in per.values() if v[key] >= t) / n, 4) if n else None
+                for t in thresholds}
+
+    return {
+        "n_trials": n,
+        "criteria_per_trial": dist("criteria"),
+        "conditions_per_trial": dist("conditions"),
+        "inclusion_conditions_per_trial": dist("inclusion"),
+        "exclusion_conditions_per_trial": dist("exclusion"),
+        "share_at_least": share("conditions"),
+        "inclusion_share_at_least": share("inclusion"),
+        "exclusion_share_at_least": share("exclusion"),
+    }
