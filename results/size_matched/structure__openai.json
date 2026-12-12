@@ -1,7 +1,7 @@
 {
   "name": "Size-matched set: openai",
-  "items": "data\\processed\\logic_set_size_matched.json",
-  "predictions": "results\\size_matched\\compositional__openai.json",
+  "items": "data/processed/logic_set_size_matched.json",
+  "predictions": "results/size_matched/compositional__openai.json",
   "model": {
     "name": "openai",
     "provider": "openai",
@@ -31,8 +31,8 @@
       "model_met_rate": 0.68,
       "accuracy": 0.72,
       "wilson_95": [
-        0.6251,
-        0.7986
+        0.62512,
+        0.798603
       ],
       "balanced_accuracy": 0.72
     },
@@ -53,8 +53,8 @@
       "model_met_rate": 0.65,
       "accuracy": 0.71,
       "wilson_95": [
-        0.6146,
-        0.7899
+        0.614611,
+        0.789852
       ],
       "balanced_accuracy": 0.71
     },
@@ -75,8 +75,8 @@
       "model_met_rate": 0.67,
       "accuracy": 0.65,
       "wilson_95": [
-        0.5525,
-        0.7364
+        0.552544,
+        0.736358
       ],
       "balanced_accuracy": 0.65
     },
@@ -97,8 +97,8 @@
       "model_met_rate": 0.68,
       "accuracy": 0.66,
       "wilson_95": [
-        0.5628,
-        0.7454
+        0.562777,
+        0.745385
       ],
       "balanced_accuracy": 0.66
     },
@@ -119,8 +119,8 @@
       "model_met_rate": 0.72,
       "accuracy": 0.7,
       "wilson_95": [
-        0.6042,
-        0.7811
+        0.604151,
+        0.781051
       ],
       "balanced_accuracy": 0.7
     }
@@ -131,10 +131,10 @@
     "degenerate": false,
     "slope_logit_per_unit": -0.042,
     "se": 0.0683,
-    "odds_ratio_per_unit": 0.9589,
+    "odds_ratio_per_unit": 0.958918,
     "or_ci95": [
-      0.8388,
-      1.0963
+      0.838758,
+      1.096291
     ],
     "p_lr_two_sided": 0.5389716553986313,
     "p_perm_one_sided_decline": 0.2821358932053397,

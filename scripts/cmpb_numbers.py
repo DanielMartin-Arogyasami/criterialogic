@@ -249,7 +249,9 @@ def per_condition(root: Path, runs: dict) -> dict:
         "by_size_three_ways": {
             str(s): {"n": len(v),
                      "nulls": sum(g is None for *_, t, g, _ in v),
+                     "wrong_null_wrong_n": sum(wrong(g, t) for *_, t, g, _ in v),
                      "wrong_null_false_n": sum(wrong_null_false(g, t) for *_, t, g, _ in v),
+                     "wrong_excl_null_n": sum(wrong(g, t) for *_, t, g, _ in v if g is not None),
                      "null_share": share(g is None for *_, t, g, _ in v),
                      "wrong_null_wrong": share(wrong(g, t) for *_, t, g, _ in v),
                      "wrong_null_false": share(wrong_null_false(g, t) for *_, t, g, _ in v),

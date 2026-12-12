@@ -34,8 +34,8 @@
           "model_met_rate": 0.517,
           "accuracy": 0.8,
           "wilson_95": [
-            0.6822,
-            0.8817
+            0.682182,
+            0.881715
           ],
           "balanced_accuracy": 0.806
         },
@@ -56,8 +56,8 @@
           "model_met_rate": 0.717,
           "accuracy": 0.683,
           "wilson_95": [
-            0.5577,
-            0.7869
+            0.557662,
+            0.786941
           ],
           "balanced_accuracy": 0.699
         },
@@ -78,8 +78,8 @@
           "model_met_rate": 0.783,
           "accuracy": 0.517,
           "wilson_95": [
-            0.3931,
-            0.6382
+            0.393078,
+            0.63825
           ],
           "balanced_accuracy": 0.498
         },
@@ -100,8 +100,8 @@
           "model_met_rate": 0.833,
           "accuracy": 0.65,
           "wilson_95": [
-            0.5236,
-            0.7583
+            0.523626,
+            0.758322
           ],
           "balanced_accuracy": 0.639
         },
@@ -122,8 +122,8 @@
           "model_met_rate": 0.967,
           "accuracy": 0.367,
           "wilson_95": [
-            0.2562,
-            0.4932
+            0.256209,
+            0.49317
           ],
           "balanced_accuracy": 0.458
         }
@@ -134,12 +134,12 @@
         "degenerate": false,
         "slope_logit_per_unit": -0.3926,
         "se": 0.089,
-        "odds_ratio_per_unit": 0.6753,
+        "odds_ratio_per_unit": 0.675304,
         "or_ci95": [
-          0.5672,
-          0.8041
+          0.567168,
+          0.804057
         ],
-        "p_lr_two_sided": 5.251850398091032e-06,
+        "p_lr_two_sided": 5.2518503980910335e-06,
         "p_perm_one_sided_decline": 4.999750012499375e-05,
         "n_permutations": 20000,
         "mode": "monte_carlo"
@@ -179,8 +179,8 @@
           "model_met_rate": 0.42,
           "accuracy": 0.78,
           "wilson_95": [
-            0.6893,
-            0.85
+            0.689296,
+            0.849987
           ],
           "balanced_accuracy": 0.775
         },
@@ -201,8 +201,8 @@
           "model_met_rate": 0.55,
           "accuracy": 0.77,
           "wilson_95": [
-            0.6785,
-            0.8416
+            0.678456,
+            0.841567
           ],
           "balanced_accuracy": 0.768
         },
@@ -223,8 +223,8 @@
           "model_met_rate": 0.5,
           "accuracy": 0.65,
           "wilson_95": [
-            0.5525,
-            0.7364
+            0.552544,
+            0.736358
           ],
           "balanced_accuracy": 0.652
         },
@@ -245,8 +245,8 @@
           "model_met_rate": 0.81,
           "accuracy": 0.49,
           "wilson_95": [
-            0.3942,
-            0.5865
+            0.39422,
+            0.58652
           ],
           "balanced_accuracy": 0.541
         }
@@ -257,10 +257,10 @@
         "degenerate": false,
         "slope_logit_per_unit": -0.4673,
         "se": 0.101,
-        "odds_ratio_per_unit": 0.6267,
+        "odds_ratio_per_unit": 0.626666,
         "or_ci95": [
-          0.5141,
-          0.7639
+          0.514074,
+          0.763917
         ],
         "p_lr_two_sided": 1.9110856303251852e-06,
         "p_perm_one_sided_decline": 4.999750012499375e-05,

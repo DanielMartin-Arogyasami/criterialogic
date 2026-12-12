@@ -177,7 +177,7 @@ def summarise_run(label: str, run: dict) -> dict:
         "n_items": n,
         "n_correct": k,
         "accuracy": round(raw_acc, 4) if n else None,
-        "wilson_95": [round(v, 4) for v in S.wilson_interval(k, n)],
+        "wilson_95": [round(v, 6) for v in S.wilson_interval(k, n)],
         "n_errors": n - k,
         "ece": round(raw_ece, 4),
         "mean_confidence": round(raw_conf, 4) if n else None,
@@ -212,7 +212,7 @@ def _by_depth(pips: list[dict]) -> dict:
         out[d] = (k + int(p["correct"]), n + 1)
     return {str(d): {"n_correct": v[0], "n": v[1],
                      "accuracy": round(v[0] / v[1], 4),
-                     "wilson_95": [round(x, 4) for x in S.wilson_interval(*v)]}
+                     "wilson_95": [round(x, 6) for x in S.wilson_interval(*v)]}
             for d, v in sorted(out.items())}
 
 
@@ -296,7 +296,7 @@ def _sweep_from_rows(rows: list[dict]) -> dict:
         "rows": rows,
         "pooled": {"n_correct": pooled_k, "n": pooled_n,
                    "accuracy": round(pooled_k / pooled_n, 4),
-                   "wilson_95": [round(v, 4) for v in S.wilson_interval(pooled_k, pooled_n)]},
+                   "wilson_95": [round(v, 6) for v in S.wilson_interval(pooled_k, pooled_n)]},
         "trend": trend,
         "ci_separated_pairs": [p["depths"] for p in trend["pairwise"] if not p["cis_overlap"]],
         "unresolved_pairs": [{"depths": p["depths"], "n_per_depth_needed": p["n_per_depth_needed"]}
@@ -474,7 +474,7 @@ def exposure_stratification(runs: dict) -> dict:
                 "exposed_errors": sum(1 for p in ex if not p["correct"]),
                 "unexposed_n": len(un),
                 "unexposed_accuracy": round(uk / len(un), 4) if un else None,
-                "unexposed_wilson_95": [round(v, 4) for v in S.wilson_interval(uk, len(un))] if un else None,
+                "unexposed_wilson_95": [round(v, 6) for v in S.wilson_interval(uk, len(un))] if un else None,
             }
         return out
     try:
@@ -518,7 +518,7 @@ def _stratify(items, run: dict, is_unanswerable) -> dict:
         "unexposed_errors": len(un) - uk,
         "unexposed_error_rate": round((len(un) - uk) / len(un), 4) if un else None,
         "unexposed_accuracy": round(uk / len(un), 4) if un else None,
-        "unexposed_wilson_95": [round(v, 4) for v in S.wilson_interval(uk, len(un))] if un else None,
+        "unexposed_wilson_95": [round(v, 6) for v in S.wilson_interval(uk, len(un))] if un else None,
     }
 
 

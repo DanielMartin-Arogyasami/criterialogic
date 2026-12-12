@@ -1,5 +1,7 @@
 # Supplementary files (S1, S3–S5)
 
+These are the supplementary files of the JBI submission (release 0.3). The CMPB paper's supplementary material S1–S8 is `cmpb/supplement.md`, assembled by `python scripts/cmpb_supplement.py`.
+
 Assembled by `python scripts/assemble_supplement.py` from files already in the repository. S2 is `docs/CODEBOOK.md` and is not copied here. S6 is the AI-assistance paragraph in the manuscript. S7 is `annotation/ARM1_VERIFICATION.md` with `annotation/arm1_verification.csv` and is not copied here.
 
 | File | Source |

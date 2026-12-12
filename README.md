@@ -101,8 +101,8 @@ root operator, so a rule that reads only the operator (AND means "not met", OR m
 "met") scores up to 0.97 on them. The v3 designs choose the label first and balance it
 within every (root operator, label) cell, drop 36 fragment or too-generic atoms, record
 currency only where a criterion asks about it, and come with prompt v3, a step-by-step
-variant, a per-condition adapter that applies the logic in code, replicate runs, and the
-dated model recorded for every call. Three designs: a depth × size grid, a flat
+variant, a per-condition adapter that applies the logic in code, replicate runs, and a
+record of the model identifier that the API returned for every call. Three designs: a depth × size grid, a flat
 AND/OR test of how many conditions fail and where, and a whole-criterion NOT in three
 equivalent forms. See [`docs/V3_DESIGN.md`](docs/V3_DESIGN.md).
 
@@ -125,6 +125,7 @@ make cmpb-numbers                  # results/cmpb/numbers.json: every other numb
 python scripts/cmpb_numbers.py --verify   # check the committed numbers against a fresh computation
 make chia-sizes CHIA=data/external/chia_with_scope.zip    # sizes of real criteria and trials
 make cmpb-figures CHIA=data/external/chia_with_scope.zip  # Figures 1-2 (pip install -e ".[plot]")
+make cmpb-supplement               # supplement/cmpb/supplement.md: supplementary material S1-S8
 ```
 
 `results/cmpb/numbers.md` summarises the main table. Chia (CC BY 4.0,
@@ -141,7 +142,7 @@ these sample sizes adjacent rows are routinely indistinguishable.
 
 | System | d2 | d3 | d4 | d5 | d6 | n/depth |
 |---|---|---|---|---|---|---|
-| gpt-4o-mini (prompt v2) | 0.720 [0.625, 0.799] | 0.710 [0.615, 0.790] | 0.650 [0.552, 0.736] | 0.660 [0.563, 0.745] | 0.700 [0.604, 0.781] | 100 |
+| gpt-4o-mini (prompt v2) | 0.720 [0.625, 0.799] | 0.710 [0.615, 0.790] | 0.650 [0.553, 0.736] | 0.660 [0.563, 0.745] | 0.700 [0.604, 0.781] | 100 |
 
 14 conditions, six groups and four NOT nodes at every depth; half the items met. Odds ratio
 per depth level 0.959 [0.839, 1.096], likelihood-ratio p = 0.54: no detectable effect of
@@ -174,7 +175,7 @@ Spearman rho = −0.9, exact one-sided permutation p = 0.0417, pooled 0.603 [0.5
 
 | System | d1 | d2 | d3 | d4 | n/depth |
 |---|---|---|---|---|---|
-| gpt-4o-mini (prompt v2) | 0.780 [0.689, 0.850] | 0.770 [0.678, 0.842] | 0.650 [0.552, 0.736] | 0.490 [0.394, 0.587] | 100 |
+| gpt-4o-mini (prompt v2) | 0.780 [0.689, 0.850] | 0.770 [0.678, 0.842] | 0.650 [0.553, 0.736] | 0.490 [0.394, 0.587] | 100 |
 
 400 items generated separately from the sweep above. Spearman rho = −1.000, exact p = 0.0417
 (the floor for four levels), monotonic, pooled 0.672 [0.625, 0.717]. The two sets agree within
@@ -248,7 +249,7 @@ entity conflation, implicit-knowledge gap, fabrication.
 
 Two annotators labelled all 179 errors from the evaluated runs independently and blind to
 each other. Cohen's κ = 0.337 [0.252, 0.420] over 179 items, 0.539 on real criteria and
-0.088 on synthetic nested logic. Only `temporal` is applied reliably (κ = 0.821). Released:
+0.089 on synthetic nested logic. Only `temporal` is applied reliably (κ = 0.821). Released:
 
 | File | Contents |
 |---|---|

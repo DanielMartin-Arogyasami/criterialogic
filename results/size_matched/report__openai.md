@@ -5,7 +5,7 @@
 - By nesting depth:
     - depth 2: 0.720 [0.625, 0.799]  (n=100)
     - depth 3: 0.710 [0.615, 0.790]  (n=100)
-    - depth 4: 0.650 [0.552, 0.736]  (n=100)
+    - depth 4: 0.650 [0.553, 0.736]  (n=100)
     - depth 5: 0.660 [0.563, 0.745]  (n=100)
     - depth 6: 0.700 [0.604, 0.781]  (n=100)
 - Depth trend: rho=-0.600, p=0.175 (exact, floor 0.008); monotonic=False

@@ -5,10 +5,10 @@
   "meets_minimum_sample": true,
   "overall": {
     "n": 179,
-    "kappa": 0.3369,
+    "kappa": 0.336905,
     "ci_95": [
-      0.2521,
-      0.42
+      0.25206,
+      0.419988
     ],
     "percent_agreement": 0.4804,
     "n_bootstrap": 5000,
@@ -17,14 +17,14 @@
         "n_annotator_1": 2,
         "n_annotator_2": 5,
         "n_both": 0,
-        "kappa_one_vs_rest": -0.0162,
+        "kappa_one_vs_rest": -0.016221,
         "percent_agreement": 0.9609
       },
       "fabrication": {
         "n_annotator_1": 13,
         "n_annotator_2": 1,
         "n_both": 1,
-        "kappa_one_vs_rest": 0.1339,
+        "kappa_one_vs_rest": 0.133871,
         "percent_agreement": 0.933
       },
       "implicit_knowledge": {
@@ -38,14 +38,14 @@
         "n_annotator_1": 45,
         "n_annotator_2": 90,
         "n_both": 33,
-        "kappa_one_vs_rest": 0.2312,
+        "kappa_one_vs_rest": 0.231186,
         "percent_agreement": 0.6145
       },
       "negation_polarity": {
         "n_annotator_1": 61,
         "n_annotator_2": 19,
         "n_both": 15,
-        "kappa_one_vs_rest": 0.2543,
+        "kappa_one_vs_rest": 0.254291,
         "percent_agreement": 0.7207
       },
       "none": {
@@ -59,14 +59,14 @@
         "n_annotator_1": 18,
         "n_annotator_2": 8,
         "n_both": 3,
-        "kappa_one_vs_rest": 0.18,
+        "kappa_one_vs_rest": 0.180027,
         "percent_agreement": 0.8883
       },
       "temporal": {
         "n_annotator_1": 40,
         "n_annotator_2": 39,
         "n_both": 34,
-        "kappa_one_vs_rest": 0.8213,
+        "kappa_one_vs_rest": 0.821341,
         "percent_agreement": 0.9385
       }
     },
@@ -92,10 +92,10 @@
   "by_arm": {
     "compositional": {
       "n": 119,
-      "kappa": 0.0885,
+      "kappa": 0.088542,
       "ci_95": [
-        -0.011,
-        0.1912
+        -0.011001,
+        0.19125
       ],
       "percent_agreement": 0.3697,
       "n_bootstrap": 5000,
@@ -125,28 +125,28 @@
           "n_annotator_1": 43,
           "n_annotator_2": 87,
           "n_both": 32,
-          "kappa_one_vs_rest": 0.0168,
+          "kappa_one_vs_rest": 0.016775,
           "percent_agreement": 0.4454
         },
         "negation_polarity": {
           "n_annotator_1": 46,
           "n_annotator_2": 11,
           "n_both": 7,
-          "kappa_one_vs_rest": 0.1133,
+          "kappa_one_vs_rest": 0.113325,
           "percent_agreement": 0.6387
         },
         "numeric_threshold": {
           "n_annotator_1": 11,
           "n_annotator_2": 7,
           "n_both": 2,
-          "kappa_one_vs_rest": 0.162,
+          "kappa_one_vs_rest": 0.161972,
           "percent_agreement": 0.8824
         },
         "temporal": {
           "n_annotator_1": 7,
           "n_annotator_2": 5,
           "n_both": 3,
-          "kappa_one_vs_rest": 0.4742,
+          "kappa_one_vs_rest": 0.474227,
           "percent_agreement": 0.9496
         }
       },
@@ -169,10 +169,10 @@
     },
     "real_criteria": {
       "n": 60,
-      "kappa": 0.5389,
+      "kappa": 0.538856,
       "ci_95": [
-        0.403,
-        0.6784
+        0.402985,
+        0.678428
       ],
       "percent_agreement": 0.7,
       "n_bootstrap": 5000,
@@ -181,7 +181,7 @@
           "n_annotator_1": 3,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.4872,
+          "kappa_one_vs_rest": 0.487179,
           "percent_agreement": 0.9667
         },
         "logical_composition": {
@@ -195,7 +195,7 @@
           "n_annotator_1": 15,
           "n_annotator_2": 8,
           "n_both": 8,
-          "kappa_one_vs_rest": 0.6316,
+          "kappa_one_vs_rest": 0.631579,
           "percent_agreement": 0.8833
         },
         "none": {
@@ -209,14 +209,14 @@
           "n_annotator_1": 7,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.2275,
+          "kappa_one_vs_rest": 0.227468,
           "percent_agreement": 0.9
         },
         "temporal": {
           "n_annotator_1": 33,
           "n_annotator_2": 34,
           "n_both": 31,
-          "kappa_one_vs_rest": 0.8311,
+          "kappa_one_vs_rest": 0.831081,
           "percent_agreement": 0.9167
         }
       },
@@ -245,10 +245,10 @@
     "flag_agreement": 0.8603,
     "flagged": {
       "n": 27,
-      "kappa": 0.3322,
+      "kappa": 0.332155,
       "ci_95": [
-        0.218,
-        0.4578
+        0.217988,
+        0.457831
       ],
       "percent_agreement": 0.4815,
       "n_bootstrap": 5000,
@@ -264,7 +264,7 @@
           "n_annotator_1": 7,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.198,
+          "kappa_one_vs_rest": 0.19802,
           "percent_agreement": 0.7778
         },
         "negation_polarity": {
@@ -292,7 +292,7 @@
           "n_annotator_1": 12,
           "n_annotator_2": 13,
           "n_both": 12,
-          "kappa_one_vs_rest": 0.9256,
+          "kappa_one_vs_rest": 0.92562,
           "percent_agreement": 0.963
         }
       },
@@ -311,10 +311,10 @@
     },
     "not_flagged": {
       "n": 152,
-      "kappa": 0.2981,
+      "kappa": 0.298065,
       "ci_95": [
-        0.1981,
-        0.3931
+        0.198135,
+        0.393087
       ],
       "percent_agreement": 0.4803,
       "n_bootstrap": 5000,
@@ -323,7 +323,7 @@
           "n_annotator_1": 2,
           "n_annotator_2": 1,
           "n_both": 0,
-          "kappa_one_vs_rest": -0.0088,
+          "kappa_one_vs_rest": -0.00885,
           "percent_agreement": 0.9803
         },
         "fabrication": {
@@ -344,14 +344,14 @@
           "n_annotator_1": 45,
           "n_annotator_2": 90,
           "n_both": 33,
-          "kappa_one_vs_rest": 0.1556,
+          "kappa_one_vs_rest": 0.155556,
           "percent_agreement": 0.5461
         },
         "negation_polarity": {
           "n_annotator_1": 59,
           "n_annotator_2": 19,
           "n_both": 15,
-          "kappa_one_vs_rest": 0.2411,
+          "kappa_one_vs_rest": 0.241107,
           "percent_agreement": 0.6842
         },
         "none": {
@@ -365,14 +365,14 @@
           "n_annotator_1": 12,
           "n_annotator_2": 8,
           "n_both": 3,
-          "kappa_one_vs_rest": 0.2528,
+          "kappa_one_vs_rest": 0.252809,
           "percent_agreement": 0.9079
         },
         "temporal": {
           "n_annotator_1": 28,
           "n_annotator_2": 26,
           "n_both": 22,
-          "kappa_one_vs_rest": 0.7749,
+          "kappa_one_vs_rest": 0.774882,
           "percent_agreement": 0.9342
         }
       },
@@ -398,10 +398,10 @@
   "by_depth": {
     "0": {
       "n": 54,
-      "kappa": 0.5707,
+      "kappa": 0.570747,
       "ci_95": [
-        0.4394,
-        0.7128
+        0.439358,
+        0.712766
       ],
       "percent_agreement": 0.7222,
       "n_bootstrap": 5000,
@@ -410,14 +410,14 @@
           "n_annotator_1": 3,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.4857,
+          "kappa_one_vs_rest": 0.485714,
           "percent_agreement": 0.963
         },
         "negation_polarity": {
           "n_annotator_1": 15,
           "n_annotator_2": 8,
           "n_both": 8,
-          "kappa_one_vs_rest": 0.6228,
+          "kappa_one_vs_rest": 0.622754,
           "percent_agreement": 0.8704
         },
         "none": {
@@ -431,14 +431,14 @@
           "n_annotator_1": 7,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.2249,
+          "kappa_one_vs_rest": 0.22488,
           "percent_agreement": 0.8889
         },
         "temporal": {
           "n_annotator_1": 29,
           "n_annotator_2": 31,
           "n_both": 29,
-          "kappa_one_vs_rest": 0.9251,
+          "kappa_one_vs_rest": 0.925104,
           "percent_agreement": 0.963
         }
       },
@@ -460,8 +460,8 @@
       "n": 6,
       "kappa": 0.0,
       "ci_95": [
-        -0.6667,
-        0.6667
+        -0.666667,
+        0.666667
       ],
       "percent_agreement": 0.5,
       "n_bootstrap": 4990,
@@ -492,9 +492,9 @@
     },
     "2": {
       "n": 12,
-      "kappa": 0.301,
+      "kappa": 0.300971,
       "ci_95": [
-        -0.0588,
+        -0.058824,
         0.64
       ],
       "percent_agreement": 0.5,
@@ -511,14 +511,14 @@
           "n_annotator_1": 7,
           "n_annotator_2": 4,
           "n_both": 3,
-          "kappa_one_vs_rest": 0.2105,
+          "kappa_one_vs_rest": 0.210526,
           "percent_agreement": 0.5833
         },
         "negation_polarity": {
           "n_annotator_1": 3,
           "n_annotator_2": 3,
           "n_both": 2,
-          "kappa_one_vs_rest": 0.5556,
+          "kappa_one_vs_rest": 0.555556,
           "percent_agreement": 0.8333
         },
         "numeric_threshold": {
@@ -551,10 +551,10 @@
     },
     "3": {
       "n": 19,
-      "kappa": -0.027,
+      "kappa": -0.027027,
       "ci_95": [
-        -0.1832,
-        0.1255
+        -0.18315,
+        0.125523
       ],
       "percent_agreement": 0.3684,
       "n_bootstrap": 5000,
@@ -563,7 +563,7 @@
           "n_annotator_1": 1,
           "n_annotator_2": 2,
           "n_both": 0,
-          "kappa_one_vs_rest": -0.0755,
+          "kappa_one_vs_rest": -0.075472,
           "percent_agreement": 0.8421
         },
         "fabrication": {
@@ -577,7 +577,7 @@
           "n_annotator_1": 9,
           "n_annotator_2": 15,
           "n_both": 7,
-          "kappa_one_vs_rest": -0.0215,
+          "kappa_one_vs_rest": -0.021505,
           "percent_agreement": 0.4737
         },
         "negation_polarity": {
@@ -591,7 +591,7 @@
           "n_annotator_1": 1,
           "n_annotator_2": 2,
           "n_both": 0,
-          "kappa_one_vs_rest": -0.0755,
+          "kappa_one_vs_rest": -0.075472,
           "percent_agreement": 0.8421
         }
       },
@@ -610,10 +610,10 @@
     },
     "4": {
       "n": 29,
-      "kappa": 0.0612,
+      "kappa": 0.061151,
       "ci_95": [
-        -0.1941,
-        0.3024
+        -0.194118,
+        0.302405
       ],
       "percent_agreement": 0.3793,
       "n_bootstrap": 5000,
@@ -636,28 +636,28 @@
           "n_annotator_1": 10,
           "n_annotator_2": 19,
           "n_both": 6,
-          "kappa_one_vs_rest": -0.0694,
+          "kappa_one_vs_rest": -0.069414,
           "percent_agreement": 0.4138
         },
         "negation_polarity": {
           "n_annotator_1": 13,
           "n_annotator_2": 7,
           "n_both": 4,
-          "kappa_one_vs_rest": 0.1256,
+          "kappa_one_vs_rest": 0.125628,
           "percent_agreement": 0.5862
         },
         "numeric_threshold": {
           "n_annotator_1": 2,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.6506,
+          "kappa_one_vs_rest": 0.650602,
           "percent_agreement": 0.9655
         },
         "temporal": {
           "n_annotator_1": 2,
           "n_annotator_2": 1,
           "n_both": 0,
-          "kappa_one_vs_rest": -0.0482,
+          "kappa_one_vs_rest": -0.048193,
           "percent_agreement": 0.8966
         }
       },
@@ -678,10 +678,10 @@
     },
     "5": {
       "n": 21,
-      "kappa": 0.1026,
+      "kappa": 0.102564,
       "ci_95": [
-        0.0099,
-        0.2478
+        0.009926,
+        0.247761
       ],
       "percent_agreement": 0.2857,
       "n_bootstrap": 5000,
@@ -704,7 +704,7 @@
           "n_annotator_1": 5,
           "n_annotator_2": 17,
           "n_both": 5,
-          "kappa_one_vs_rest": 0.137,
+          "kappa_one_vs_rest": 0.136986,
           "percent_agreement": 0.4286
         },
         "negation_polarity": {
@@ -718,7 +718,7 @@
           "n_annotator_1": 5,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.2759,
+          "kappa_one_vs_rest": 0.275862,
           "percent_agreement": 0.8095
         },
         "temporal": {
@@ -744,10 +744,10 @@
     },
     "6": {
       "n": 38,
-      "kappa": 0.1163,
+      "kappa": 0.116279,
       "ci_95": [
-        -0.0179,
-        0.2655
+        -0.017857,
+        0.265514
       ],
       "percent_agreement": 0.3684,
       "n_bootstrap": 5000,
@@ -777,21 +777,21 @@
           "n_annotator_1": 12,
           "n_annotator_2": 32,
           "n_both": 11,
-          "kappa_one_vs_rest": 0.0752,
+          "kappa_one_vs_rest": 0.075221,
           "percent_agreement": 0.4211
         },
         "negation_polarity": {
           "n_annotator_1": 18,
           "n_annotator_2": 1,
           "n_both": 1,
-          "kappa_one_vs_rest": 0.0583,
+          "kappa_one_vs_rest": 0.058309,
           "percent_agreement": 0.5526
         },
         "numeric_threshold": {
           "n_annotator_1": 3,
           "n_annotator_2": 2,
           "n_both": 0,
-          "kappa_one_vs_rest": -0.0674,
+          "kappa_one_vs_rest": -0.067416,
           "percent_agreement": 0.8684
         },
         "temporal": {

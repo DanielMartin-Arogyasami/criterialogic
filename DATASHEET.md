@@ -1,6 +1,6 @@
 # Datasheet for CriteriaLogic
 
-Following *Datasheets for Datasets* (Gebru et al., 2021). Covers release 0.4.0.
+Following *Datasheets for Datasets* (Gebru et al., 2021). Covers release 0.4.1.
 
 ## Motivation
 
@@ -48,9 +48,9 @@ licence-restricted component.
   240 items); see `docs/V3_DESIGN.md` and `data/processed/v3/`. They drop 36 fragment or
   too-generic atoms and use at most one atom per entity in an item. Released with two runs
   each of six setups of three OpenAI models (gpt-4o-mini with three prompts, gpt-6-luna
-  with reasoning off and high, gpt-6.2-sol), every per-item answer with the dated model and
-  token use of each call (`results/v3/`), and the numbers and figures of the paper
-  (`results/cmpb/`).
+  with reasoning off and high, gpt-6.2-sol), every per-item answer with the model identifier
+  that the API returned and the token use of each call (`results/v3/`), and the numbers
+  and figures of the paper (`results/cmpb/`).
 
 The committed snapshot: 300 studies, frame recorded field by field in
 `data/ctgov_cache/MANIFEST.json`, fetched 2026-08-29, atoms from trials first posted

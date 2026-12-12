@@ -467,7 +467,7 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
 - **Problem.** 47 of the 60 Arm 1 errors that were annotated fall outside the verified
   headline subset (entries 20-21), so they are not established model failures. Removing them
   leaves 132 errors with kappa 0.165 [0.068, 0.266], against 0.337 [0.252, 0.420] on all 179;
-  the compositional arm alone is unchanged at 0.088.
+  the compositional arm alone is unchanged at 0.089 (printed as 0.088 before 0.4.1; see entry 36).
 
 ## 25. Repository metadata still described the submitted manuscript
 
@@ -630,3 +630,47 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
 - **Resolution.** The failed calls were asked again with the same settings
   (`--designs grid --replicate-start 1 --replicates 1`): 115 new calls, the 685 earlier
   answers reused from the cache, no failures. The released file is the completed run.
+
+## 36. Three reported values were rounded twice
+
+- **Status:** resolved-in-code (0.4.1)
+- **Location:** `criterialogic/metrics/stats.py`, `criterialogic/eval/structure_report.py`,
+  `scripts/rescore_real_criteria.py`, `scripts/collect_paper_data.py`; new
+  `scripts/refresh_metrics.py`
+- **Problem.** Found in the final check of the JBI revision (15 Nov 2026) and released only
+  now. Several scripts stored a value rounded to four decimals and then printed it to three,
+  so a value just below a half-step could print one unit too high or too low. Three printed
+  values were affected:
+  - the lower Wilson bound for 65 of 100 (mixed set depth 3, size-matched depth 4):
+    0.552544, printed 0.552, now 0.553;
+  - accuracy on the verified Arm 1 criteria, 646 of 674 = 0.958457, printed 0.959, now 0.958;
+  - Cohen's kappa on the compositional errors, 17/192 = 0.088542, printed 0.088, now 0.089.
+- **Resolution in code.** Intervals, odds ratios, kappas and the Arm 1 re-score are stored to
+  six decimals; `scripts/refresh_metrics.py` recomputes the intervals stored in the released
+  result files from their per-item predictions; the derived tables, the README and the JBI
+  supplement were regenerated. No prediction, label or conclusion changes.
+
+## 37. Accuracy by size in the Chia table was averaged from rounded cells
+
+- **Status:** resolved-in-code (0.4.1)
+- **Location:** `scripts/chia_sizes.py::_accuracy_by_size`; `results/chia_sizes.md`, `results/chia_sizes.json`
+- **Problem.** The table beside the Chia sizes gave each model's accuracy at a size as the
+  mean of the report's cell accuracies, each already rounded to three decimals, so 10 of its
+  values were one unit off in the last digit (for example gpt-4o-mini with prompt 3 at 7 flat
+  conditions printed 0.909; 131 of 144 is 0.910).
+- **Resolution in code.** Accuracy at a size is pooled from the cells' counts and rounded half
+  up, as in `results/cmpb/numbers.json`. The Chia shares are unchanged.
+
+## 38. "Dated model" where the API returned an undated name
+
+- **Status:** documented (0.4.1)
+- **Location:** `docs/V3_DESIGN.md`, `scripts/run_v3.py` and comments in
+  `criterialogic/models/llm_api.py`; corrected in `README.md` and `DATASHEET.md`
+- **Problem.** These files say that each v3 result file records the dated model that
+  answered each call. What the adapter records is the model identifier that the API
+  returned. For gpt-4o-mini that is the dated snapshot `gpt-4o-mini-2024-07-18`; for
+  gpt-6-luna and gpt-6.2-sol the API returned the undated names `gpt-6-luna` and
+  `gpt-6.2-sol`, so those runs do not pin a dated model.
+- **Resolution.** `README.md` and `DATASHEET.md` now say "the model identifier that the API
+  returned", and Table S3.1 of the CMPB supplement lists it for each setup. The design
+  document, the runner and the adapter are left as committed before the runs (57eab29).
