@@ -7,7 +7,8 @@ authors:
     given-names: "Daniel Martin"
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0002-8296-3611"
-version: 0.3.1
+version: 0.4.0
+date-released: 2026-12-12
 doi: 10.5281/zenodo.24236661
 identifiers:
   - type: doi
@@ -26,7 +27,11 @@ abstract: >-
   nested AND/OR/NOT expressions labelled by a three-valued evaluator, in designs
   that vary nesting depth and expression size separately. Released with the
   snapshot, the atom pool, the item sets, per-item predictions, the
-  reasoning-failure codebook and both annotators' labels.
+  reasoning-failure codebook and both annotators' labels. Version 0.4.0 adds item
+  designs with labels balanced within each root operator (a depth by size grid, flat
+  AND/OR lists and NOT pairs), two runs each of six setups of three OpenAI models,
+  per-condition scoring, the sizes of real criteria and whole trials in Chia, and
+  scripts that recompute every number and figure of the accompanying paper.
 keywords:
   - clinical trial eligibility
   - patient-trial matching

@@ -584,3 +584,49 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
 - **Resolution in code.** `Fact.current` may be `None` (not recorded). The v3 generators record
   currency only for atoms with a `current` qualifier, renderer v3 prints it only when it is
   recorded, and it words a recency as a duration for duration constraints.
+
+## 32. A result file's own accuracy can differ from the v3 report
+
+- **Status:** documented — take paper numbers from `results/v3/report.json` and `results/cmpb/numbers.json`
+- **Location:** `results/v3/<design>/*.json` (`metrics.overall_accuracy`);
+  `criterialogic/eval/v3_report.py::load_runs`
+- **Problem.** A result file's own `metrics.overall_accuracy` scores a failed or unreadable
+  call as a "not met" answer, so such a call counts as right whenever the gold label is
+  "not met". The v3 report counts every failed call as wrong, as `docs/V3_DESIGN.md` says.
+  The two differ wherever calls failed: gpt-4o-mini step by step, grid run 0 (11 unreadable
+  answers), is 0.644 in the file and 0.635 in the report.
+- **Resolution.** None in the files, which stay comparable with earlier releases. The paper
+  uses the report's rule.
+
+## 33. One gpt-6.2-sol file records temperature 0 for answers taken from the cache
+
+- **Status:** documented (metadata only)
+- **Location:** `results/v3/flat/openai__gpt-6.2-sol__p3__effort-low__r0.json`
+- **Problem.** All 360 answers in this file came from the response cache filled by an earlier
+  pass (`n_cache_hits` 360), so the file records the requested temperature 0.0 as applied
+  (`effective_temperature` 0.0, no dropped parameter). gpt-6.2-sol refuses a temperature
+  setting, and the calls behind these answers ran at the API default, as the model's other
+  result files record.
+- **Resolution.** None needed for the analysis. Read this file's temperature fields as the
+  request, not as what was applied.
+
+## 34. One flat item was refused by the provider's safety filter
+
+- **Status:** documented — counted as an error
+- **Location:** `results/v3/flat/openai__gpt-6-luna__p3__effort-none__r0.json` and `__r1.json`,
+  item `flat:and:L112:032`
+- **Problem.** In both runs of gpt-6-luna without reasoning, the API refused this item with
+  HTTP 400 ("Your request was flagged by our safety system"), so the run has no answer for it.
+- **Resolution.** The item counts as an error, as every failed call does, and the paper
+  reports it.
+
+## 35. 115 gpt-6.2-sol grid calls failed when the account ran out of credit
+
+- **Status:** resolved (asked again on 12 Dec 2026, commit 6619bd6)
+- **Location:** `results/v3/grid/openai__gpt-6.2-sol__p3__effort-low__r1.json`
+- **Problem.** In the first pass of grid run 1, 115 calls failed with HTTP 429 ("no credits
+  remaining"). 109 of them fell at depths 2–4 with 56 conditions, so counting them as errors
+  made depth look protective (odds ratio 1.44 per level).
+- **Resolution.** The failed calls were asked again with the same settings
+  (`--designs grid --replicate-start 1 --replicates 1`): 115 new calls, the 685 earlier
+  answers reused from the cache, no failures. The released file is the completed run.

@@ -94,7 +94,7 @@ and a parameter change invalidates the cache rather than silently reusing it.
 The offline analyses that go with these runs (per-depth structure, the Arm 1 re-score) are
 in `RUN.md` §8; `make revision` runs them.
 
-## v3 designs (in progress)
+## v3 designs
 
 The size-matched set and the size sweep balance the label overall but not within the
 root operator, so a rule that reads only the operator (AND means "not met", OR means
@@ -111,6 +111,25 @@ make v3-items && make v3-offline                  # no key
 make run-v3 MODEL=openai V3_LLM=gpt-4o-mini       # two replicates by default
 make v3-report                                    # results/v3/report.md
 ```
+
+### The CMPB paper (release 0.4.0)
+
+Six setups answered every v3 item twice: gpt-4o-mini with prompt 3, step by step and per
+condition; gpt-6-luna with reasoning off and high; and gpt-6.2-sol with reasoning low. Their
+per-item answers are in `results/v3/<design>/`. Every number and figure in the paper comes
+from the released files, with no key and no network:
+
+```bash
+make v3-report                     # accuracy, regressions, equivalence and McNemar tests
+make cmpb-numbers                  # results/cmpb/numbers.json: every other number in the paper
+python scripts/cmpb_numbers.py --verify   # check the committed numbers against a fresh computation
+make chia-sizes CHIA=data/external/chia_with_scope.zip    # sizes of real criteria and trials
+make cmpb-figures CHIA=data/external/chia_with_scope.zip  # Figures 1-2 (pip install -e ".[plot]")
+```
+
+`results/cmpb/numbers.md` summarises the main table. Chia (CC BY 4.0,
+[doi:10.6084/m9.figshare.11855817](https://doi.org/10.6084/m9.figshare.11855817)) is not
+redistributed; download `chia_with_scope.zip` into `data/external/`.
 
 ## Leaderboard
 

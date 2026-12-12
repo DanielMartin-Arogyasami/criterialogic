@@ -1,0 +1,1274 @@
+{
+ "setups": {
+  "openai:gpt-4o-mini:p3": {
+   "name": "gpt-4o-mini, prompt 3",
+   "grid": [
+    0.572,
+    0.547,
+    0.596
+   ],
+   "flat": [
+    0.711,
+    0.677,
+    0.743
+   ],
+   "not_pairs": [
+    0.535,
+    0.491,
+    0.58
+   ],
+   "size_or": [
+    0.618,
+    0.491,
+    0.777,
+    0.0
+   ],
+   "depth_or": [
+    0.958,
+    0.79,
+    1.161,
+    0.6615
+   ],
+   "depth_or_ci95_unrounded": [
+    0.78994,
+    1.16146
+   ],
+   "interaction": [
+    0.916,
+    0.773,
+    1.084,
+    0.3058
+   ],
+   "tost": [
+    0.815,
+    1.126,
+    0.1122,
+    false
+   ],
+   "tost_ci90_unrounded": [
+    0.8148,
+    1.12602
+   ]
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "name": "gpt-4o-mini, step by step",
+   "grid": [
+    0.636,
+    0.612,
+    0.659
+   ],
+   "flat": [
+    0.767,
+    0.734,
+    0.796
+   ],
+   "not_pairs": [
+    0.646,
+    0.602,
+    0.687
+   ],
+   "size_or": [
+    0.734,
+    0.651,
+    0.827,
+    0.0
+   ],
+   "depth_or": [
+    0.93,
+    0.844,
+    1.024,
+    0.1404
+   ],
+   "depth_or_ci95_unrounded": [
+    0.84364,
+    1.02434
+   ],
+   "interaction": [
+    1.038,
+    0.954,
+    1.129,
+    0.3917
+   ],
+   "tost": [
+    0.857,
+    1.008,
+    0.0353,
+    true
+   ],
+   "tost_ci90_unrounded": [
+    0.8569,
+    1.00849
+   ]
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "name": "gpt-4o-mini, per condition",
+   "grid": [
+    0.751,
+    0.729,
+    0.771
+   ],
+   "flat": [
+    0.703,
+    0.668,
+    0.735
+   ],
+   "not_pairs": [
+    0.787,
+    0.749,
+    0.822
+   ],
+   "size_or": [
+    0.598,
+    0.502,
+    0.712,
+    0.0
+   ],
+   "depth_or": [
+    1.196,
+    1.045,
+    1.368,
+    0.0093
+   ],
+   "depth_or_ci95_unrounded": [
+    1.04507,
+    1.36814
+   ],
+   "interaction": [
+    1.022,
+    0.908,
+    1.151,
+    0.7187
+   ],
+   "tost": [
+    1.068,
+    1.339,
+    0.5935,
+    false
+   ],
+   "tost_ci90_unrounded": [
+    1.06795,
+    1.33883
+   ]
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "name": "gpt-6-luna, reasoning off",
+   "grid": [
+    0.656,
+    0.632,
+    0.679
+   ],
+   "flat": [
+    0.896,
+    0.871,
+    0.916
+   ],
+   "not_pairs": [
+    0.658,
+    0.615,
+    0.699
+   ],
+   "size_or": [
+    0.644,
+    0.552,
+    0.751,
+    0.0
+   ],
+   "depth_or": [
+    1.072,
+    0.955,
+    1.205,
+    0.2396
+   ],
+   "depth_or_ci95_unrounded": [
+    0.95453,
+    1.20456
+   ],
+   "interaction": [
+    1.012,
+    0.913,
+    1.121,
+    0.8269
+   ],
+   "tost": [
+    0.973,
+    1.182,
+    0.0591,
+    false
+   ],
+   "tost_ci90_unrounded": [
+    0.97255,
+    1.18224
+   ]
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "name": "gpt-6-luna, reasoning high",
+   "grid": [
+    0.951,
+    0.939,
+    0.96
+   ],
+   "flat": [
+    0.961,
+    0.944,
+    0.973
+   ],
+   "not_pairs": [
+    0.981,
+    0.965,
+    0.99
+   ],
+   "size_or": [
+    0.572,
+    0.429,
+    0.763,
+    0.0001
+   ],
+   "depth_or": [
+    0.864,
+    0.666,
+    1.122,
+    0.2727
+   ],
+   "depth_or_ci95_unrounded": [
+    0.66594,
+    1.12165
+   ],
+   "interaction": [
+    1.133,
+    0.895,
+    1.435,
+    0.299
+   ],
+   "tost": [
+    0.694,
+    1.076,
+    0.4502,
+    false
+   ],
+   "tost_ci90_unrounded": [
+    0.69444,
+    1.07561
+   ]
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "name": "gpt-6.2-sol, reasoning low",
+   "grid": [
+    0.977,
+    0.968,
+    0.983
+   ],
+   "flat": [
+    0.967,
+    0.951,
+    0.977
+   ],
+   "not_pairs": [
+    0.992,
+    0.979,
+    0.997
+   ],
+   "size_or": [
+    0.61,
+    0.392,
+    0.951,
+    0.029
+   ],
+   "depth_or": [
+    0.891,
+    0.591,
+    1.344,
+    0.5831
+   ],
+   "depth_or_ci95_unrounded": [
+    0.59143,
+    1.3437
+   ],
+   "interaction": [
+    0.93,
+    0.64,
+    1.35,
+    0.7012
+   ],
+   "tost": [
+    0.632,
+    1.258,
+    0.41,
+    false
+   ],
+   "tost_ci90_unrounded": [
+    0.63176,
+    1.25792
+   ]
+  }
+ },
+ "flat_all_required_and": {
+  "openai:gpt-4o-mini:p3": {
+   "7": 0.944,
+   "14": 0.694,
+   "28": 0.389,
+   "56": 0.056,
+   "112": 0.0
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "7": 0.972,
+   "14": 0.75,
+   "28": 0.278,
+   "56": 0.417,
+   "112": 0.222
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "7": 0.917,
+   "14": 0.528,
+   "28": 0.056,
+   "56": 0.194,
+   "112": 0.111
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "7": 1.0,
+   "14": 0.833,
+   "28": 0.833,
+   "56": 0.778,
+   "112": 0.472
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "7": 1.0,
+   "14": 0.944,
+   "28": 0.944,
+   "56": 0.917,
+   "112": 0.944
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "7": 1.0,
+   "14": 1.0,
+   "28": 0.944,
+   "56": 0.889,
+   "112": 0.75
+  }
+ },
+ "flat_all_required_or": {
+  "openai:gpt-4o-mini:p3": {
+   "7": 0.861,
+   "14": 0.722,
+   "28": 0.861,
+   "56": 0.778,
+   "112": 0.583
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "7": 0.972,
+   "14": 0.861,
+   "28": 0.722,
+   "56": 0.667,
+   "112": 0.667
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "7": 0.972,
+   "14": 0.639,
+   "28": 0.556,
+   "56": 0.333,
+   "112": 0.167
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "7": 1.0,
+   "14": 1.0,
+   "28": 0.861,
+   "56": 0.861,
+   "112": 0.583
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "7": 1.0,
+   "14": 1.0,
+   "28": 0.944,
+   "56": 0.833,
+   "112": 0.889
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "7": 1.0,
+   "14": 1.0,
+   "28": 0.944,
+   "56": 0.889,
+   "112": 0.917
+  }
+ },
+ "not_pairs_versions": {
+  "openai:gpt-4o-mini:p3": {
+   "whole": 0.531,
+   "one_level": 0.5,
+   "to_atoms": 0.575
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "whole": 0.65,
+   "one_level": 0.556,
+   "to_atoms": 0.731
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "whole": 0.8,
+   "one_level": 0.781,
+   "to_atoms": 0.781
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "whole": 0.656,
+   "one_level": 0.588,
+   "to_atoms": 0.731
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "whole": 0.975,
+   "one_level": 0.981,
+   "to_atoms": 0.988
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "whole": 1.0,
+   "one_level": 0.981,
+   "to_atoms": 0.994
+  }
+ },
+ "not_pairs_mcnemar_min_p": {
+  "openai:gpt-4o-mini:p3": 0.125,
+  "openai:gpt-4o-mini:p3-cot": 0.0107,
+  "openai_per_condition:gpt-4o-mini:p3-pc": 0.625,
+  "openai:gpt-6-luna:p3:effort-none": 0.2005,
+  "openai:gpt-6-luna:p3:effort-high": 1.0,
+  "openai:gpt-6.2-sol:p3:effort-low": 0.5
+ },
+ "flat_settled_by_k": {
+  "openai:gpt-4o-mini:p3": {
+   "k=1": 0.792,
+   "k=2": 0.85,
+   "k=4": 0.858
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "k=1": 0.8,
+   "k=2": 0.9,
+   "k=4": 0.942
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "k=1": 0.9,
+   "k=2": 0.975,
+   "k=4": 1.0
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "k=1": 0.917,
+   "k=2": 0.992,
+   "k=4": 1.0
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "k=1": 0.942,
+   "k=2": 1.0,
+   "k=4": 1.0
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "k=1": 1.0,
+   "k=2": 1.0,
+   "k=4": 1.0
+  }
+ },
+ "flat_settled_by_position": {
+  "openai:gpt-4o-mini:p3": {
+   "start": 0.9,
+   "middle": 0.758,
+   "end": 0.842
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "start": 0.933,
+   "middle": 0.817,
+   "end": 0.892
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "start": 0.975,
+   "middle": 0.992,
+   "end": 0.908
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "start": 0.992,
+   "middle": 0.933,
+   "end": 0.983
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "start": 0.992,
+   "middle": 0.95,
+   "end": 1.0
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "start": 1.0,
+   "middle": 1.0,
+   "end": 1.0
+  }
+ },
+ "not_pairs_mcnemar": {
+  "openai:gpt-4o-mini:p3": [
+   {
+    "replicate": 0,
+    "versus": "one_level",
+    "whole_right_other_wrong": 2,
+    "whole_wrong_other_right": 0,
+    "mcnemar_exact_p": 0.5
+   },
+   {
+    "replicate": 0,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 0,
+    "whole_wrong_other_right": 4,
+    "mcnemar_exact_p": 0.125
+   },
+   {
+    "replicate": 1,
+    "versus": "one_level",
+    "whole_right_other_wrong": 3,
+    "whole_wrong_other_right": 0,
+    "mcnemar_exact_p": 0.25
+   },
+   {
+    "replicate": 1,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 1,
+    "whole_wrong_other_right": 4,
+    "mcnemar_exact_p": 0.375
+   }
+  ],
+  "openai:gpt-4o-mini:p3-cot": [
+   {
+    "replicate": 0,
+    "versus": "one_level",
+    "whole_right_other_wrong": 23,
+    "whole_wrong_other_right": 8,
+    "mcnemar_exact_p": 0.0107
+   },
+   {
+    "replicate": 0,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 14,
+    "whole_wrong_other_right": 14,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 1,
+    "versus": "one_level",
+    "whole_right_other_wrong": 14,
+    "whole_wrong_other_right": 14,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 1,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 7,
+    "whole_wrong_other_right": 20,
+    "mcnemar_exact_p": 0.0192
+   }
+  ],
+  "openai_per_condition:gpt-4o-mini:p3-pc": [
+   {
+    "replicate": 0,
+    "versus": "one_level",
+    "whole_right_other_wrong": 3,
+    "whole_wrong_other_right": 2,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 0,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 2,
+    "whole_wrong_other_right": 1,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 1,
+    "versus": "one_level",
+    "whole_right_other_wrong": 3,
+    "whole_wrong_other_right": 1,
+    "mcnemar_exact_p": 0.625
+   },
+   {
+    "replicate": 1,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 4,
+    "whole_wrong_other_right": 2,
+    "mcnemar_exact_p": 0.6875
+   }
+  ],
+  "openai:gpt-6-luna:p3:effort-none": [
+   {
+    "replicate": 0,
+    "versus": "one_level",
+    "whole_right_other_wrong": 13,
+    "whole_wrong_other_right": 8,
+    "mcnemar_exact_p": 0.3833
+   },
+   {
+    "replicate": 0,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 12,
+    "whole_wrong_other_right": 16,
+    "mcnemar_exact_p": 0.5716
+   },
+   {
+    "replicate": 1,
+    "versus": "one_level",
+    "whole_right_other_wrong": 15,
+    "whole_wrong_other_right": 9,
+    "mcnemar_exact_p": 0.3075
+   },
+   {
+    "replicate": 1,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 11,
+    "whole_wrong_other_right": 19,
+    "mcnemar_exact_p": 0.2005
+   }
+  ],
+  "openai:gpt-6-luna:p3:effort-high": [
+   {
+    "replicate": 0,
+    "versus": "one_level",
+    "whole_right_other_wrong": 1,
+    "whole_wrong_other_right": 1,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 0,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 0,
+    "whole_wrong_other_right": 1,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 1,
+    "versus": "one_level",
+    "whole_right_other_wrong": 0,
+    "whole_wrong_other_right": 1,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 1,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 0,
+    "whole_wrong_other_right": 1,
+    "mcnemar_exact_p": 1.0
+   }
+  ],
+  "openai:gpt-6.2-sol:p3:effort-low": [
+   {
+    "replicate": 0,
+    "versus": "one_level",
+    "whole_right_other_wrong": 1,
+    "whole_wrong_other_right": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 0,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 0,
+    "whole_wrong_other_right": 0,
+    "mcnemar_exact_p": 1.0
+   },
+   {
+    "replicate": 1,
+    "versus": "one_level",
+    "whole_right_other_wrong": 2,
+    "whole_wrong_other_right": 0,
+    "mcnemar_exact_p": 0.5
+   },
+   {
+    "replicate": 1,
+    "versus": "to_atoms",
+    "whole_right_other_wrong": 1,
+    "whole_wrong_other_right": 0,
+    "mcnemar_exact_p": 1.0
+   }
+  ]
+ },
+ "pooled": {
+  "depth_or": [
+   1.016,
+   0.954,
+   1.081,
+   0.6224
+  ],
+  "size_or": [
+   0.7,
+   0.649,
+   0.756
+  ],
+  "interaction": [
+   1.009,
+   0.955,
+   1.065,
+   0.7533
+  ],
+  "tost_ci90": [
+   0.964,
+   1.071
+  ],
+  "tost_p": 0.0,
+  "equivalent": true,
+  "n": 9600
+ },
+ "shortcut": {
+  "grid": {
+   "cells": 40,
+   "max_abs_deviation_from_half": 0.0,
+   "ok": true
+  },
+  "flat": {
+   "cells": 10,
+   "max_abs_deviation_from_half": 0.0,
+   "ok": true
+  },
+  "not_pairs": {
+   "cells": 8,
+   "max_abs_deviation_from_half": 0.0,
+   "ok": true
+  }
+ },
+ "depth_margin_or": 0.85,
+ "grid_by_size": {
+  "openai:gpt-4o-mini:p3": {
+   "14": 0.635,
+   "28": 0.59,
+   "56": 0.53,
+   "112": 0.533
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "14": 0.765,
+   "28": 0.628,
+   "56": 0.565,
+   "112": 0.588
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "14": 0.855,
+   "28": 0.795,
+   "56": 0.7,
+   "112": 0.653
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "14": 0.783,
+   "28": 0.683,
+   "56": 0.568,
+   "112": 0.59
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "14": 0.978,
+   "28": 0.968,
+   "56": 0.95,
+   "112": 0.908
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "14": 0.99,
+   "28": 0.983,
+   "56": 0.98,
+   "112": 0.955
+  }
+ },
+ "grid_by_depth_size": {
+  "openai:gpt-4o-mini:p3": {
+   "14": {
+    "2": 0.625,
+    "3": 0.525,
+    "4": 0.7,
+    "5": 0.7,
+    "6": 0.625
+   },
+   "28": {
+    "2": 0.65,
+    "3": 0.575,
+    "4": 0.6,
+    "5": 0.575,
+    "6": 0.55
+   },
+   "56": {
+    "2": 0.55,
+    "3": 0.5,
+    "4": 0.525,
+    "5": 0.5,
+    "6": 0.575
+   },
+   "112": {
+    "2": 0.6,
+    "3": 0.5,
+    "4": 0.513,
+    "5": 0.525,
+    "6": 0.525
+   }
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "14": {
+    "2": 0.738,
+    "3": 0.775,
+    "4": 0.775,
+    "5": 0.788,
+    "6": 0.75
+   },
+   "28": {
+    "2": 0.775,
+    "3": 0.613,
+    "4": 0.625,
+    "5": 0.625,
+    "6": 0.5
+   },
+   "56": {
+    "2": 0.575,
+    "3": 0.625,
+    "4": 0.588,
+    "5": 0.45,
+    "6": 0.588
+   },
+   "112": {
+    "2": 0.538,
+    "3": 0.613,
+    "4": 0.588,
+    "5": 0.6,
+    "6": 0.6
+   }
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "14": {
+    "2": 0.775,
+    "3": 0.9,
+    "4": 0.85,
+    "5": 0.925,
+    "6": 0.825
+   },
+   "28": {
+    "2": 0.638,
+    "3": 0.863,
+    "4": 0.9,
+    "5": 0.763,
+    "6": 0.813
+   },
+   "56": {
+    "2": 0.563,
+    "3": 0.725,
+    "4": 0.775,
+    "5": 0.713,
+    "6": 0.725
+   },
+   "112": {
+    "2": 0.538,
+    "3": 0.65,
+    "4": 0.688,
+    "5": 0.763,
+    "6": 0.625
+   }
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "14": {
+    "2": 0.75,
+    "3": 0.738,
+    "4": 0.763,
+    "5": 0.825,
+    "6": 0.838
+   },
+   "28": {
+    "2": 0.65,
+    "3": 0.75,
+    "4": 0.75,
+    "5": 0.638,
+    "6": 0.625
+   },
+   "56": {
+    "2": 0.513,
+    "3": 0.588,
+    "4": 0.613,
+    "5": 0.55,
+    "6": 0.575
+   },
+   "112": {
+    "2": 0.525,
+    "3": 0.55,
+    "4": 0.663,
+    "5": 0.575,
+    "6": 0.638
+   }
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "14": {
+    "2": 0.975,
+    "3": 0.975,
+    "4": 0.975,
+    "5": 1.0,
+    "6": 0.963
+   },
+   "28": {
+    "2": 0.988,
+    "3": 0.963,
+    "4": 1.0,
+    "5": 0.988,
+    "6": 0.9
+   },
+   "56": {
+    "2": 0.95,
+    "3": 0.975,
+    "4": 0.95,
+    "5": 0.938,
+    "6": 0.938
+   },
+   "112": {
+    "2": 0.8,
+    "3": 0.988,
+    "4": 0.938,
+    "5": 0.963,
+    "6": 0.85
+   }
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "14": {
+    "2": 0.975,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 0.975
+   },
+   "28": {
+    "2": 1.0,
+    "3": 0.963,
+    "4": 1.0,
+    "5": 0.988,
+    "6": 0.963
+   },
+   "56": {
+    "2": 1.0,
+    "3": 0.963,
+    "4": 0.938,
+    "5": 1.0,
+    "6": 1.0
+   },
+   "112": {
+    "2": 0.988,
+    "3": 0.988,
+    "4": 0.913,
+    "5": 0.938,
+    "6": 0.95
+   }
+  }
+ },
+ "met_share_grid": {
+  "openai:gpt-4o-mini:p3": 0.106,
+  "openai:gpt-4o-mini:p3-cot": 0.383,
+  "openai_per_condition:gpt-4o-mini:p3-pc": 0.437,
+  "openai:gpt-6-luna:p3:effort-none": 0.471,
+  "openai:gpt-6-luna:p3:effort-high": 0.519,
+  "openai:gpt-6.2-sol:p3:effort-low": 0.504
+ },
+ "met_share_by_size": {
+  "openai:gpt-4o-mini:p3": {
+   "14": 0.17,
+   "28": 0.11,
+   "56": 0.09,
+   "112": 0.053
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "14": 0.445,
+   "28": 0.413,
+   "56": 0.345,
+   "112": 0.328
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "14": 0.43,
+   "28": 0.435,
+   "56": 0.425,
+   "112": 0.458
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "14": 0.548,
+   "28": 0.558,
+   "56": 0.428,
+   "112": 0.35
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "14": 0.513,
+   "28": 0.518,
+   "56": 0.525,
+   "112": 0.523
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "14": 0.5,
+   "28": 0.498,
+   "56": 0.495,
+   "112": 0.525
+  }
+ },
+ "abstained": {
+  "openai:gpt-4o-mini:p3-cot | grid": 26,
+  "openai:gpt-4o-mini:p3-cot | flat": 15,
+  "openai:gpt-6-luna:p3:effort-none | flat": 2
+ },
+ "replicate_agreement": {
+  "openai:gpt-4o-mini:p3": 0.984,
+  "openai:gpt-4o-mini:p3-cot": 0.812,
+  "openai_per_condition:gpt-4o-mini:p3-pc": 0.959,
+  "openai:gpt-6-luna:p3:effort-none": 0.956,
+  "openai:gpt-6-luna:p3:effort-high": 0.97,
+  "openai:gpt-6.2-sol:p3:effort-low": 0.989
+ },
+ "costs": {
+  "openai:gpt-4o-mini:p3": {
+   "calls": 2800,
+   "prompt_M": 3.446,
+   "output_M": 0.139,
+   "reasoning_tokens": 0,
+   "output_per_call": 49.8,
+   "reasoning_per_call": 0.0,
+   "usd": 0.6
+  },
+  "openai:gpt-4o-mini:p3-cot": {
+   "calls": 2800,
+   "prompt_M": 3.569,
+   "output_M": 2.96,
+   "reasoning_tokens": 0,
+   "output_per_call": 1057.0,
+   "reasoning_per_call": 0.0,
+   "usd": 2.31
+  },
+  "openai_per_condition:gpt-4o-mini:p3-pc": {
+   "calls": 2800,
+   "prompt_M": 3.302,
+   "output_M": 2.873,
+   "reasoning_tokens": 0,
+   "output_per_call": 1026.0,
+   "reasoning_per_call": 0.0,
+   "usd": 2.22
+  },
+  "openai:gpt-6-luna:p3:effort-none": {
+   "calls": 2798,
+   "prompt_M": 3.438,
+   "output_M": 0.196,
+   "reasoning_tokens": 0,
+   "output_per_call": 69.9,
+   "reasoning_per_call": 0.0,
+   "usd": 0.44
+  },
+  "openai:gpt-6-luna:p3:effort-high": {
+   "calls": 2800,
+   "prompt_M": 3.443,
+   "output_M": 1.734,
+   "reasoning_tokens": 1543540,
+   "output_per_call": 619.4,
+   "reasoning_per_call": 551.3,
+   "usd": 1.21
+  },
+  "openai:gpt-6.2-sol:p3:effort-low": {
+   "calls": 2800,
+   "prompt_M": 3.443,
+   "output_M": 0.159,
+   "reasoning_tokens": 450,
+   "output_per_call": 56.8,
+   "reasoning_per_call": 0.2,
+   "usd": 8.48
+  }
+ },
+ "flat_at_7": {
+  "openai:gpt-4o-mini:p3": 0.91,
+  "openai:gpt-4o-mini:p3-cot": 0.986,
+  "openai_per_condition:gpt-4o-mini:p3-pc": 0.972,
+  "openai:gpt-6-luna:p3:effort-none": 1.0,
+  "openai:gpt-6-luna:p3:effort-high": 1.0,
+  "openai:gpt-6.2-sol:p3:effort-low": 1.0
+ },
+ "per_condition": {
+  "n_judgments": 132048,
+  "truth_values": {
+   "True": 66178,
+   "False": 65870
+  },
+  "answers": {
+   "True": 62897,
+   "False": 60953,
+   "None": 8121,
+   "missing": 77
+  },
+  "error_rate": 0.1515,
+  "by_size_three_ways": {
+   "7": {
+    "n": 1008,
+    "nulls": 116,
+    "wrong_null_false_n": 19,
+    "null_share": 0.1151,
+    "wrong_null_wrong": 0.1339,
+    "wrong_null_false": 0.0188,
+    "wrong_excl_null": 0.0213
+   },
+   "14": {
+    "n": 10976,
+    "nulls": 1265,
+    "wrong_null_false_n": 468,
+    "null_share": 0.1153,
+    "wrong_null_wrong": 0.1573,
+    "wrong_null_false": 0.0426,
+    "wrong_excl_null": 0.0476
+   },
+   "28": {
+    "n": 15232,
+    "nulls": 1342,
+    "wrong_null_false_n": 891,
+    "null_share": 0.0881,
+    "wrong_null_wrong": 0.1431,
+    "wrong_null_false": 0.0585,
+    "wrong_excl_null": 0.0603
+   },
+   "56": {
+    "n": 43904,
+    "nulls": 2738,
+    "wrong_null_false_n": 3994,
+    "null_share": 0.0624,
+    "wrong_null_wrong": 0.1474,
+    "wrong_null_false": 0.091,
+    "wrong_excl_null": 0.0907
+   },
+   "112": {
+    "n": 60928,
+    "nulls": 2660,
+    "wrong_null_false_n": 7202,
+    "null_share": 0.0437,
+    "wrong_null_wrong": 0.1559,
+    "wrong_null_false": 0.1182,
+    "wrong_excl_null": 0.1173
+   }
+  },
+  "errors_by_kind": {
+   "numeric": {
+    "n": 22432,
+    "wrong": 2814
+   },
+   "plain": {
+    "n": 57100,
+    "wrong": 8996
+   },
+   "temporal any_history": {
+    "n": 33830,
+    "wrong": 4533
+   },
+   "temporal current": {
+    "n": 8570,
+    "wrong": 478
+   },
+   "temporal for_at_least": {
+    "n": 260,
+    "wrong": 48
+   },
+   "temporal within": {
+    "n": 9856,
+    "wrong": 3140
+   }
+  },
+  "unlisted_plain": {
+   "n": 14310,
+   "answered_null": 4909
+  },
+  "within_true": {
+   "n": 5016,
+   "answered_false": 2527
+  },
+  "numeric_true_answered_false": {
+   "between": 0.0308,
+   "ge": 0.1156,
+   "gt": 0.1976,
+   "le": 0.0597,
+   "lt": 0.1946
+  },
+  "numeric_true_n": {
+   "between": 1072,
+   "ge": 4818,
+   "gt": 1888,
+   "le": 452,
+   "lt": 2950
+  },
+  "null_as_false_accuracy": {
+   "flat": 0.703,
+   "grid": 0.783,
+   "not_pairs": 0.869
+  }
+ },
+ "chia": {
+  "n_criteria_with_entities": 10735,
+  "n_lines_without_entities": 1674,
+  "mean": 2.492,
+  "quantiles": {
+   "p50": 2.0,
+   "p75": 3.0,
+   "p90": 5.0,
+   "p95": 6.3,
+   "p99": 12.0
+  },
+  "max": 46,
+  "share_at_least": {
+   "2": 0.5886,
+   "4": 0.1898,
+   "7": 0.05,
+   "14": 0.0056,
+   "28": 0.0004,
+   "56": 0.0,
+   "112": 0.0
+  },
+  "with_or_group": 0.3682,
+  "with_negation": 0.0708,
+  "trials": {
+   "n_trials": 993,
+   "criteria_per_trial": {
+    "mean": 10.81,
+    "p10": 4.0,
+    "p25": 6.0,
+    "p50": 9.0,
+    "p75": 14.0,
+    "p90": 19.0,
+    "p95": 25.0,
+    "max": 60
+   },
+   "conditions_per_trial": {
+    "mean": 26.94,
+    "p10": 8.0,
+    "p25": 12.0,
+    "p50": 19.0,
+    "p75": 33.0,
+    "p90": 57.0,
+    "p95": 77.0,
+    "max": 192
+   },
+   "inclusion_conditions_per_trial": {
+    "mean": 8.98,
+    "p10": 2.0,
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 10.0,
+    "p90": 19.0,
+    "p95": 27.0,
+    "max": 70
+   },
+   "exclusion_conditions_per_trial": {
+    "mean": 17.96,
+    "p10": 3.0,
+    "p25": 7.0,
+    "p50": 12.0,
+    "p75": 22.0,
+    "p90": 41.8,
+    "p95": 53.0,
+    "max": 173
+   },
+   "share_at_least": {
+    "2": 0.998,
+    "4": 0.9869,
+    "7": 0.9486,
+    "14": 0.6939,
+    "28": 0.3152,
+    "56": 0.1118,
+    "112": 0.0131
+   },
+   "inclusion_share_at_least": {
+    "2": 0.9627,
+    "4": 0.7644,
+    "7": 0.4542,
+    "14": 0.1732,
+    "28": 0.0493,
+    "56": 0.007,
+    "112": 0.0
+   },
+   "exclusion_share_at_least": {
+    "2": 0.9376,
+    "4": 0.8922,
+    "7": 0.7684,
+    "14": 0.4592,
+    "28": 0.1893,
+    "56": 0.0463,
+    "112": 0.002
+   }
+  },
+  "share_at_most_2": 0.6708
+ }
+}

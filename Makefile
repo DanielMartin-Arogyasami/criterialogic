@@ -13,7 +13,7 @@ else
 VENV_PY = .venv/bin/python
 endif
 
-.PHONY: help setup check data run-offline run-llm paper supplement verify verify-paper annotate-export annotate-report finish release clean revision run-size-matched run-size-sweep v3-items v3-offline run-v3 v3-report chia-sizes released-checks
+.PHONY: help setup check data run-offline run-llm paper supplement verify verify-paper annotate-export annotate-report finish release clean revision run-size-matched run-size-sweep v3-items v3-offline run-v3 v3-report chia-sizes released-checks cmpb-numbers cmpb-figures
 
 help:
 	@echo "CriteriaLogic — make targets (in the order you need them)"
@@ -42,6 +42,8 @@ help:
 	@echo "  v3-report        analyse every v3 result file -> results/v3/report.md"
 	@echo "  chia-sizes       CHIA=path/to/chia_with_scope.zip -> results/chia_sizes.md"
 	@echo "  released-checks  operator rule, outer NOT, currency and fragments on the released sets"
+	@echo "  cmpb-numbers     every number in the CMPB paper -> results/cmpb/numbers.json (no key)"
+	@echo "  cmpb-figures     CHIA=path/to/chia_with_scope.zip -> results/cmpb/figure*.png (needs .[plot])"
 
 setup:
 	$(PY) -m venv .venv
@@ -154,3 +156,11 @@ chia-sizes:
 
 released-checks:
 	$(PY) scripts/released_set_checks.py
+
+# --- The CMPB paper: every number and figure from the released files -------------------
+cmpb-numbers:
+	$(PY) scripts/cmpb_numbers.py
+
+cmpb-figures:
+	@test -n "$(CHIA)" || (echo "Set CHIA=path/to/chia_with_scope.zip (https://doi.org/10.6084/m9.figshare.11855817)" && exit 1)
+	$(PY) scripts/cmpb_figures.py --chia $(CHIA)
