@@ -1,0 +1,5400 @@
+{
+  "task": "compositional",
+  "model": {
+    "name": "openai",
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "prompt_version": "3",
+    "api_key_env": "OPENAI_API_KEY",
+    "requested_temperature": 0.0,
+    "effective_temperature": 0.0,
+    "dropped_parameters": [],
+    "reasoning_effort": "none",
+    "served_models": [
+      "gpt-6-luna"
+    ],
+    "system_fingerprints": [],
+    "usage_totals": {
+      "prompt_tokens": 248738,
+      "completion_tokens": 18552,
+      "total_tokens": 267290,
+      "reasoning_tokens": 0
+    },
+    "n_calls_logged": 240,
+    "n_cache_hits": 0
+  },
+  "n_items": 240,
+  "provenance": {
+    "sources": [
+      "ctgov"
+    ],
+    "polarities": [
+      "inclusion"
+    ],
+    "patients": "synthetic",
+    "composition": "synthetic",
+    "n_unanswerable_items": 0,
+    "atom_source": "ctgov",
+    "generator_seed": "29"
+  },
+  "metrics": {
+    "overall_accuracy": 0.6583333333333333,
+    "overall_wilson_95": [
+      0.5963,
+      0.7154
+    ],
+    "by_depth": {
+      "3": {
+        "accuracy": 0.6583333333333333,
+        "n": 240,
+        "wilson_95": [
+          0.5963,
+          0.7154
+        ]
+      }
+    },
+    "n_items_without_depth": 0
+  },
+  "failure_taxonomy": {
+    "labeller_version": "2",
+    "categories": {
+      "logical_composition": 12,
+      "negation_polarity": 61,
+      "numeric_threshold": 6,
+      "temporal": 3
+    },
+    "n_errors": 82,
+    "n_errors_scored": 82,
+    "n_errors_unanswerable": 0,
+    "unanswerable_categories_withheld": {},
+    "distinct_rationales": 82,
+    "largest_rationale_cluster": 1,
+    "unanswerable_excluded": true,
+    "prompt_version_assessed": "3",
+    "human_only_categories": [
+      "entity_conflation",
+      "fabrication",
+      "implicit_knowledge"
+    ]
+  },
+  "calibration": {
+    "ece": 0.33533333333333326,
+    "mean_confidence": 0.9937,
+    "n_abstain": 0,
+    "usable_confidence_signal": true,
+    "selective_accuracy": {
+      "10%": 0.7159,
+      "20%": 0.7159,
+      "30%": 0.7159,
+      "40%": 0.7083,
+      "50%": 0.6917,
+      "60%": 0.6806,
+      "70%": 0.6726,
+      "80%": 0.6667,
+      "90%": 0.662,
+      "100%": 0.6583,
+      "degenerate_single_bin": false
+    }
+  },
+  "per_item_predictions": [
+    {
+      "item_id": "notpair:L014:000:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false because the patient\u2019s eGFR is not below 30.0, so the entire expression inside the outer NOT is false and the criterion holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 684,
+          "completion_tokens": 56,
+          "total_tokens": 740,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:000:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT applies to a disjunction whose branches are all false, while the crisugabalin/GLP-1 expression and the eGFR expression are both true, so the full criterion holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 688,
+          "completion_tokens": 63,
+          "total_tokens": 751,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:000:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first AND branch is true: its first group is true because hormone replacement is not currently active, its second group is true, and its third group is true because cirrhosis ascites SBP is absent; inflammatory bowel disease is absent, while the other OR branches are false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 699,
+          "completion_tokens": 79,
+          "total_tokens": 778,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:001:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is true: pre-excitation is present with age 57.41, haemoglobin is below 8.0 g/dL, and diabetic kidney disease stage 5 is present; the outer NOT therefore makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 583,
+          "completion_tokens": 70,
+          "total_tokens": 653,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:001:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each of the four NOT clauses is false: pre-excitation is present and the first parenthesized expression is true; haemoglobin is below 8.0 g/dL; and diabetic kidney disease stage 5 is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 590,
+          "completion_tokens": 67,
+          "total_tokens": 657,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:001:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch is false because pre-excitation is present and its remaining conjuncts fail; the second is false because haemoglobin is below 8 and all alternatives in its other conjunct fail; the final NOT is false because diabetic kidney disease stage 5 is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 603,
+          "completion_tokens": 75,
+          "total_tokens": 678,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:002:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each exclusion branch inside the outer NOT is false: the first lacks hypothyroidism or eGFR below 30, the second lacks the required triglyceride/history condition and also has hypersensitivity, and disseminated herpes simplex and multiple myeloma with platelets below 100 are absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 577,
+          "completion_tokens": 79,
+          "total_tokens": 656,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:002:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first exclusion is false because the required hypothyroidism-or-low-eGFR condition is false; the second is false because its triglyceride/laryngeal-malignancy/alcohol-abuse disjunction is false and NOT hypersensitivity is false, while the remaining exclusions are also false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 583,
+          "completion_tokens": 79,
+          "total_tokens": 662,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:002:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized group is true because eGFR is not below 30; the second is true because hypersensitivity is present, and the remaining groups are true because disseminated herpes simplex is absent and platelet count is not below 100.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 593,
+          "completion_tokens": 71,
+          "total_tokens": 664,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:003:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first AND branch is false because its middle clause is false (age is outside 2\u201313, biologic therapy is absent, and malignant hyperthermia makes the negated condition false); the second OR branch is true because laryngeal surgery is absent and oral contraception is present, so the inner expression is true and the outer NOT makes the criterion true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 580,
+          "completion_tokens": 95,
+          "total_tokens": 675,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:003:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner exclusion expression is false because its first AND group is false, making the outer NOT true; however, the final NOT is false because oral contraception is present and laryngeal surgery is absent, so the full criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 582,
+          "completion_tokens": 69,
+          "total_tokens": 651,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:003:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The second OR branch is true because age is not between 2 and 13, biologic therapy for IBD is absent, and malignant hyperthermia is present; the platelet-count branch is also true, and the final condition holds because laryngeal surgery is absent but oral contraception is not absent\u2014wait, this makes the final OR false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 595,
+          "completion_tokens": 92,
+          "total_tokens": 687,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:004:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch is false because BMI 17.48 is not between 18.0 and 30.0, and the second is false because hormone replacement is current, age is under 65, and diastolic pressure is at least 80; the remaining AND group is false because BMI is not over 35, acoramidis is present, and SLE is absent, so the full expression inside the outer NOT is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 658,
+          "completion_tokens": 111,
+          "total_tokens": 769,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:004:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT negates a conjunction that is false because BMI is not between 18.0 and 30.0 and the second inner conjunction also fails; the second NOT negates a disjunction that is true because SLE is absent, and the third NOT negates a false disjunction because neither significant glaucoma nor current nitrates is present, so the overall OR is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 661,
+          "completion_tokens": 98,
+          "total_tokens": 759,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:004:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first AND branch is true: its initial OR is true because BMI 17.48 is not between 18.0 and 30.0, and its second OR is true because hormone replacement is current and diastolic pressure is at least 80; therefore the overall criterion holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 674,
+          "completion_tokens": 80,
+          "total_tokens": 754,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:005:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first conjunct is true (thrombocytopenia is present and systolic pressure is at least 90), but each of the three following alternatives is false: the first fails on absent organic disease and periodontitis, the second fails because BMI is at least 23, and the third fails because age is between 2 and 15; therefore the inner expression is false and its outer NOT is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 104,
+          "total_tokens": 735,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:005:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first NOT clause is false because both thrombocytopenia and systolic blood pressure \u226590 are present, but the final NOT (analgesics) clause is true because analgesics are present, making the overall OR condition true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 636,
+          "completion_tokens": 68,
+          "total_tokens": 704,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:005:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first OR branch is false, but the second is true: its first parenthesized group is true because organic diseases are absent, its next group is true because eGFR is below 45, and its final group is true because age is between 2 and 15; the final OR branch is false because analgesics are present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 90,
+          "total_tokens": 737,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:006:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Neither inner disjunction holds: the first lacks cardiac arrhythmia and hypersensitivity, and the second lacks HIV, investigational drug, and disseminated herpes simplex; therefore the negation is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 591,
+          "completion_tokens": 61,
+          "total_tokens": 652,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:006:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Both outer NOT clauses hold: the first inner conjunction is false because cardiac arrhythmia and hypersensitivity are absent, and the second inner conjunction is false because HIV, investigational drug, and disseminated herpes simplex are absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 593,
+          "completion_tokens": 66,
+          "total_tokens": 659,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:006:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized clause is true because hypomethylating agent is present, malignant tumors and magnesium sulfate are absent, and BMI 18.64 is within 18.5\u201329.9; the second clause is true because age 80.96 is outside 19\u201379, making NOT(age between 19 and 79) true within the eGFR branch, while the other required conditions in that branch also hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 110,
+          "total_tokens": 719,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:007:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because difficult airway is present and systolic blood pressure exceeds 180 mm; either makes the expression inside the NOT true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 580,
+          "completion_tokens": 50,
+          "total_tokens": 630,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:007:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Although dopamine replacement therapy is ongoing, the criterion also requires no history of difficult airway, and this patient has a difficult-airway history.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 582,
+          "completion_tokens": 48,
+          "total_tokens": 630,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:007:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Although the first parenthesized expression is true via NOT (pre-eclampsia) and NOT (investigational drugs), the patient has a history of difficult airway, making the required NOT (difficult airway) false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 598,
+          "completion_tokens": 67,
+          "total_tokens": 665,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:008:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The innermost conjunction is false because inherited muscle disorder is absent, making the full expression inside the outer NOT false; therefore the criterion holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 50,
+          "total_tokens": 697,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:008:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each negated group is false: the first group has no qualifying blood pressure, haemoglobin, or recent kidney injury; the second has no qualifying depression/low weight, creatinine, vaccine, malignancy, or suicidal behavior; the third is true internally due to major psychiatric disorder and NSAID use; and inherited muscle disorder is absent, making its negation true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 653,
+          "completion_tokens": 95,
+          "total_tokens": 748,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:008:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch holds because systolic blood pressure is not above 180, haemoglobin is not below 8, and there was no acute kidney injury within 30 days.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 665,
+          "completion_tokens": 57,
+          "total_tokens": 722,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:009:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false because secondary hypertension requiring disease-specific therapy is absent, so the negated expression is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 618,
+          "completion_tokens": 44,
+          "total_tokens": 662,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:009:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first NOT is false because smoking and angle-closure glaucoma are present, but the second NOT is true because age is at least 16; therefore the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 621,
+          "completion_tokens": 57,
+          "total_tokens": 678,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:009:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first OR branch is false, but the second is true because age is at least 16, hemoglobin is below 80, propofol for induction is absent, and LDL is below 3, making its middle AND clause true; its final OR clause is also true because eGFR is at least 20.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 87,
+          "total_tokens": 719,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:010:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The inner expression is true because prohibited concomitant medication is currently active, making its negation false; the outer NOT therefore makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 663,
+          "completion_tokens": 50,
+          "total_tokens": 713,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:010:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false because BMI 30.48 is not between 18.0 and 30.0; therefore its negation is true, but the full condition also requires no history of liver biopsy showing cirrhosis, which holds, plus current prohibited medication and romosozumab history, which hold\u2014so the condition is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 662,
+          "completion_tokens": 92,
+          "total_tokens": 754,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:010:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first three OR branches are false, the BMI branch is true, and the age/analgesics branch is false; however, the required liver-cirrhosis NOT condition and both medication conditions hold, so the full AND condition is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 684,
+          "completion_tokens": 71,
+          "total_tokens": 755,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:011:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner expression is true (for example, diastolic blood pressure is at least 80 mmHg and topical corticosteroid eye drops occurred within 90 days), so its negation is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 61,
+          "total_tokens": 693,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:011:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is true because diastolic pressure is at least 80 and eye drops occurred within 90 days, so its NOT is false and the overall AND condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 634,
+          "completion_tokens": 61,
+          "total_tokens": 695,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:011:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first disjunction is false because both diastolic blood pressure is at least 80 mmHg and topical corticosteroid eye drops occurred within 90 days; therefore the full AND condition fails.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 651,
+          "completion_tokens": 60,
+          "total_tokens": 711,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:012:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT is true because the inner conjunction is false: infections are absent, and the final OR is false since the prohibited medication is not current, the contraindication and pollen allergy are absent, and cirrhosis on liver biopsy is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 71,
+          "total_tokens": 711,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:012:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The infection-history term is absent, so its negation is true and makes the outer OR condition hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 648,
+          "completion_tokens": 42,
+          "total_tokens": 690,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:012:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first large disjunction is true because infections are absent, making NOT(infections at any time in history) true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 656,
+          "completion_tokens": 45,
+          "total_tokens": 701,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:013:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner first disjunction is true (hemoglobin is below 100, and its other branch conditions also hold), while the final disjunction is true because AL amyloidosis is present; with severe renal dysfunction present, the full expression inside the outer NOT is true, so the criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 612,
+          "completion_tokens": 81,
+          "total_tokens": 693,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:013:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT is false because its inner expression is true (hemoglobin is below 100), while NOT severe renal dysfunction is false; the final NOT is also false because AL amyloidosis is present, making the overall OR false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 618,
+          "completion_tokens": 68,
+          "total_tokens": 686,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:013:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is true because the OR branch NOT (severe renal dysfunction) is false, but the final branch is true: age is below 24, ejection fraction is not above 40%, ocular condition and hypersensitivity are both absent, and AL amyloidosis is present, making NOT (AL amyloidosis) false\u2014wait, this branch is therefore false; however, the first branch is also false, so the overall condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 629,
+          "completion_tokens": 112,
+          "total_tokens": 741,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:014:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each branch inside the negated expression is false: asthma does not meet the age threshold, and the acid-suppressive-medication branch fails because those medications are absent and creatinine is below 1.0; therefore the NOT condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 562,
+          "completion_tokens": 70,
+          "total_tokens": 632,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:014:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each negated conjunction is false: the anti-VEGF finding is absent, difficult airway is absent, the asthma conjunction fails because age is below 6, and the final conjunction fails because acid-suppressive medications are absent and creatinine is below 1.0.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 566,
+          "completion_tokens": 76,
+          "total_tokens": 642,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:014:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first conjunct is true, but the final parenthesized disjunction is false: systemic corticosteroids is true while lactose intolerance is present, and the other two alternatives are false because pegcetacoplan use and breast cancer are present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 579,
+          "completion_tokens": 68,
+          "total_tokens": 647,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:015:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first inner branch is true, but the second is false because ejection fraction is not greater than 40%; therefore the negated overall expression is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 628,
+          "completion_tokens": 53,
+          "total_tokens": 681,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:015:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is true: all its components hold, including age not between 1 and 12, the renal/weight disjunction, the BMI/Still\u2019s/pituitary-adrenal disjunction, and chronic liver disease; therefore its outer NOT is false. The second negated conjunction is also true because ejection fraction is not above 40%, optic nerve pathology is absent, and antihypertensive therapy is current, so its outer NOT is false; the overall AND is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 122,
+          "total_tokens": 752,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:015:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized OR is false because every branch is false, and the second parenthesized condition is also false because ejection fraction is not above 40%, optic nerve pathology is absent, and antihypertensive therapy is ongoing.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 70,
+          "total_tokens": 712,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:016:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because its enclosed condition is true: the first grouped clause is true via NOT(bmi \u2265 27) and platelets < 100, and the later clause is true via NOT(liver cirrhosis) since cirrhosis is absent; hemochromatosis is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 626,
+          "completion_tokens": 85,
+          "total_tokens": 711,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:016:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final disjunct is NOT hemochromatosis, which is false because hemochromatosis is present; therefore the outer OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 53,
+          "total_tokens": 683,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:016:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first AND branch is true because rilpivirine-containing products are not currently active, making its NOT condition true; therefore the outer OR holds regardless of the other branches.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 636,
+          "completion_tokens": 56,
+          "total_tokens": 692,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:017:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is true: platelet count is above 75, vascular disease is present, communicable disease is present, and ejection fraction is at least 50%; the outer NOT therefore makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 64,
+          "total_tokens": 664,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:017:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The platelet-count clause is false, but the first NOT clause is true because its inner expression is true (vascular disease is present); the communicable-disease/BMI clause and the ejection-fraction/coagulopathy clause are also true after their respective NOTs.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 74,
+          "total_tokens": 673,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:017:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Platelet count is above 75; the first OR branch fails because vascular disease is present, and its remaining required subconditions are not all met (the time-limited findings are outside their windows and the required final OR group has no listed positive finding). The second branch fails because communicable disease is present, and the third fails because ejection fraction is not below 50%; the unlisted findings are absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 612,
+          "completion_tokens": 104,
+          "total_tokens": 716,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:018:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first inner conjunction is false because antiarrhythmic medication is present, while the second is false because corticosteroids for asthma are absent; the third is false because pheochromocytoma is present, so the OR expression is false and its outer NOT is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 628,
+          "completion_tokens": 76,
+          "total_tokens": 704,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:018:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is true: its diabetes requirement is absent, but the inner conjunction also requires diabetes, so it is false\u2014however, the second negated conjunction is true because asthma corticosteroid therapy is absent, and the third is false because pheochromocytoma is present; therefore the overall condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 86,
+          "total_tokens": 717,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:018:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized group is true because antiarrhythmic medication is present; the second is true because corticosteroids for asthma are absent; and the final group is true because pheochromocytoma is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 644,
+          "completion_tokens": 66,
+          "total_tokens": 710,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:019:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because eGFR is 30.22, which is greater than 30.0, making the expression inside the NOT true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 595,
+          "completion_tokens": 53,
+          "total_tokens": 648,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:019:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final conjunct requires NOT (eGFR > 30.0), but the patient's eGFR is 30.22, so that condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 54,
+          "total_tokens": 653,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:019:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized clause is true via the alpha-blocker branch, but the next clause is false because short bowel syndrome is present and the required priapism is absent; additionally, eGFR is 30.22, so NOT (eGFR > 30.0) is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 612,
+          "completion_tokens": 83,
+          "total_tokens": 695,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:020:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner first conjunction is false because hemoglobin is below 90.0 g/dL and the bleeding occurred outside the past 6 months; the other OR branches are also false, making the first parenthesized group false and the full expression inside the outer NOT false, so the criterion holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 621,
+          "completion_tokens": 81,
+          "total_tokens": 702,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:020:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first NOT encloses a disjunction that is false: the first branch fails because hemoglobin is below 90 and bleeding was more than 6 months ago, the regional-anesthesia and age/Crohn\u2019s branches are false, and the final branch fails because irreversible pulpitis is present; the outer expression therefore reduces to NOT (NOT infections OR non-small cell lung cancer), which is false because non-small cell lung cancer is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 109,
+          "total_tokens": 732,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:020:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first AND branch is false because the patient has no listed mental illness or current GLP-1 medication, triglycerides are at least 3.51, hemoglobin is below 90, and the bleeding occurred within six months; its age/Crohn\u2019s/HbA1c subclause is also false, while the final OR subclause is true. The alternative branch is false because infections are not listed, so the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 115,
+          "total_tokens": 758,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:021:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false because the inner expression is true: the LDL/age/moderate traumatic brain injury branch is false (brain injury is absent), but the biologic therapy branch is true since analgesics are absent; extensive colorectal resection is present, and the final group is true because central diabetes insipidus is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 595,
+          "completion_tokens": 90,
+          "total_tokens": 685,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:021:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first NOT clause is true because analgesics are absent, making its inner OR true; the second NOT clause is true because amyloid pathology and severe depression are absent and concurrent croup is absent, but extensive colorectal resection is present, so this clause is false\u2014however, the third NOT clause is true because romosozumab is present, eGFR is below 45, creatinine is below 30, and central diabetes insipidus is present, making its inner expression false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 598,
+          "completion_tokens": 121,
+          "total_tokens": 719,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:021:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first branch is false because both therapies are present, analgesics are absent, and the LDL/age/TBI subexpression is false; the second is false because extensive colorectal resection is present, and the third is false because central diabetes insipidus is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 610,
+          "completion_tokens": 75,
+          "total_tokens": 685,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:022:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each disqualifying branch inside the outer NOT is false: the goiter branch fails, hereditary complement deficiency and current prohibited medication are absent, and the final compound branch fails because its first group is false and its second group is false (weight is below 15 kg and hemoglobin is not above 80 g/L).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 610,
+          "completion_tokens": 85,
+          "total_tokens": 695,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:022:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT clause is true because substernal goiter is absent, hereditary complement deficiency is absent, and the prohibited medication is not currently active; the final NOT clause is also true because its first parenthesized group is false (all four alternatives are false), so the full AND condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 80,
+          "total_tokens": 700,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:022:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first three conjuncts hold, and the final OR is true because weight is below 15.0 kg and hemoglobin is not above 80.0 g/L; the prohibited medication is not currently active.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 64,
+          "total_tokens": 694,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:023:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first inner branch is true: platelet count, pneumonia, and LDL-C meet their thresholds, and the pneumonitis-related NOT condition is true because pneumonitis is absent; therefore the full expression inside the outer NOT is true, making the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 606,
+          "completion_tokens": 73,
+          "total_tokens": 679,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:023:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is true inside its NOT: platelet count, pneumonia, and LDL-C meet their thresholds, and vascular disease is present; therefore the overall AND condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 58,
+          "total_tokens": 667,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:023:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first parenthesized clause is false, but the second is true because BMI 27.98 is between 18.5 and 29.9, and the third is true because root canal is present while absence of intracranial hemorrhage is present, making its NOT condition false? Actually, the third clause is false: intraocular surgery is present, the root-canal branch is false, and brain surgery is present; therefore the full criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 115,
+          "total_tokens": 738,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:024:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false: its first group is false because neither HIV nor creatinine below 10.0 is present, and its final group is false because the eye drops were outside the 90-day window and diabetic kidney disease stage 5 is present; therefore the negated expression is true, so the overall NOT condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 90,
+          "total_tokens": 699,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:024:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each of the four top-level terms is a negation of a conjunction or disjunction that evaluates false: HIV is absent and creatinine is not below 10; BMI is in range with neither low ejection fraction nor a weight-loss device; the third inner expression is false; and the eye-drop use is outside 90 days while diabetic kidney disease stage 5 is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 613,
+          "completion_tokens": 97,
+          "total_tokens": 710,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:024:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first disjunct is true because HIV infection is absent and creatinine 10.25 is not below 10.0; independently, the second disjunct is also true because BMI is within 30\u201350, ejection fraction is not below 35, and weight-loss device is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 83,
+          "total_tokens": 706,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:025:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a true expression: the first AND group is true because mental illnesses are absent, and the second group is true because its pneumonia/subarachnoid hemorrhage/diabetes/LDL-C/optic nerve branch is satisfied.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 584,
+          "completion_tokens": 71,
+          "total_tokens": 655,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:025:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first inner OR is true because mental illnesses are absent, making its negation true; therefore the first outer branch is false. The second inner expression is true (the pneumonia, hemorrhage, diabetes, LDL-C, and optic-nerve branch holds), so its negation is false; the outer OR is therefore false\u2014correction: neither branch holds, so the criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 586,
+          "completion_tokens": 100,
+          "total_tokens": 686,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:025:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch is false because mental illnesses are absent and icosapent ethyl occurred within the past 12 months; the second branch is also false because melasma is present but colorectal cancer is present, and every NOT condition in both remaining groups is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 75,
+          "total_tokens": 675,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:026:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner disjunction is false: the first branch is absent, and the second fails because none of its threshold/risk factors are met; the outer NOT therefore holds, with bleeding disorders also absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 61,
+          "total_tokens": 692,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:026:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first exclusion is false because neither adrenal insufficiency nor acute severe ulcerative colitis is present, and the second exclusion is false because its initial risk-factor group is false; bleeding disorders are absent, so the full condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 637,
+          "completion_tokens": 67,
+          "total_tokens": 704,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:026:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first clause holds because neither adrenal insufficiency nor acute severe ulcerative colitis is present, the OR group holds because iheezo is present (and its other branch also holds), and bleeding disorders are absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 64,
+          "total_tokens": 711,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:027:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner OR is true because diastolic blood pressure exceeds 110 mmHg, chronic diabetes-related complications and liver disease are present, and the age-related subcondition is true; therefore the outer NOT makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 590,
+          "completion_tokens": 66,
+          "total_tokens": 656,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:027:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT clause is false because diastolic pressure exceeds 110, chronic diabetes-related complications and liver disease are present, and age is under 21; the overall AND condition therefore fails.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 60,
+          "total_tokens": 659,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:027:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized condition is false: root canal is absent, but the blood-pressure branch is false and the alternative conjunction is false (chronic complications and liver disease are present, while age is below 21); therefore the full AND condition fails.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 610,
+          "completion_tokens": 72,
+          "total_tokens": 682,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:028:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false because LDL-C is 11.89 mmol/L, below the required 12.0; therefore the negated conjunction is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 587,
+          "completion_tokens": 53,
+          "total_tokens": 640,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:028:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first three NOT clauses are true because LDL-C is below 12.0 mmol/L; the final negated conjunction is also true because BPH is present, making its NOT clause false, so the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 67,
+          "total_tokens": 661,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:028:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "Type 2 diabetes is present, systemic estrogen occurred within 3 months, and amyloid pathology is absent, so the second disjunct is false; LDL-C is below 12, making the third disjunct true\u2014wait, therefore the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 602,
+          "completion_tokens": 76,
+          "total_tokens": 678,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:029:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized group is true because adrenal insufficiency and atherosclerotic cardiovascular disease are present, and the second group is true because hemoglobin is \u226480 g/L; however, the final OR branch is false because platelets are not <100, so the full expression inside NOT is true and the criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 629,
+          "completion_tokens": 89,
+          "total_tokens": 718,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:029:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated group is false because all three findings are present; the second negated group is true because its inner OR is false (age is outside the range, surgery is beyond 4 weeks, and NOT(triglycerides \u2265 3.51) is false, while the other findings are absent); therefore the overall OR holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 90,
+          "total_tokens": 722,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:029:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first disjunct is false, but the second is true: the patient has no listed history of malignant tumors, is not within the 19\u201375 age range, had no major surgery within 4 weeks, has hemoglobin above 80 g/L, and triglycerides at least 3.51 mmol/L.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 86,
+          "total_tokens": 728,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:030:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first parenthesized branch is true because eGFR is below 30, making the outer NOT false; therefore the full criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 52,
+          "total_tokens": 693,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:030:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "Although eGFR is below 30 and systolic blood pressure is not below 110, the first NOT clause fails because romosozumab is present and the inner OR condition is true via NOT (medications associated with seizures); therefore the full AND condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 644,
+          "completion_tokens": 77,
+          "total_tokens": 721,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:030:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first parenthesized condition is false: eGFR is below 30 and systolic pressure is not below 110, but both OR branches fail; therefore the full AND condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 656,
+          "completion_tokens": 61,
+          "total_tokens": 717,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:031:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner OR is true because hemoglobin is 91.25 g/L (at least 90.0), so the negated expression is false and the overall NOT condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 638,
+          "completion_tokens": 60,
+          "total_tokens": 698,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:031:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion requires NOT (hemoglobin >= 90.0 g/L), but the patient's hemoglobin is 91.25 g/L, making that conjunct false and the overall AND condition false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 60,
+          "total_tokens": 702,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:031:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first conjunct fails because hemoglobin is 91.25 g/L, so NOT (hemoglobin >= 90.0 g/L) is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 653,
+          "completion_tokens": 52,
+          "total_tokens": 705,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:032:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized factor is false because laryngeal surgery is present, the BMI is not greater than 35, and the required pre-excitation finding is absent; therefore the full inner conjunction is false, and its outer negation is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 605,
+          "completion_tokens": 73,
+          "total_tokens": 678,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:032:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first outer NOT group is true because its inner expression is false: laryngeal surgery is present, the BMI condition is false, and the required pre-excitation finding is absent; the second outer NOT group is true because its inner expression is false, and the third is true because epilepsy is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 608,
+          "completion_tokens": 83,
+          "total_tokens": 691,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:032:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch holds: laryngeal surgery is present, investigational drugs are currently active, and cirrhosis ascites SBP is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 54,
+          "total_tokens": 674,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:033:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false because its first group is false: oral contraceptives and thrombophilia are present, but risk factors for malignancy are absent, so NOT (risk factors for malignancy) is true\u2014wait, this makes that branch true; however the final group is false because hemoglobin is below 90, systolic pressure is not above 170, and BMI is at least 28, making all three alternatives false. Thus the full conjunction is false, and its outer NOT is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 576,
+          "completion_tokens": 124,
+          "total_tokens": 700,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:033:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "Each of the four top-level terms is a NOT of a parenthesized condition, and each parenthesized condition is false for this patient, making all four negations true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 580,
+          "completion_tokens": 57,
+          "total_tokens": 637,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:033:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first OR branch is true: mitochondrial disease is absent, and the parenthesized condition is true because thrombophilia is present, making NOT thrombophilia false but NOT oral contraceptives false and risk factors for malignancy absent\u2014however, the branch\u2019s AND condition is therefore false; the third branch is true because non-small cell lung cancer is absent, so NOT side effects on 2 different statins is false but NOT non-small cell lung cancer is true only, leaving that branch false; the final branch is true because hemoglobin is below 90, but systolic blood pressure does not exceed 170, so it is false. The second branch is false because pheochromocytoma and colorectal cancer are present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 592,
+          "completion_tokens": 168,
+          "total_tokens": 760,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:034:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each of the three inner OR branches is false: the first lacks a qualifying antihypertensive/valvular finding, the second lacks DXA, and the third fails its initial OR and has eGFR below 45; therefore the negation holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 656,
+          "completion_tokens": 74,
+          "total_tokens": 730,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:034:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each negated conjunction is false: the first lacks the required antihypertensive/valvular condition, the second lacks DXA, and the third fails its initial OR because ASD is present, hemoglobin is not below 11, no recent influenza antiviral use is listed, and age is outside 55\u201385.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 659,
+          "completion_tokens": 86,
+          "total_tokens": 745,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:034:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized group is true because the NSAID eye-drop occurrence was within 90 days, making its negation false, but the three-antihypertensive/valvular conjunction is false and therefore its negation is true; the second group is true because DXA is absent, and the final group is true because eGFR is below 45 and creatinine is above 1000.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 668,
+          "completion_tokens": 105,
+          "total_tokens": 773,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:035:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner expression is true because pre-eclampsia is absent, making NOT(pre-eclampsia) true; therefore the outer NOT is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 52,
+          "total_tokens": 683,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:035:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The required pre-eclampsia history is absent, so the AND condition is false regardless of the other clauses.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 633,
+          "completion_tokens": 44,
+          "total_tokens": 677,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:035:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The required pre-eclampsia history is absent, making its AND clause false and therefore the entire criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 646,
+          "completion_tokens": 44,
+          "total_tokens": 690,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:036:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is false because icosapent ethyl was last used about 600.4 days ago, outside the 12-month window, so the outer NOT makes the criterion true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 664,
+          "completion_tokens": 60,
+          "total_tokens": 724,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:036:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT-wrapped group is false because its inner expression is true (the creatinine, ocular malignancy, and platelet conditions hold); the icosapent ethyl occurrence is outside 12 months, making its NOT clause true; and the remaining NOT-wrapped groups are false because their inner expressions are true, so the overall OR holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 668,
+          "completion_tokens": 91,
+          "total_tokens": 759,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:036:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first AND branch is true: there is no history of multiple endocrine neoplasia type 2, creatinine is below 30.0, and comorbid neuropathic pain is present; therefore the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 678,
+          "completion_tokens": 69,
+          "total_tokens": 747,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:037:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner conjunction is true: the second OR branch is true, propofol for induction is present, and subarachnoid hemorrhage is present; therefore the outer NOT makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 669,
+          "completion_tokens": 61,
+          "total_tokens": 730,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:037:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first outer NOT applies to a false inner expression, while the second and third outer terms are true because their inner expressions are true (propofol for induction and subarachnoid hemorrhage, respectively), so the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 673,
+          "completion_tokens": 70,
+          "total_tokens": 743,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:037:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first branch fails because the age and blood-pressure negations are false and all four conditions in its second group are false; the second branch fails because eGFR is not below 30, propofol for induction is present, and hepatitis B is absent; the third branch fails because subarachnoid hemorrhage is present and fluocinolone acetonide in the study eye is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 688,
+          "completion_tokens": 102,
+          "total_tokens": 790,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:038:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner expression is false: its first conjunction fails because neither extensive colorectal resection nor absence of malignant tumors holds, and the other disjuncts also fail because therapeutic anticoagulation is absent and systolic pressure is not above 170; therefore the outer NOT makes the criterion true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 635,
+          "completion_tokens": 79,
+          "total_tokens": 714,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:038:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is false because its first component is false (no extensive colorectal resection and malignant tumors are present); the anticoagulation conjunction is false because therapeutic anticoagulation is absent, and systolic blood pressure is not above 170.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 72,
+          "total_tokens": 712,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:038:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized expression is true via its third branch (central diabetes insipidus, age 78.06, no corneal refractive surgery, platelets 77.5, and no crisugabalin); the anticoagulation disjunction is true because therapeutic anticoagulation is absent, and systolic blood pressure is not above 170.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 646,
+          "completion_tokens": 94,
+          "total_tokens": 740,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:039:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The inner expression is true because difficult airway is present, so its negation is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 625,
+          "completion_tokens": 39,
+          "total_tokens": 664,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:039:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a history of difficult airway, so the required NOT (difficult airway) condition is false, making the full AND criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 50,
+          "total_tokens": 680,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:039:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized expression is true because eGFR is below 20, but the required NOT difficult airway condition is false; additionally, neither branch of the final OR is satisfied.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 59,
+          "total_tokens": 699,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:000:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the criterion false because its inner conjunction holds: the first group is true via type 2 diabetes, the second via active systemic immunosuppressive agents and no severe psychiatric disorder within 2 years, and the final group is true via prostate cancer and long-acting nitrates.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1399,
+          "completion_tokens": 81,
+          "total_tokens": 1480,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:000:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT group is true because its inner disjunction is false, but the second NOT group is false because type 2 diabetes is present, making the overall OR condition true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1403,
+          "completion_tokens": 57,
+          "total_tokens": 1460,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:000:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first top-level OR branch holds: chronic diabetes-related complications are present, satisfying the first AND clause, and a weight-loss device is present, satisfying the second; the remaining clauses in that branch also hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1462,
+          "completion_tokens": 63,
+          "total_tokens": 1525,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:001:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction whose first parenthesized group is true (strong p-glycoprotein inhibitor and ejection fraction below 35%), so the full criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1373,
+          "completion_tokens": 60,
+          "total_tokens": 1433,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:001:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated group is true because strong p-glycoprotein inhibitor and ejection fraction below 35% are both present, making its outer NOT false; the remaining OR branches are also false, including the final branch because neither NOT hypersensitivity to triptan nor NOT tuberculosis is established, while the weight/platelet conjunction is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1378,
+          "completion_tokens": 91,
+          "total_tokens": 1469,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:001:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first OR branch is true: its first clause is false, but the drug-induced psoriasis clause is true because the patient is not within the specified age range, and the remaining AND clauses are also true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1431,
+          "completion_tokens": 62,
+          "total_tokens": 1493,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:002:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because its enclosed expression is true: the final OR branch holds since antiarrhythmic medication is absent? Actually it is not listed, so absent; therefore that branch is false, but the preceding branch holds because sleep bruxism is present and the other required OR groups are satisfied, making the enclosed expression true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1417,
+          "completion_tokens": 90,
+          "total_tokens": 1507,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:002:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated block is true: its first conjunction is satisfied by ejection fraction \u226550%, sickle cell disease, and creatinine <15; its next conjunction is satisfied because bleeding diathesis is present and hysterectomy is absent; and the final disjunction is satisfied by the strong P-glycoprotein inhibitor finding being absent? No such finding is listed, so that disjunction is false, making the block false and its negation true. However, the final negated block is true because acid suppressive medications and concurrent croup are present while antiarrhythmic medication is absent, so the overall criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1424,
+          "completion_tokens": 152,
+          "total_tokens": 1576,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:002:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first large OR group is false: each of its alternatives contains a false required condition, including the sickle-cell alternative because sickle cell disease is present; therefore the full AND criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1479,
+          "completion_tokens": 62,
+          "total_tokens": 1541,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:003:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition true only if every disjunct inside the large OR is false; however, the venous-thromboembolism disjunct is true because venous thromboembolism, adrenal insufficiency, autoimmune disease, and cirrhosis ascites SBP are present, and the gastrointestinal-ulcerative-disease clause is true because that disease is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1390,
+          "completion_tokens": 100,
+          "total_tokens": 1490,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:003:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion is a conjunction of negated exclusion blocks, and the block involving venous thromboembolism is true: the patient has a history of venous thromboembolism, adrenal insufficiency, and cirrhosis ascites SBP, while both gastrointestinal ulcerative disease and Parkinson\u2019s disease are absent; therefore its negation fails.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1397,
+          "completion_tokens": 91,
+          "total_tokens": 1488,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:003:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first AND group is false: its first clause is true, but none of antiarrhythmic medication, psychiatric care without the specified exclusions, or bleeding disorders is present; therefore the full criterion fails.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1451,
+          "completion_tokens": 63,
+          "total_tokens": 1514,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:004:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: the first large AND group is false because its first factor is false (the hemoglobin threshold is not met, and none of the listed alternatives in that factor holds).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1369,
+          "completion_tokens": 65,
+          "total_tokens": 1434,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:004:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first outer NOT is true because its inner expression is false: none of its four conditions holds, including hemoglobin \u226480.0 g/L; therefore the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1376,
+          "completion_tokens": 58,
+          "total_tokens": 1434,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:004:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch is true: osteoporosis and neuropathic pain are absent, ketamine abuse is present, and hemoglobin 81.09 g/L is not \u226480.0 g/L.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1442,
+          "completion_tokens": 61,
+          "total_tokens": 1503,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:005:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: the final conjunct is false because metformin has lasted at least 4 weeks, but the preceding conjunct is false because none of its alternatives holds (no qualifying age-and-brain-surgery branch, creatinine is not \u22651.0 g/g, and the allergy branch fails).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1480,
+          "completion_tokens": 88,
+          "total_tokens": 1568,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:005:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is an OR of negated clauses, and the first clause is true because stage II\u2013IV periodontitis and BMI \u226527 are both present, making its inner conjunction true and its negation false\u2014wait, the outer clause is NOT of that conjunction, so it is false; however, the endophthalmitis/alcohol-abuse clause is true, so its negation is false, while the bone-densitometry clause is true and its negation is false; the final metformin clause is false because use has lasted at least four weeks, and the remaining negated clauses are also false, so the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1491,
+          "completion_tokens": 154,
+          "total_tokens": 1645,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:005:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The final disjunct is true because metformin has been present for about 34.3 days, satisfying the criterion\u2019s NOT (metformin for at least 4 weeks) condition as false? Actually that condition is false, but the preceding disjunct is true: NOT (age \u2265 75) is true, NOT (brain surgery) is true, and NOT (diastolic blood pressure \u2265 100) is false, so the first parenthesis holds; creatinine \u2265 1.0 is true, making its negation false, so that disjunct is false. The earlier disjunct involving NOT (organic diseases) OR NOT (non-small cell lung cancer) is false, and the overall criterion is therefore false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1539,
+          "completion_tokens": 171,
+          "total_tokens": 1710,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:006:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The large parenthesized expression is true because rilpivirine-containing products are currently active, so the outer NOT makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1495,
+          "completion_tokens": 49,
+          "total_tokens": 1544,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:006:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The required current rilpivirine-containing product and VTE risk factors are present, but the first negated clause is false because its inner conjunction is true (antiseizure medication, hepatic impairment, and ejection fraction \u226550%); therefore the overall AND condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1503,
+          "completion_tokens": 79,
+          "total_tokens": 1582,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:006:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion requires every top-level AND clause to hold, but the first parenthesized clause is false: each of its four OR branches is false (including NOT ejection fraction >= 50%, since the value is 50.11%).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1568,
+          "completion_tokens": 69,
+          "total_tokens": 1637,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:007:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The pregnancy AND current nitrates AND HIV branch is true, so the large OR expression inside the outer NOT is true and the criterion as a whole is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1502,
+          "completion_tokens": 53,
+          "total_tokens": 1555,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:007:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer condition is false because the first negated exclusion block is true: its conjuncts all hold, including the history of breast cancer, platelet count \u226475, mental illness, recent opioids, and hypersensitivity to triptan.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1510,
+          "completion_tokens": 68,
+          "total_tokens": 1578,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:007:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first large OR group is false, and the required VTE/hemochromatosis clause is false; although the next grouped condition is true via the age-under-18 branch, the AIS group is false and the gastrointestinal/salpingectomy/surgery group is false, so the full AND condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1553,
+          "completion_tokens": 85,
+          "total_tokens": 1638,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:008:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false because its enclosed conjunction is false: the required SGLT2 inhibitor or pheochromocytoma finding is absent, and the final disjunction is also false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 61,
+          "total_tokens": 1497,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:008:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer condition is an AND of negated groups, and the final group is true because systolic blood pressure is not greater than 170 mmHg is false while colorectal cancer is present; therefore its negation is false, so the full criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1444,
+          "completion_tokens": 74,
+          "total_tokens": 1518,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:008:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final OR branch holds: NOT substernal goiter is true, atherosclerotic cardiovascular disease is present, NOT subarachnoid hemorrhage is true, systolic blood pressure exceeds 170 mmHg, and NOT colorectal cancer is false; the blood-pressure OR NOT colorectal cancer clause is therefore true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1496,
+          "completion_tokens": 83,
+          "total_tokens": 1579,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:009:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false because its inner conjunction is false: although the first grouped clause holds, the clause requiring severe cardiac disease contraindicating oxytocin OR autoimmune diseases OR pregnancy holds, but the following clause is false (none of its alternatives hold).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 73,
+          "total_tokens": 1509,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:009:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated group is false because HIV infection is present, so its outer NOT is true and the overall OR condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1445,
+          "completion_tokens": 47,
+          "total_tokens": 1492,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:009:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Every OR branch is false: the first branch fails its HIV requirement, the second fails the investigational-product timing condition, the third fails the severe-cardiac-disease condition, and the remaining branches each contain a false required condition; the final NOT Gilbert syndrome is also false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1502,
+          "completion_tokens": 77,
+          "total_tokens": 1579,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:010:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first inner branch is false because healthy vital pulp and caspofungin for candidemia are absent, and the second is false because neither weight-loss device nor diastolic pressure above 110 is present; however, the third branch is true (AIS, treated secondary hypertension, phentermine contraindications, autoimmune disease, and platelet count below 120 are not all met, so it is false), while the later broad branch is true: age is at least 18, BMI is not above 35, HIV is present, and the remaining required conjunction includes BMI at least 18, substernal goiter with investigational drug, and other satisfied alternatives\u2014therefore the negated overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1376,
+          "completion_tokens": 165,
+          "total_tokens": 1541,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:010:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each excluded conjunction is false: the first lacks radiotherapy and endocrine disorder, the second lacks its blood-pressure/device trigger, the third is broken by diabetic kidney disease stage 5, the fourth by absent pcp/ketamine abuse, the fifth by multiple failed conjuncts (including BMI > 35 and eGFR < 45), the sixth by absent short bowel syndrome, and the last by both LDL < 3 and absent hysterectomy.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1383,
+          "completion_tokens": 112,
+          "total_tokens": 1495,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:010:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Each top-level conjunct holds: the first, second, and third groups are satisfied by their listed negative findings or positive alternatives, the large disjunction includes the true SGLT2-inhibitor-and-mental-illness branch, the nitrates/short-bowel/antibiotics/ocular-malignancy group holds because short bowel syndrome is absent, and the final group holds because LDL is below 3.0 and hysterectomy is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1445,
+          "completion_tokens": 113,
+          "total_tokens": 1558,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:011:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because its parenthesized expression is true: hepatic impairment is present, making the final OR term true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1395,
+          "completion_tokens": 47,
+          "total_tokens": 1442,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:011:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion fails because the patient has a history of brain surgery? No\u2014brain surgery is absent, but the NOT clause involving leprosy and bleomycin hypersensitivity is violated: creatinine is not >177, so its negation is true, and leprosy and bleomycin hypersensitivity are present, making the excluded conjunction true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1401,
+          "completion_tokens": 91,
+          "total_tokens": 1492,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:011:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion is false because it requires NOT (hepatic impairment at any time in history), while hepatic impairment is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1457,
+          "completion_tokens": 45,
+          "total_tokens": 1502,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:012:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: although its first two major clauses hold, the final OR clause is false because every listed alternative is false (including current investigational drugs, mitochondrial disease with pregnancy, ocular condition, and diabetic foot ulcer grade 1\u20132).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1335,
+          "completion_tokens": 77,
+          "total_tokens": 1412,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:012:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first disjunction is false because hypersensitivity is present, making its negated clause false, and the second disjunction is also false: every inner alternative is false, including the investigational-drug clause because platelet count is not above 100. Thus the overall OR is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1345,
+          "completion_tokens": 78,
+          "total_tokens": 1423,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:012:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion is an OR of branches, and the branch NOT(qt prolongation) is true because qt prolongation is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1408,
+          "completion_tokens": 47,
+          "total_tokens": 1455,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:013:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: although its first large clause is true (including the hormonal-contraceptive/ejection-fraction branch), the required clause involving acute severe ulcerative colitis, Crohn\u2019s remission, hemoglobin, or Still\u2019s disease/nitrates is false because Crohn\u2019s remission is present but pheochromocytoma is absent, making that branch true\u2014wait, this makes the clause true; however, the final intraocular-surgery condition is true, so the conjunction holds and the outer NOT is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1449,
+          "completion_tokens": 133,
+          "total_tokens": 1582,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:013:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is an OR of several clauses, and NOT (intraocular surgery) is true because intraocular surgery is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1459,
+          "completion_tokens": 47,
+          "total_tokens": 1506,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:013:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Every top-level OR branch is false: the first fails because analgesics are present, the gastrointestinal-surgery branch fails because proximal resection is present, the MR-antagonist branch fails because opioids occurred within 3 months, the icosapent branch fails because lung cancer requiring treatment is active, and the remaining branches fail; the final NOT intraocular-surgery condition is also false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1523,
+          "completion_tokens": 100,
+          "total_tokens": 1623,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:014:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because its inner expression is true: the branch containing NOT (Gilbert syndrome) is false, but the branch with SCC in the area and allergy to capsule ingredients is true, making the full inner OR true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1316,
+          "completion_tokens": 68,
+          "total_tokens": 1384,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:014:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is false because its first clause requires both an ocular condition and hemoglobin \u226590 g/L, but hemoglobin is 87.71 g/L; therefore the outer NOT makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1318,
+          "completion_tokens": 65,
+          "total_tokens": 1383,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:014:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is a conjunction, and its final disjunction is false: fasting plasma glucose is at least 7.0, liver biopsy showing cirrhosis is absent (so its negation is true), and ocular malignancy is present (so its negation is false)\u2014actually this makes that disjunction true; however, the preceding disjunction is false because SCC is present and creatinine is below 1.0, while short bowel syndrome and romosozumab are absent and metformin was not used within 3 months, making its second branch true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1370,
+          "completion_tokens": 135,
+          "total_tokens": 1505,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:015:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false because its inner expression is true: diabetic kidney disease stage 5 is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1458,
+          "completion_tokens": 44,
+          "total_tokens": 1502,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:015:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion is a conjunction of negated exclusion clauses, and diabetic kidney disease stage 5 is present, making its explicit NOT clause false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 49,
+          "total_tokens": 1518,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:015:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion requires NOT (diabetic kidney disease stage 5), but this finding is present, making that required conjunct false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1518,
+          "completion_tokens": 46,
+          "total_tokens": 1564,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:016:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: the first required grouped condition is false because its pancreatitis requirement is absent, so the full conjunction does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1413,
+          "completion_tokens": 55,
+          "total_tokens": 1468,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:016:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final disjunction includes NOT (newly diagnosed diffuse large B-cell lymphoma), which is false, but NOT (melasma) is also false; however, NOT (pancreatitis) is true because pancreatitis is not listed and is therefore absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1422,
+          "completion_tokens": 72,
+          "total_tokens": 1494,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:016:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first large AND group is true: HIV is present but severe immunosuppression is absent, and the weight condition is false while the other listed disjuncts are false; the BMI > 35 disjunct also holds, making that group true and therefore the overall OR criterion true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1478,
+          "completion_tokens": 81,
+          "total_tokens": 1559,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:017:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: although its first exclusion group and several later groups hold, the final group is false because strong P-glycoprotein inhibitor, SLE, internal metallic devices, and non-diabetic kidney disease are all absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1422,
+          "completion_tokens": 75,
+          "total_tokens": 1497,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:017:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT clause is false because none of its listed OR conditions holds; however, the final NOT clause is also false because neither a strong P-glycoprotein inhibitor nor non-diabetic kidney disease is present, and SLE is not listed, so NOT(SLE) holds, making the parenthesized OR true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1435,
+          "completion_tokens": 87,
+          "total_tokens": 1522,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:017:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Every top-level OR branch is false: the first fails its required conjuncts, the antiarrhythmic branch fails because antiarrhythmic medication is present, the malignancy/allergy branch fails, the long fourth branch fails, hepatic impairment and chronic diabetes-related complications make their NOT clauses false, the niaoduqing branch fails, and the final branch fails because SLE is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1495,
+          "completion_tokens": 100,
+          "total_tokens": 1595,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:018:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first inner disjunction is true because chronic orofacial pain is present and psychotropic medications are not current, making its NOT true; therefore the full expression inside the outer NOT is true, and the criterion is false\u2014wait, the outer NOT makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1457,
+          "completion_tokens": 76,
+          "total_tokens": 1533,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:018:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first exclusion conjunction is true: hemoglobin is below 80 g/L, but NSAIDs affecting platelet function are present, so the required OR is false and that exclusion does not apply; however, the second exclusion conjunction is true because chronic orofacial pain is present, psychotropic medications are absent, triglycerides are not below 4.52 mmol/L, and HIV is absent, making the overall criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1466,
+          "completion_tokens": 105,
+          "total_tokens": 1571,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:018:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first required OR group is false: its first branch fails because NSAIDs affecting platelet function are present, and its second group has all three branches false; therefore the full AND criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1515,
+          "completion_tokens": 61,
+          "total_tokens": 1576,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:019:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer condition is NOT of a disjunction, and that disjunction is true: its first conjunction holds (including the present osteoporosis, active steroid use, priapism, coronary stenosis complications, and alcohol abuse), so the negated condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1353,
+          "completion_tokens": 73,
+          "total_tokens": 1426,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:019:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion is a conjunction of negated exclusion blocks, and the final condition NOT (bmi >= 28.0 kg/m2) is false because BMI is 30.14 kg/m\u00b2.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1364,
+          "completion_tokens": 62,
+          "total_tokens": 1426,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:019:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion requires NOT (organ transplantation at any time), but organ transplantation is present, so the full AND condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1422,
+          "completion_tokens": 46,
+          "total_tokens": 1468,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:020:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition true only if the entire conjunction inside it is true; although several inner clauses hold, the required allergy-to-capsule-ingredients-or-pituitary-adrenal-axis clause is true, but the final disjunction is false because its listed alternatives are all false, so the conjunction is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1391,
+          "completion_tokens": 85,
+          "total_tokens": 1476,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:020:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first NOT group is false because its inner expression is false: hemoglobin is below 80 and crisugabalin is present, while the other two branches lack required findings; all remaining top-level terms are false, including the liver-disease term and the final NOT group, whose inner expression is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1394,
+          "completion_tokens": 83,
+          "total_tokens": 1477,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:020:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch is true: hemoglobin is below 80 g/L, but crisugabalin capsules are present, making NOT (hemoglobin >= 80) OR crisugabalin true; its other AND clauses are also true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 70,
+          "total_tokens": 1523,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:021:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: although its first two large conjuncts hold, the final conjunct is false because every alternative is false (including the malignancy branch, which is blocked by significant glaucoma).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1480,
+          "completion_tokens": 65,
+          "total_tokens": 1545,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:021:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT group is false because its BMI-and-intestinal-injury branch is true, and the separate NOT group for active malignancy or severe hepatic impairment is also false; therefore the overall OR condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1485,
+          "completion_tokens": 65,
+          "total_tokens": 1550,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:021:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Every top-level OR branch evaluates false: the first fails its initial AND clause, the second fails its required AND conditions, the third is false because both exclusions are present, and the remaining branches each contain a false required conjunct.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1537,
+          "completion_tokens": 66,
+          "total_tokens": 1603,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:022:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first large OR branch is true because its first conjunct includes gastrointestinal ulcerative disease OR NOT prostate cancer, and gastrointestinal ulcerative disease is present; therefore the negated overall criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1431,
+          "completion_tokens": 59,
+          "total_tokens": 1490,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:022:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated group is false because its final OR clause is false (pre-eclampsia is absent, inflammatory bowel disease is present, and risk factors for MACE are present), so the outer AND condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1435,
+          "completion_tokens": 68,
+          "total_tokens": 1503,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:022:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first large OR group is true because prostate cancer is present and gastrointestinal ulcerative disease is present, making its first NOT-and condition false, but the separate NOT-anticoagulants and LDL-C branch is true (anticoagulants are absent and LDL-C is 12.04); the remaining AND groups are also true, including the suicide-attempt group via high-risk PSD and weight \u226510 kg and the final group via NOT severe renal dysfunction and NOT attempted suicide.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1494,
+          "completion_tokens": 116,
+          "total_tokens": 1610,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:023:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false because at least one inner OR branch is true: the dopamine-replacement branch satisfies every conjunct, including current therapy, pneumonia-or-abobotulinumtoxin-A allergy (neither is present, so this conjunct is false); however, the final antihypertensive branch is true, with active antihypertensive therapy, APT, recent metformin, abnormal liver tests, BMI 31.33, and a listed qualifying alternative in each remaining OR group.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1467,
+          "completion_tokens": 121,
+          "total_tokens": 1588,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:023:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated group is false because weight is not greater than 5.0%, so its outer NOT is true; however, the overall criterion is an AND of groups, and the final negated group is false because all its required clauses hold, making the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1474,
+          "completion_tokens": 77,
+          "total_tokens": 1551,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:023:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first AND group is false: its infection/diabetes/surgery clause is false, and all five alternatives in the following clause are false; therefore the full criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1523,
+          "completion_tokens": 58,
+          "total_tokens": 1581,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:024:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: its final conjunct requires risk factors for venous thromboembolism and at least one listed condition, but none holds (eGFR is below 60, platelet count is above 50 and oral hypoglycemic drugs are absent, the ejection fraction/immunosuppression branch fails, the bleomycin branch fails, and candidemia was outside 3 months).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1478,
+          "completion_tokens": 107,
+          "total_tokens": 1585,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:024:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The final disjunct is NOT (risk factors for venous thromboembolism), which is false because those risk factors are present; every other top-level disjunct is also false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1487,
+          "completion_tokens": 60,
+          "total_tokens": 1547,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:024:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final disjunct is true because risk factors for venous thromboembolism are present, making NOT (risk factors for venous thromboembolism) false but another disjunct is true: the egfr-based disjunct holds since eGFR is below 60, platelet count is at least 50, and its remaining conditions are satisfied.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1538,
+          "completion_tokens": 95,
+          "total_tokens": 1633,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:025:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a conjunction that is false: the intraocular-surgery branch requires psychotropic medications currently active, which are absent, and the hormonal-contraceptive branch is false because malignant tumors are present (non-small cell lung cancer).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1505,
+          "completion_tokens": 71,
+          "total_tokens": 1576,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:025:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR group is false, but the next group is true because root canal, oral contraception, and triglycerides \u22653.51 are all present; however, the overall criterion is false because the final NOT group negates a true condition, including epilepsy AND high-risk PSD.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1507,
+          "completion_tokens": 77,
+          "total_tokens": 1584,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:025:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Every top-level OR branch is false: the first two fail their required conditions, the long conjunctions contain false clauses, and the final branch fails because NOT(adrenal insufficiency) is true but its other required conjunctions include false clauses.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1564,
+          "completion_tokens": 69,
+          "total_tokens": 1633,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:026:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because its inner expression is true: the first disjunct holds since LDL is 5.34 (at least 3.0) and long-acting sedative-hypnotics occurred within 3 months, while the glaucoma disjunct also holds with significant glaucoma, active antibiotics and tuberculosis, and angle-closure glaucoma.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1390,
+          "completion_tokens": 93,
+          "total_tokens": 1483,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:026:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is true because LDL is at least 3.0 mmol/L and long-acting sedative-hypnotics occurred within 3 months, so its NOT clause is false and the overall AND criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1395,
+          "completion_tokens": 70,
+          "total_tokens": 1465,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:026:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first major AND group is false: its initial OR branch is false because LDL is at least 3.0, and its other branch is false because active tuberculosis and angle-closure glaucoma make the corresponding NOT conditions false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1454,
+          "completion_tokens": 66,
+          "total_tokens": 1520,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:027:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the criterion true only if every inner OR branch is false; the second branch is true because weight-loss device and hepatic impairment are present, high-risk PSD is present, and tuberculosis is not currently active, so the overall condition is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1413,
+          "completion_tokens": 72,
+          "total_tokens": 1485,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:027:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated clause is false because lumateperone is present, heart failure is absent, and chronic orofacial pain is absent; therefore its outer NOT is true, but the second negated clause is false because weight-loss device and hepatic impairment are present and high-risk PSD is present while tuberculosis is not current, making the full criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1420,
+          "completion_tokens": 92,
+          "total_tokens": 1512,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:027:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first conjunct is false: lumateperone is present and heart failure is absent, so both negated conditions are false, while chronic orofacial pain is absent; therefore the full AND condition cannot hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1473,
+          "completion_tokens": 64,
+          "total_tokens": 1537,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:028:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT applies to a conjunction that is false: its first grouped disjunction is false because none of its alternatives holds (including triglycerides < 4.52), so the full conjunction does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 63,
+          "total_tokens": 1511,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:028:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The final OR clause is false because amyloid pathology is absent, diastolic blood pressure is at least 100 mmHg, and healthy vital pulp is absent; however, the preceding NOT seizure-disorder clause is false, and the overall criterion is an OR of clauses, with the first NOT clause true because none of its listed exclusion combinations holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1457,
+          "completion_tokens": 91,
+          "total_tokens": 1548,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:028:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final OR branch is true: amyloid pathology is absent, diastolic blood pressure is 102.11 mmHg (at least 100.0), and healthy vital pulp is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1516,
+          "completion_tokens": 61,
+          "total_tokens": 1577,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:029:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false if its inner conjunction is true; that conjunction fails because the renal-replacement branch is false (no renal replacement therapy, and the required NOT weight < 30 condition is true but NOT autoimmune disease is true while hypersensitivity to triptan is true\u2014so this branch is actually true), while the final disjunction is true via inherited muscle disorder, but the blood-pressure-linked first group is true via oral contraception, amyloid pathology, and prostate cancer; however the second group is false because neither qualifying branch holds (LDL is above 190, BMI is below 23 with malignancy, and systemic estrogen is absent so its NOT condition plus prohibited medication is true), making the full conjunction true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1438,
+          "completion_tokens": 167,
+          "total_tokens": 1605,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:029:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The criterion is a conjunction of negated conditions, and the final negated group is false because inherited muscle disorder is present, making that group true; therefore the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 59,
+          "total_tokens": 1511,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:029:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is an OR of branches, and the branch beginning with NOT (confirmed foreign body aspiration) is true because confirmed foreign body aspiration is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1508,
+          "completion_tokens": 51,
+          "total_tokens": 1559,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:030:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition true only if every inner OR branch is false; the first inner branch is true because contraindication to prostacyclin pathway agents is present, so the negated criterion is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1390,
+          "completion_tokens": 63,
+          "total_tokens": 1453,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:030:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated exclusion block is true: its first clause is false, while the optic nerve pathology and BMI/triptan clauses are true, making the full block false; however, the later negated block involving GLP-1 medication, BMI, and Still\u2019s disease is false, and the final negated block is false, while the topical-eye-drop exclusion is also false, so the overall criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1399,
+          "completion_tokens": 106,
+          "total_tokens": 1505,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:030:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first major OR group is true because optic nerve pathology is present, and the subsequent required groups are also satisfied (including the fasting-glucose/age branch, the GLP-1/BMI branch, and the final NOT topical ophthalmic medications branch); the topical corticosteroid eye-drop occurrence was outside the 90-day window.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 87,
+          "total_tokens": 1540,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:031:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a disjunction whose first conjunction is true: recent systemic corticosteroids, heart failure, and currently active fulminant colitis are all present, so the negated condition does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1502,
+          "completion_tokens": 64,
+          "total_tokens": 1566,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:031:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first excluded-condition group is true: its first clause is true, heart failure is present, and both current fulminant colitis and recent acute kidney injury satisfy the final clause, so the outer NOT makes the criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1508,
+          "completion_tokens": 67,
+          "total_tokens": 1575,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:031:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first parenthesized group is false: each of its three OR branches contains a false condition, so the overall AND criterion cannot hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1558,
+          "completion_tokens": 49,
+          "total_tokens": 1607,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:032:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the criterion false because its inner conjunction fails: although several components hold, the required (asd OR attr-CM requiring targeted therapy) component is false, and the final NOT-pneumonitis-within-12-months component is also false because pneumonitis occurred about 560.5 days ago.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1460,
+          "completion_tokens": 87,
+          "total_tokens": 1547,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:032:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first NOT-wrapped group is true because fluocinolone use is present, making its inner NOT false and the OR group false; the outer NOT therefore holds, so the overall OR criterion is true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1463,
+          "completion_tokens": 63,
+          "total_tokens": 1526,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:032:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first OR branch is true: fluocinolone acetonide in the study eye is present, severe psychiatric disorders occurred more than 2 years ago, and anticoagulant therapy is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1522,
+          "completion_tokens": 61,
+          "total_tokens": 1583,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:033:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition false because its inner conjunction holds: each required grouped clause is satisfied, including the first OR group via its platelet/psychiatric disorder/corticosteroid/DKA branch, the second via air leaks, P-glycoprotein inhibitor and recent oral hypoglycemic drugs, and the remaining groups via their listed positive branches; antiarrhythmic medication is present, and the age branch holds because hemoglobin is below 90 and surgery was more than four weeks ago.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1432,
+          "completion_tokens": 123,
+          "total_tokens": 1555,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:033:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is an OR of negated groups, and the group containing antiarrhythmic medication or anticoagulant therapy is false because antiarrhythmic medication is present, making its negation true.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1438,
+          "completion_tokens": 64,
+          "total_tokens": 1502,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:033:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The malignant-hyperthermia branch is true: malignant hyperthermia is present, and at least one disjunct in its accompanying AND group is true (for example, air leaks are present, making NOT (air leaks) false, but NOT (strong P-glycoprotein inhibitor) and NOT (recent oral hypoglycemic drugs) are also false\u2014however, the branch\u2019s AND group is false, while the separate antiarrhythmic/anticoagulant branch is true because anticoagulant therapy is absent.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1491,
+          "completion_tokens": 129,
+          "total_tokens": 1620,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:034:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final OR branch is true: no major surgery occurred within the past 4 weeks is false, but fistula-in-ano at presentation is not listed and therefore absent\u2014however, the preceding branch is true because its first AND group holds (age \u226545 and BMI \u226525 are true, while the other OR terms are false), thrombophilia is present, the psychiatric/liver/risk-factor group holds, both anticoagulation-related alternatives are present, systemic corticosteroids are present, and the allergy requirement is absent, making that branch false; instead, the NOT of the full exclusion expression holds because every exclusion branch is false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1440,
+          "completion_tokens": 148,
+          "total_tokens": 1588,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:034:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first negated conjunction is false because chronic orofacial pain is absent, but the final negated conjunction is true: major surgery was within 4 weeks and fistula-in-ano at presentation is absent, making the overall criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1448,
+          "completion_tokens": 70,
+          "total_tokens": 1518,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:034:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The final conjunct is false because major surgery occurred within 4 weeks, but fistula-in-ano at presentation is absent, making both sides of its OR false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1505,
+          "completion_tokens": 54,
+          "total_tokens": 1559,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:035:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT negates a disjunction that is true: the asthma, mental illness, currently active investigational drugs, and non-small cell lung cancer branch is satisfied, so the full criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1370,
+          "completion_tokens": 63,
+          "total_tokens": 1433,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:035:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final conjunct is NOT (platelet count >= 75.0), which is false because the platelet count is 74.31; therefore the full AND criterion does not hold.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1380,
+          "completion_tokens": 58,
+          "total_tokens": 1438,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:035:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The final conjunct requires NOT (platelet count >= 75.0), which is true at 74.31, but the preceding conjunct requiring either (NOT adrenal insufficiency AND hepatocellular carcinoma AND moderate traumatic brain injury AND structural heart disease AND bone densitometry by DXA) or (contraindication to prostacyclin pathway agents AND NOT recent investigational product AND NOT epilepsy) is false: the first branch fails and the second fails because investigational product was used within 30 days and epilepsy is present.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1431,
+          "completion_tokens": 126,
+          "total_tokens": 1557,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:036:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the condition true only if all three large AND-linked groups hold; the first group is false because its final group has no true alternative (QT prolongation is absent, Still\u2019s disease is absent, the hormone therapy is not current, and HbA1c is below 10%).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1467,
+          "completion_tokens": 81,
+          "total_tokens": 1548,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:036:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first NOT group is false because its inner disjunction is true (for example, optic nerve pathology, weight \u226515 kg, and recent macrophage activation syndrome all hold); the second NOT group is also false because oral contraception is present, and the final NOT group is false because ejection fraction is below 25% while the required hormone replacement medication is not currently active, leaving the overall OR condition false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1471,
+          "completion_tokens": 103,
+          "total_tokens": 1574,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:036:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first top-level OR branch is true: hemoglobin is 78.1 g/L (\u226480), and each of its other AND clauses is also satisfied, including the Parkinson\u2019s disease clause.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1529,
+          "completion_tokens": 61,
+          "total_tokens": 1590,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:037:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the criterion false because its inner conjunction is false: the final clause is true via HIV infection, but the preceding clause is false (AOM is absent, recent pathological bleeding is absent, and the required subarachnoid hemorrhage or hypomethylating-agent alternatives are not satisfied).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1386,
+          "completion_tokens": 82,
+          "total_tokens": 1468,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:037:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The criterion is an OR of negated clauses, and the clause containing NOT(steroids) AND pregnancy AND active tuberculosis is true because steroids are present, making NOT(steroids) false\u2014wait, that clause is false; however, the final negated clause is true because pre-eclampsia is absent, so the overall condition holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1393,
+          "completion_tokens": 89,
+          "total_tokens": 1482,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:037:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "Every OR branch is false: the first fails its weight/MEN2 requirement, the cardiac branch lacks arrhythmia and cervical cancer, the migraine branch fails its NOT conditions, and the remaining branches each contain unmet required conditions (including absent pre-eclampsia in the final branch).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 78,
+          "total_tokens": 1530,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:038:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The outer NOT is false because its inner expression is true: the hba1c branch holds (10.44% > 9.0%, systolic pressure is not < 90, and weight is not > 5.0 kg), and the platelet-count branch also holds (27.94 < 30, no autoimmune disease, and both NOT conditions are true).",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1366,
+          "completion_tokens": 97,
+          "total_tokens": 1463,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:038:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first exclusion clause is true because psychotropic medications are not currently active while cirrhosis ascites SBP, acid suppressive medications, and leprosy are not all present; therefore its outer NOT makes the overall criterion false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1375,
+          "completion_tokens": 69,
+          "total_tokens": 1444,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:038:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The first conjunct is false: its initial parenthesized group is false because psychotropic medications are not current, cirrhosis ascites SBP and acid-suppressive medications are present, and leprosy is present; the asthma/oral-contraception group is true, but the remaining alternatives in that conjunct are all false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1430,
+          "completion_tokens": 90,
+          "total_tokens": 1520,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:039:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The outer NOT makes the criterion false because none of the inner OR branches is true; in particular, the bleeding-disorders branch fails its required platelet/BMI/H. pylori/pneumonitis/triptan disjunction, and the other branches also fail at least one required condition.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1443,
+          "completion_tokens": 79,
+          "total_tokens": 1522,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:039:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 1.0,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first negated clause is false because systemic estrogen was not used within 3 months and ejection fraction is above 40%; however, the clause involving abnormal liver tests, neutropenia, seizure-associated medications, pcp/ketamine abuse, and diastolic pressure above 110 is true, making its outer NOT false and the full AND condition false.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1458,
+          "completion_tokens": 94,
+          "total_tokens": 1552,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:039:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.99,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The first conjunct is false: systemic estrogen was last used outside the 3-month window and ejection fraction is 41.65%, so neither systemic estrogen within 3 months nor NOT (ejection fraction > 40%) holds.",
+      "call": {
+        "served_model": "gpt-6-luna",
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 1505,
+          "completion_tokens": 74,
+          "total_tokens": 1579,
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "versions": {
+    "schema": "0.1.0",
+    "failure_labeller": "2",
+    "prompt_renderer": "3"
+  },
+  "repro": {
+    "seed": 29,
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "timestamp_utc": "2026-12-12T18:41:13+00:00"
+  },
+  "v3": {
+    "design": "not_pairs",
+    "replicate": 0,
+    "items_file": "data/processed/v3/not_pairs.json",
+    "generator": "balanced_v3",
+    "generator_version": "1",
+    "atom_set_sha256": "fbc512c2500a39af0907dce87df173d6f793f13219fbe1ba78cb19dabf8dd4a6"
+  }
+}

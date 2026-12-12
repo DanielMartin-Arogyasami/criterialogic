@@ -4,11 +4,14 @@ Depth equivalence margin (to be fixed in docs/V3_DESIGN.md before any model is r
 
 ## grid
 
-800 items; 9 result files.
+800 items; 15 result files.
 Atoms: filter v1, set fbc512c2500a…; generator balanced_v3 v1.
 Operator-shortcut check: passed (largest deviation from 0.5 over 40 cells: 0.0).
 Served model for openai:gpt-4o-mini:p3-cot: gpt-4o-mini-2024-07-18.
 Served model for openai:gpt-4o-mini:p3: gpt-4o-mini-2024-07-18.
+Served model for openai:gpt-6-luna:p3:effort-high: gpt-6-luna.
+Served model for openai:gpt-6-luna:p3:effort-none: gpt-6-luna.
+Served model for openai:gpt-6.2-sol:p3:effort-low: gpt-6.2-sol.
 Served model for openai_per_condition:gpt-4o-mini:p3-pc: gpt-4o-mini-2024-07-18.
 
 ### negation_blind
@@ -80,6 +83,75 @@ Regression (centred depth and log2 leaves; SEs clustered by item):
 - cell OR not met: OR 0.074 [0.009, 0.586], p = 0.0136
 - depth equivalence (TOST): 90% CI for OR per level [0.815, 1.126]; p = 0.1122; not shown equivalent.
 
+### openai:gpt-6-luna:p3:effort-high
+
+Replicates: [0, 1]. Overall: 0.951 [0.94, 0.96].
+
+| depth \ leaves | 14 | 28 | 56 | 112 |
+|---|---|---|---|---|
+| 2 | 0.975 [0.91, 0.99] | 0.988 [0.93, 1.00] | 0.950 [0.88, 0.98] | 0.800 [0.70, 0.87] |
+| 3 | 0.975 [0.91, 0.99] | 0.963 [0.90, 0.99] | 0.975 [0.91, 0.99] | 0.988 [0.93, 1.00] |
+| 4 | 0.975 [0.91, 0.99] | 1.000 [0.95, 1.00] | 0.950 [0.88, 0.98] | 0.938 [0.86, 0.97] |
+| 5 | 1.000 [0.95, 1.00] | 0.988 [0.93, 1.00] | 0.938 [0.86, 0.97] | 0.963 [0.90, 0.99] |
+| 6 | 0.963 [0.90, 0.99] | 0.900 [0.81, 0.95] | 0.938 [0.86, 0.97] | 0.850 [0.76, 0.91] |
+
+By root operator and label: and met 0.943 [0.92, 0.96]; and not met 0.955 [0.93, 0.97]; or met 0.998 [0.99, 1.00]; or not met 0.907 [0.88, 0.93]
+
+Regression (centred depth and log2 leaves; SEs clustered by item):
+- depth: OR 0.864 [0.666, 1.122], p = 0.2727
+- log2 leaves: OR 0.572 [0.429, 0.763], p = 0.0001
+- depth x log2 leaves: OR 1.133 [0.895, 1.435], p = 0.2990
+- cell AND met: OR 0.769 [0.341, 1.733], p = 0.5263
+- cell OR met: OR 19.082 [2.388, 152.510], p = 0.0054
+- cell OR not met: OR 0.455 [0.210, 0.981], p = 0.0447
+- depth equivalence (TOST): 90% CI for OR per level [0.694, 1.076]; p = 0.4502; not shown equivalent.
+
+### openai:gpt-6-luna:p3:effort-none
+
+Replicates: [0, 1]. Overall: 0.656 [0.63, 0.68].
+
+| depth \ leaves | 14 | 28 | 56 | 112 |
+|---|---|---|---|---|
+| 2 | 0.750 [0.65, 0.83] | 0.650 [0.54, 0.74] | 0.512 [0.41, 0.62] | 0.525 [0.42, 0.63] |
+| 3 | 0.738 [0.63, 0.82] | 0.750 [0.65, 0.83] | 0.588 [0.48, 0.69] | 0.550 [0.44, 0.65] |
+| 4 | 0.762 [0.66, 0.84] | 0.750 [0.65, 0.83] | 0.613 [0.50, 0.71] | 0.662 [0.55, 0.76] |
+| 5 | 0.825 [0.73, 0.89] | 0.637 [0.53, 0.73] | 0.550 [0.44, 0.65] | 0.575 [0.47, 0.68] |
+| 6 | 0.838 [0.74, 0.90] | 0.625 [0.52, 0.72] | 0.575 [0.47, 0.68] | 0.637 [0.53, 0.73] |
+
+By root operator and label: and met 0.372 [0.33, 0.42]; and not met 0.927 [0.90, 0.95]; or met 0.880 [0.84, 0.91]; or not met 0.443 [0.40, 0.49]
+
+Regression (centred depth and log2 leaves; SEs clustered by item):
+- depth: OR 1.072 [0.955, 1.205], p = 0.2396
+- log2 leaves: OR 0.644 [0.552, 0.751], p = 0.0000
+- depth x log2 leaves: OR 1.012 [0.913, 1.121], p = 0.8269
+- cell AND met: OR 0.040 [0.022, 0.076], p = 0.0000
+- cell OR met: OR 0.567 [0.286, 1.121], p = 0.1026
+- cell OR not met: OR 0.055 [0.029, 0.104], p = 0.0000
+- depth equivalence (TOST): 90% CI for OR per level [0.973, 1.182]; p = 0.0591; not shown equivalent.
+
+### openai:gpt-6.2-sol:p3:effort-low
+
+Replicates: [0, 1]. Overall: 0.977 [0.97, 0.98].
+
+| depth \ leaves | 14 | 28 | 56 | 112 |
+|---|---|---|---|---|
+| 2 | 0.975 [0.91, 0.99] | 1.000 [0.95, 1.00] | 1.000 [0.95, 1.00] | 0.988 [0.93, 1.00] |
+| 3 | 1.000 [0.95, 1.00] | 0.963 [0.90, 0.99] | 0.963 [0.90, 0.99] | 0.988 [0.93, 1.00] |
+| 4 | 1.000 [0.95, 1.00] | 1.000 [0.95, 1.00] | 0.938 [0.86, 0.97] | 0.912 [0.83, 0.96] |
+| 5 | 1.000 [0.95, 1.00] | 0.988 [0.93, 1.00] | 1.000 [0.95, 1.00] | 0.938 [0.86, 0.97] |
+| 6 | 0.975 [0.91, 0.99] | 0.963 [0.90, 0.99] | 1.000 [0.95, 1.00] | 0.950 [0.88, 0.98] |
+
+By root operator and label: and met 0.978 [0.96, 0.99]; and not met 0.983 [0.96, 0.99]; or met 0.985 [0.97, 0.99]; or not met 0.963 [0.94, 0.98]
+
+Regression (centred depth and log2 leaves; SEs clustered by item):
+- depth: OR 0.891 [0.591, 1.344], p = 0.5831
+- log2 leaves: OR 0.610 [0.392, 0.951], p = 0.0290
+- depth x log2 leaves: OR 0.930 [0.640, 1.350], p = 0.7012
+- cell AND met: OR 0.772 [0.205, 2.906], p = 0.7023
+- cell OR met: OR 1.171 [0.271, 5.065], p = 0.8329
+- cell OR not met: OR 0.454 [0.136, 1.518], p = 0.1995
+- depth equivalence (TOST): 90% CI for OR per level [0.632, 1.258]; p = 0.41; not shown equivalent.
+
 ### openai_per_condition:gpt-4o-mini:p3-pc
 
 Replicates: [0, 1]. Overall: 0.751 [0.73, 0.77].
@@ -141,23 +213,29 @@ Regression (centred depth and log2 leaves; SEs clustered by item):
 
 Reference model: openai:gpt-4o-mini:p3-cot.
 
-- depth: OR 1.017 [0.944, 1.096], p = 0.6532
-- log2 leaves: OR 0.707 [0.647, 0.772], p = 0.0000
-- depth x log2 leaves: OR 1.010 [0.947, 1.077], p = 0.7614
-- cell AND met: OR 0.017 [0.012, 0.025], p = 0.0000
-- cell OR met: OR 0.083 [0.058, 0.120], p = 0.0000
-- cell OR not met: OR 0.134 [0.094, 0.193], p = 0.0000
-- model openai:gpt-4o-mini:p3: OR 0.682 [0.555, 0.839], p = 0.0003
-- model openai_per_condition:gpt-4o-mini:p3-pc: OR 2.102 [1.683, 2.624], p = 0.0000
-- depth equivalence (TOST): p = 0.0001; equivalent within the margin.
+- depth: OR 1.016 [0.954, 1.081], p = 0.6224
+- log2 leaves: OR 0.700 [0.649, 0.756], p = 0.0000
+- depth x log2 leaves: OR 1.009 [0.955, 1.065], p = 0.7533
+- cell AND met: OR 0.032 [0.023, 0.045], p = 0.0000
+- cell OR met: OR 0.166 [0.118, 0.234], p = 0.0000
+- cell OR not met: OR 0.123 [0.088, 0.173], p = 0.0000
+- model openai:gpt-4o-mini:p3: OR 0.701 [0.579, 0.849], p = 0.0003
+- model openai:gpt-6-luna:p3:effort-high: OR 16.609 [11.786, 23.406], p = 0.0000
+- model openai:gpt-6-luna:p3:effort-none: OR 1.117 [0.917, 1.360], p = 0.2737
+- model openai:gpt-6.2-sol:p3:effort-low: OR 37.720 [23.319, 61.014], p = 0.0000
+- model openai_per_condition:gpt-4o-mini:p3-pc: OR 1.999 [1.627, 2.455], p = 0.0000
+- depth equivalence (TOST): p = 0.0; equivalent within the margin.
 
 ## flat
 
-360 items; 9 result files.
+360 items; 15 result files.
 Atoms: filter v1, set fbc512c2500a…; generator balanced_v3 v1.
 Operator-shortcut check: passed (largest deviation from 0.5 over 10 cells: 0.0).
 Served model for openai:gpt-4o-mini:p3-cot: gpt-4o-mini-2024-07-18.
 Served model for openai:gpt-4o-mini:p3: gpt-4o-mini-2024-07-18.
+Served model for openai:gpt-6-luna:p3:effort-high: gpt-6-luna.
+Served model for openai:gpt-6-luna:p3:effort-none: gpt-6-luna.
+Served model for openai:gpt-6.2-sol:p3:effort-low: gpt-6.2-sol.
 Served model for openai_per_condition:gpt-4o-mini:p3-pc: gpt-4o-mini-2024-07-18.
 
 ### negation_blind
@@ -267,6 +345,109 @@ Settled-side regression (SEs clustered by item):
 - position end: OR 0.553 [0.171, 1.787], p = 0.3219
 - operator OR: OR 0.152 [0.050, 0.463], p = 0.0009
 
+### openai:gpt-6-luna:p3:effort-high
+
+Replicates: [0, 1]. Overall: 0.961 [0.94, 0.97].
+
+| operator, leaves, side | accuracy |
+|---|---|
+| and L007 settled | 1.000 [0.90, 1.00] |
+| and L007 all required | 1.000 [0.90, 1.00] |
+| and L014 settled | 1.000 [0.90, 1.00] |
+| and L014 all required | 0.944 [0.82, 0.98] |
+| and L028 settled | 0.917 [0.78, 0.97] |
+| and L028 all required | 0.944 [0.82, 0.98] |
+| and L056 settled | 0.944 [0.82, 0.98] |
+| and L056 all required | 0.917 [0.78, 0.97] |
+| and L112 settled | 0.944 [0.82, 0.98] |
+| and L112 all required | 0.944 [0.82, 0.98] |
+| or L007 settled | 1.000 [0.90, 1.00] |
+| or L007 all required | 1.000 [0.90, 1.00] |
+| or L014 settled | 1.000 [0.90, 1.00] |
+| or L014 all required | 1.000 [0.90, 1.00] |
+| or L028 settled | 1.000 [0.90, 1.00] |
+| or L028 all required | 0.944 [0.82, 0.98] |
+| or L056 settled | 1.000 [0.90, 1.00] |
+| or L056 all required | 0.833 [0.68, 0.92] |
+| or L112 settled | 1.000 [0.90, 1.00] |
+| or L112 all required | 0.889 [0.75, 0.96] |
+
+Settled side by k: k=1 0.942 [0.88, 0.97]; k=2 1.000 [0.97, 1.00]; k=4 1.000 [0.97, 1.00]
+Settled side by position: start 0.992 [0.95, 1.00]; middle 0.950 [0.90, 0.98]; end 1.000 [0.97, 1.00]
+
+Settled-side regression (SEs clustered by item):
+- not estimable: singular matrix: a predictor is constant or a linear combination of others
+
+### openai:gpt-6-luna:p3:effort-none
+
+Replicates: [0, 1]. Overall: 0.896 [0.87, 0.92].
+
+| operator, leaves, side | accuracy |
+|---|---|
+| and L007 settled | 1.000 [0.90, 1.00] |
+| and L007 all required | 1.000 [0.90, 1.00] |
+| and L014 settled | 1.000 [0.90, 1.00] |
+| and L014 all required | 0.833 [0.68, 0.92] |
+| and L028 settled | 0.944 [0.82, 0.98] |
+| and L028 all required | 0.833 [0.68, 0.92] |
+| and L056 settled | 0.944 [0.82, 0.98] |
+| and L056 all required | 0.778 [0.62, 0.88] |
+| and L112 settled | 0.944 [0.82, 0.98] |
+| and L112 all required | 0.472 [0.32, 0.63] |
+| or L007 settled | 1.000 [0.90, 1.00] |
+| or L007 all required | 1.000 [0.90, 1.00] |
+| or L014 settled | 1.000 [0.90, 1.00] |
+| or L014 all required | 1.000 [0.90, 1.00] |
+| or L028 settled | 1.000 [0.90, 1.00] |
+| or L028 all required | 0.861 [0.71, 0.94] |
+| or L056 settled | 0.972 [0.86, 0.99] |
+| or L056 all required | 0.861 [0.71, 0.94] |
+| or L112 settled | 0.889 [0.75, 0.96] |
+| or L112 all required | 0.583 [0.42, 0.73] |
+
+Settled side by k: k=1 0.917 [0.85, 0.95]; k=2 0.992 [0.95, 1.00]; k=4 1.000 [0.97, 1.00]
+Settled side by position: start 0.992 [0.95, 1.00]; middle 0.933 [0.87, 0.97]; end 0.983 [0.94, 0.99]
+
+Settled-side regression (SEs clustered by item):
+- log2 leaves: OR 0.341 [0.162, 0.719], p = 0.0047
+- log2 k: OR 16.466 [1.839, 147.470], p = 0.0123
+- position middle: OR 0.082 [0.006, 1.151], p = 0.0635
+- position end: OR 0.472 [0.034, 6.513], p = 0.5751
+- operator OR: OR 1.280 [0.219, 7.471], p = 0.7835
+
+### openai:gpt-6.2-sol:p3:effort-low
+
+Replicates: [0, 1]. Overall: 0.967 [0.95, 0.98].
+
+| operator, leaves, side | accuracy |
+|---|---|
+| and L007 settled | 1.000 [0.90, 1.00] |
+| and L007 all required | 1.000 [0.90, 1.00] |
+| and L014 settled | 1.000 [0.90, 1.00] |
+| and L014 all required | 1.000 [0.90, 1.00] |
+| and L028 settled | 1.000 [0.90, 1.00] |
+| and L028 all required | 0.944 [0.82, 0.98] |
+| and L056 settled | 1.000 [0.90, 1.00] |
+| and L056 all required | 0.889 [0.75, 0.96] |
+| and L112 settled | 1.000 [0.90, 1.00] |
+| and L112 all required | 0.750 [0.59, 0.86] |
+| or L007 settled | 1.000 [0.90, 1.00] |
+| or L007 all required | 1.000 [0.90, 1.00] |
+| or L014 settled | 1.000 [0.90, 1.00] |
+| or L014 all required | 1.000 [0.90, 1.00] |
+| or L028 settled | 1.000 [0.90, 1.00] |
+| or L028 all required | 0.944 [0.82, 0.98] |
+| or L056 settled | 1.000 [0.90, 1.00] |
+| or L056 all required | 0.889 [0.75, 0.96] |
+| or L112 settled | 1.000 [0.90, 1.00] |
+| or L112 all required | 0.917 [0.78, 0.97] |
+
+Settled side by k: k=1 1.000 [0.97, 1.00]; k=2 1.000 [0.97, 1.00]; k=4 1.000 [0.97, 1.00]
+Settled side by position: start 1.000 [0.97, 1.00]; middle 1.000 [0.97, 1.00]; end 1.000 [0.97, 1.00]
+
+Settled-side regression (SEs clustered by item):
+- not estimable: outcome is constant
+
 ### openai_per_condition:gpt-4o-mini:p3-pc
 
 Replicates: [0, 1]. Overall: 0.703 [0.67, 0.73].
@@ -372,11 +553,14 @@ Settled-side regression (SEs clustered by item):
 
 ## not_pairs
 
-240 items; 9 result files.
+240 items; 15 result files.
 Atoms: filter v1, set fbc512c2500a…; generator balanced_v3 v1.
 Operator-shortcut check: passed (largest deviation from 0.5 over 8 cells: 0.0).
 Served model for openai:gpt-4o-mini:p3-cot: gpt-4o-mini-2024-07-18.
 Served model for openai:gpt-4o-mini:p3: gpt-4o-mini-2024-07-18.
+Served model for openai:gpt-6-luna:p3:effort-high: gpt-6-luna.
+Served model for openai:gpt-6-luna:p3:effort-none: gpt-6-luna.
+Served model for openai:gpt-6.2-sol:p3:effort-low: gpt-6.2-sol.
 Served model for openai_per_condition:gpt-4o-mini:p3-pc: gpt-4o-mini-2024-07-18.
 
 ### negation_blind
@@ -409,6 +593,39 @@ By version and label: whole met 0.062 [0.03, 0.14]; whole not met 1.000 [0.95, 1
 - replicate 0, whole vs to_atoms: whole right / other wrong 0, whole wrong / other right 4, exact McNemar p = 0.125
 - replicate 1, whole vs one_level: whole right / other wrong 3, whole wrong / other right 0, exact McNemar p = 0.25
 - replicate 1, whole vs to_atoms: whole right / other wrong 1, whole wrong / other right 4, exact McNemar p = 0.375
+
+### openai:gpt-6-luna:p3:effort-high
+
+Replicates: [0, 1]. Overall: 0.981 [0.96, 0.99].
+
+By version: whole 0.975 [0.94, 0.99]; one_level 0.981 [0.95, 0.99]; to_atoms 0.988 [0.96, 1.00]
+By version and label: whole met 1.000 [0.95, 1.00]; whole not met 0.950 [0.88, 0.98]; one_level met 1.000 [0.95, 1.00]; one_level not met 0.963 [0.90, 0.99]; to_atoms met 1.000 [0.95, 1.00]; to_atoms not met 0.975 [0.91, 0.99]
+- replicate 0, whole vs one_level: whole right / other wrong 1, whole wrong / other right 1, exact McNemar p = 1.0
+- replicate 0, whole vs to_atoms: whole right / other wrong 0, whole wrong / other right 1, exact McNemar p = 1.0
+- replicate 1, whole vs one_level: whole right / other wrong 0, whole wrong / other right 1, exact McNemar p = 1.0
+- replicate 1, whole vs to_atoms: whole right / other wrong 0, whole wrong / other right 1, exact McNemar p = 1.0
+
+### openai:gpt-6-luna:p3:effort-none
+
+Replicates: [0, 1]. Overall: 0.658 [0.61, 0.70].
+
+By version: whole 0.656 [0.58, 0.72]; one_level 0.588 [0.51, 0.66]; to_atoms 0.731 [0.66, 0.79]
+By version and label: whole met 0.425 [0.32, 0.53]; whole not met 0.887 [0.80, 0.94]; one_level met 0.525 [0.42, 0.63]; one_level not met 0.650 [0.54, 0.74]; to_atoms met 0.725 [0.62, 0.81]; to_atoms not met 0.738 [0.63, 0.82]
+- replicate 0, whole vs one_level: whole right / other wrong 13, whole wrong / other right 8, exact McNemar p = 0.3833
+- replicate 0, whole vs to_atoms: whole right / other wrong 12, whole wrong / other right 16, exact McNemar p = 0.5716
+- replicate 1, whole vs one_level: whole right / other wrong 15, whole wrong / other right 9, exact McNemar p = 0.3075
+- replicate 1, whole vs to_atoms: whole right / other wrong 11, whole wrong / other right 19, exact McNemar p = 0.2005
+
+### openai:gpt-6.2-sol:p3:effort-low
+
+Replicates: [0, 1]. Overall: 0.992 [0.98, 1.00].
+
+By version: whole 1.000 [0.98, 1.00]; one_level 0.981 [0.95, 0.99]; to_atoms 0.994 [0.96, 1.00]
+By version and label: whole met 1.000 [0.95, 1.00]; whole not met 1.000 [0.95, 1.00]; one_level met 0.975 [0.91, 0.99]; one_level not met 0.988 [0.93, 1.00]; to_atoms met 1.000 [0.95, 1.00]; to_atoms not met 0.988 [0.93, 1.00]
+- replicate 0, whole vs one_level: whole right / other wrong 1, whole wrong / other right 0, exact McNemar p = 1.0
+- replicate 0, whole vs to_atoms: whole right / other wrong 0, whole wrong / other right 0, exact McNemar p = 1.0
+- replicate 1, whole vs one_level: whole right / other wrong 2, whole wrong / other right 0, exact McNemar p = 0.5
+- replicate 1, whole vs to_atoms: whole right / other wrong 1, whole wrong / other right 0, exact McNemar p = 1.0
 
 ### openai_per_condition:gpt-4o-mini:p3-pc
 
