@@ -1,6 +1,6 @@
 # Datasheet for CriteriaLogic
 
-Following *Datasheets for Datasets* (Gebru et al., 2021). Covers release 0.4.0.
+Following *Datasheets for Datasets* (Gebru et al., 2021). Covers release 0.4.1.
 
 ## Motivation
 

@@ -1,7 +1,7 @@
 {
   "name": "Size-matched set: negation_blind",
-  "items": "data\\processed\\logic_set_size_matched.json",
-  "predictions": "results\\size_matched\\compositional__negation_blind.json",
+  "items": "data/processed/logic_set_size_matched.json",
+  "predictions": "results/size_matched/compositional__negation_blind.json",
   "model": {
     "name": "negation_blind",
     "type": "NegationBlindModel"
@@ -25,8 +25,8 @@
       "model_met_rate": 0.11,
       "accuracy": 0.51,
       "wilson_95": [
-        0.4135,
-        0.6058
+        0.41348,
+        0.60578
       ],
       "balanced_accuracy": 0.51
     },
@@ -47,8 +47,8 @@
       "model_met_rate": 0.19,
       "accuracy": 0.65,
       "wilson_95": [
-        0.5525,
-        0.7364
+        0.552544,
+        0.736358
       ],
       "balanced_accuracy": 0.65
     },
@@ -69,8 +69,8 @@
       "model_met_rate": 0.19,
       "accuracy": 0.53,
       "wilson_95": [
-        0.4329,
-        0.6249
+        0.432889,
+        0.624892
       ],
       "balanced_accuracy": 0.53
     },
@@ -91,8 +91,8 @@
       "model_met_rate": 0.29,
       "accuracy": 0.59,
       "wilson_95": [
-        0.492,
-        0.6813
+        0.492014,
+        0.681327
       ],
       "balanced_accuracy": 0.59
     },
@@ -113,8 +113,8 @@
       "model_met_rate": 0.31,
       "accuracy": 0.53,
       "wilson_95": [
-        0.4329,
-        0.6249
+        0.432889,
+        0.624892
       ],
       "balanced_accuracy": 0.53
     }
@@ -125,10 +125,10 @@
     "degenerate": false,
     "slope_logit_per_unit": -0.0081,
     "se": 0.0637,
-    "odds_ratio_per_unit": 0.9919,
+    "odds_ratio_per_unit": 0.991908,
     "or_ci95": [
-      0.8754,
-      1.1239
+      0.87542,
+      1.123896
     ],
     "p_lr_two_sided": 0.8985640385428167,
     "p_perm_one_sided_decline": 0.45642717864106797,

@@ -197,7 +197,7 @@ def depth_trend(per_depth: dict[int, tuple[int, int]]) -> dict:
     for d in depths:
         k, n = per_depth[d]
         rows.append({"depth": d, "n": n, "accuracy": (k / n) if n else 0.0,
-                     "wilson_95": tuple(round(v, 4) for v in wilson_interval(k, n))})
+                     "wilson_95": tuple(round(v, 6) for v in wilson_interval(k, n))})
     accs = [r["accuracy"] for r in rows]
     trend = permutation_p([float(d) for d in depths], accs)
     pairwise = []
@@ -316,8 +316,8 @@ def item_level_trend(x: list[float], y: list[bool], n_mc: int = 20000, seed: int
             "degenerate": False,
             "slope_logit_per_unit": round(b, 4),
             "se": round(se, 4),
-            "odds_ratio_per_unit": round(math.exp(b), 4),
-            "or_ci95": (round(math.exp(b - Z95 * se), 4), round(math.exp(b + Z95 * se), 4)),
+            "odds_ratio_per_unit": round(math.exp(b), 6),
+            "or_ci95": (round(math.exp(b - Z95 * se), 6), round(math.exp(b + Z95 * se), 6)),
             "p_lr_two_sided": math.erfc(math.sqrt(lr / 2.0)),
         })
     observed = sum(xv * yv for xv, yv in zip(x, yi))
@@ -449,8 +449,8 @@ def kappa_with_ci(a: list[str], b: list[str], n_boot: int = 5000,
         lo = hi = float("nan")
     return {
         "n": n,
-        "kappa": round(point, 4) if not math.isnan(point) else None,
-        "ci_95": (round(lo, 4), round(hi, 4)) if draws else (None, None),
+        "kappa": round(point, 6) if not math.isnan(point) else None,
+        "ci_95": (round(lo, 6), round(hi, 6)) if draws else (None, None),
         "percent_agreement": round(percent_agreement(a, b), 4),
         "n_bootstrap": len(draws),
     }
@@ -472,7 +472,7 @@ def per_category_agreement(a: list[str], b: list[str]) -> dict:
             "n_annotator_1": sum(1 for x in a if x == cat),
             "n_annotator_2": sum(1 for x in b if x == cat),
             "n_both": sum(1 for x, y in zip(a, b) if x == cat and y == cat),
-            "kappa_one_vs_rest": round(k, 4) if not math.isnan(k) else None,
+            "kappa_one_vs_rest": round(k, 6) if not math.isnan(k) else None,
             "percent_agreement": round(percent_agreement(ba, bb), 4),
         }
     return out

@@ -467,7 +467,7 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
 - **Problem.** 47 of the 60 Arm 1 errors that were annotated fall outside the verified
   headline subset (entries 20-21), so they are not established model failures. Removing them
   leaves 132 errors with kappa 0.165 [0.068, 0.266], against 0.337 [0.252, 0.420] on all 179;
-  the compositional arm alone is unchanged at 0.088.
+  the compositional arm alone is unchanged at 0.089 (printed as 0.088 before 0.4.1; see entry 36).
 
 ## 25. Repository metadata still described the submitted manuscript
 
@@ -630,3 +630,22 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
 - **Resolution.** The failed calls were asked again with the same settings
   (`--designs grid --replicate-start 1 --replicates 1`): 115 new calls, the 685 earlier
   answers reused from the cache, no failures. The released file is the completed run.
+
+## 36. Three reported values were rounded twice
+
+- **Status:** resolved-in-code (0.4.1)
+- **Location:** `criterialogic/metrics/stats.py`, `criterialogic/eval/structure_report.py`,
+  `scripts/rescore_real_criteria.py`, `scripts/collect_paper_data.py`; new
+  `scripts/refresh_metrics.py`
+- **Problem.** Found in the final check of the JBI revision (15 Nov 2026) and released only
+  now. Several scripts stored a value rounded to four decimals and then printed it to three,
+  so a value just below a half-step could print one unit too high or too low. Three printed
+  values were affected:
+  - the lower Wilson bound for 65 of 100 (mixed set depth 3, size-matched depth 4):
+    0.552544, printed 0.552, now 0.553;
+  - accuracy on the verified Arm 1 criteria, 646 of 674 = 0.958457, printed 0.959, now 0.958;
+  - Cohen's kappa on the compositional errors, 17/192 = 0.088542, printed 0.088, now 0.089.
+- **Resolution in code.** Intervals, odds ratios, kappas and the Arm 1 re-score are stored to
+  six decimals; `scripts/refresh_metrics.py` recomputes the intervals stored in the released
+  result files from their per-item predictions; the derived tables, the README and the JBI
+  supplement were regenerated. No prediction, label or conclusion changes.

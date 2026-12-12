@@ -4,76 +4,76 @@
     "n_criteria": 463,
     "n_trials": 219,
     "n_errors": 60,
-    "accuracy": 0.9352,
+    "accuracy": 0.935205,
     "wilson_95": [
-      0.9175,
-      0.9493
+      0.917483,
+      0.949331
     ],
-    "macro_f1": 0.9351,
-    "balanced_accuracy": 0.9384,
-    "gold_met_rate": 0.5443,
-    "model_met_rate": 0.5032,
-    "ece": 0.0481
+    "macro_f1": 0.935059,
+    "balanced_accuracy": 0.938356,
+    "gold_met_rate": 0.544276,
+    "model_met_rate": 0.50324,
+    "ece": 0.048056
   },
   "verified_criteria": {
     "n_items": 674,
     "n_criteria": 337,
     "n_trials": 194,
     "n_errors": 28,
-    "accuracy": 0.9585,
+    "accuracy": 0.958457,
     "wilson_95": [
-      0.9406,
-      0.9711
+      0.940614,
+      0.971104
     ],
-    "macro_f1": 0.9581,
-    "balanced_accuracy": 0.9596,
-    "gold_met_rate": 0.5564,
-    "model_met_rate": 0.5415,
-    "ece": 0.0694
+    "macro_f1": 0.958055,
+    "balanced_accuracy": 0.959616,
+    "gold_met_rate": 0.55638,
+    "model_met_rate": 0.541543,
+    "ece": 0.069436
   },
   "verified_no_currency_convention": {
     "n_items": 376,
     "n_criteria": 238,
     "n_trials": 156,
     "n_errors": 13,
-    "accuracy": 0.9654,
+    "accuracy": 0.965426,
     "wilson_95": [
-      0.9418,
-      0.9797
+      0.941752,
+      0.979685
     ],
-    "macro_f1": 0.9614,
-    "balanced_accuracy": 0.9642,
-    "gold_met_rate": 0.3351,
-    "model_met_rate": 0.3431,
-    "ece": 0.1029
+    "macro_f1": 0.961431,
+    "balanced_accuracy": 0.964159,
+    "gold_met_rate": 0.335106,
+    "model_met_rate": 0.343085,
+    "ece": 0.102926
   },
   "n_criteria_dropped": 126,
   "n_criteria_total": 463,
   "agreement_all_errors": {
     "n": 179,
     "overall": {
-      "kappa": 0.3369,
+      "kappa": 0.336905,
       "ci_95": [
-        0.2521,
-        0.42
+        0.25206,
+        0.419988
       ],
       "percent_agreement": 0.4804
     },
     "by_arm": {
       "compositional": {
         "n": 119,
-        "kappa": 0.0885,
+        "kappa": 0.088542,
         "ci_95": [
-          -0.011,
-          0.1912
+          -0.011001,
+          0.19125
         ]
       },
       "real_criteria": {
         "n": 60,
-        "kappa": 0.5389,
+        "kappa": 0.538856,
         "ci_95": [
-          0.403,
-          0.6784
+          0.402985,
+          0.678428
         ]
       }
     }
@@ -81,28 +81,28 @@
   "agreement_verified_errors": {
     "n": 132,
     "overall": {
-      "kappa": 0.1647,
+      "kappa": 0.164691,
       "ci_95": [
-        0.0682,
-        0.2664
+        0.068235,
+        0.266384
       ],
       "percent_agreement": 0.4015
     },
     "by_arm": {
       "compositional": {
         "n": 119,
-        "kappa": 0.0885,
+        "kappa": 0.088542,
         "ci_95": [
-          -0.011,
-          0.1912
+          -0.011001,
+          0.19125
         ]
       },
       "real_criteria": {
         "n": 13,
-        "kappa": 0.4951,
+        "kappa": 0.495146,
         "ci_95": [
-          0.1574,
-          0.8523
+          0.157407,
+          0.852273
         ]
       }
     }

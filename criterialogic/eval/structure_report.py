@@ -70,7 +70,7 @@ def _summarise_level(r: list[dict]) -> dict:
         "prompt_chars_mean": round(_mean([x["prompt_chars"] for x in r])),
         "gold_met_rate": round(_mean([1.0 if x["gold"] else 0.0 for x in r]), 3),
         "model_met_rate": round(_mean([1.0 if x["pred_met"] else 0.0 for x in r]), 3),
-        "accuracy": round(k / n, 3), "wilson_95": (round(lo, 4), round(hi, 4)),
+        "accuracy": round(k / n, 3), "wilson_95": (round(lo, 6), round(hi, 6)),
         "balanced_accuracy": None if ba is None else round(ba, 3),
     }
 

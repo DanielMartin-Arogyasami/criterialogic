@@ -68,13 +68,13 @@ def summarise(rows: list[dict]) -> dict:
         "n_criteria": len({r["criterion_id"] for r in rows}),
         "n_trials": len({r["trial"] for r in rows}),
         "n_errors": n - k,
-        "accuracy": round(k / n, 4) if n else None,
-        "wilson_95": (round(lo, 4), round(hi, 4)),
-        "macro_f1": round((f1(True) + f1(False)) / 2, 4) if n else None,
-        "balanced_accuracy": None if ba is None else round(ba, 4),
-        "gold_met_rate": round(sum(r["gold"] for r in rows) / n, 4) if n else None,
-        "model_met_rate": round(sum(r["pred"] for r in rows) / n, 4) if n else None,
-        "ece": round(expected_calibration_error([(r["confidence"], r["correct"]) for r in rows]), 4) if n else None,
+        "accuracy": round(k / n, 6) if n else None,
+        "wilson_95": (round(lo, 6), round(hi, 6)),
+        "macro_f1": round((f1(True) + f1(False)) / 2, 6) if n else None,
+        "balanced_accuracy": None if ba is None else round(ba, 6),
+        "gold_met_rate": round(sum(r["gold"] for r in rows) / n, 6) if n else None,
+        "model_met_rate": round(sum(r["pred"] for r in rows) / n, 6) if n else None,
+        "ece": round(expected_calibration_error([(r["confidence"], r["correct"]) for r in rows]), 6) if n else None,
     }
 
 

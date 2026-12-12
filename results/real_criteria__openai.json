@@ -29,8 +29,8 @@
     "overall_macro_f1": 0.9350585595062768,
     "overall_accuracy": 0.9352051835853131,
     "overall_wilson_95": [
-      0.9175,
-      0.9493
+      0.917483,
+      0.949331
     ],
     "n_items": 926,
     "gold_met_rate": 0.5443,
