@@ -125,6 +125,7 @@ make cmpb-numbers                  # results/cmpb/numbers.json: every other numb
 python scripts/cmpb_numbers.py --verify   # check the committed numbers against a fresh computation
 make chia-sizes CHIA=data/external/chia_with_scope.zip    # sizes of real criteria and trials
 make cmpb-figures CHIA=data/external/chia_with_scope.zip  # Figures 1-2 (pip install -e ".[plot]")
+make cmpb-supplement               # supplement/cmpb/supplement.md: supplementary material S1-S8
 ```
 
 `results/cmpb/numbers.md` summarises the main table. Chia (CC BY 4.0,

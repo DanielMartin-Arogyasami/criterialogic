@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from criterialogic.data.chia import load_chia, size_summary, trial_summary
@@ -34,22 +35,36 @@ def _pct(x: float | None) -> str:
     return "–" if x is None else f"{x:.1%}"
 
 
+def _half_up(num: int, den: int, nd: int = 3) -> float:
+    """num/den rounded half up from the exact ratio."""
+    return float((Decimal(num) / Decimal(den)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
 def _accuracy_by_size(report: dict) -> dict[str, dict[int, float]]:
-    """Per model: accuracy at each leaf count, from the grid (all depths) and flat designs."""
-    out: dict[str, dict[int, list[float]]] = {}
+    """Per model: accuracy at each leaf count, from the grid (all depths) and flat designs.
+
+    Pooled from the cells' counts (right answers recovered as n x accuracy, exact because a
+    cell has at most a few hundred answers and the report keeps three decimals), not by
+    averaging rounded cell accuracies, which could move the last digit.
+    """
+    out: dict[str, dict[int, list[int]]] = {}
     grid = report.get("designs", {}).get("grid", {}).get("analysis", {})
     for key, m in grid.get("models", {}).items():
         for cell, a in m.get("by_cell", {}).items():
             if a.get("accuracy") is not None:
                 size = int(cell.split(":L")[1])
-                out.setdefault(f"{key} (grid)", {}).setdefault(size, []).append(a["accuracy"])
+                c = out.setdefault(f"{key} (grid)", {}).setdefault(size, [0, 0])
+                c[0] += round(a["accuracy"] * a["n"])
+                c[1] += a["n"]
     flat = report.get("designs", {}).get("flat", {}).get("analysis", {})
     for key, m in flat.get("models", {}).items():
         for cell, a in m.get("by_size_operator_side", {}).items():
             if a.get("accuracy") is not None:
                 size = int(cell.split(" L")[1].split(" ")[0])
-                out.setdefault(f"{key} (flat)", {}).setdefault(size, []).append(a["accuracy"])
-    return {k: {s: round(sum(v) / len(v), 3) for s, v in d.items()} for k, d in out.items()}
+                c = out.setdefault(f"{key} (flat)", {}).setdefault(size, [0, 0])
+                c[0] += round(a["accuracy"] * a["n"])
+                c[1] += a["n"]
+    return {k: {s: _half_up(r, n) for s, (r, n) in d.items()} for k, d in out.items()}
 
 
 def main() -> None:

@@ -649,3 +649,14 @@ a spreadsheet; and it ingests leaderboard submissions from strangers.
   six decimals; `scripts/refresh_metrics.py` recomputes the intervals stored in the released
   result files from their per-item predictions; the derived tables, the README and the JBI
   supplement were regenerated. No prediction, label or conclusion changes.
+
+## 37. Accuracy by size in the Chia table was averaged from rounded cells
+
+- **Status:** resolved-in-code (0.4.1)
+- **Location:** `scripts/chia_sizes.py::_accuracy_by_size`; `results/chia_sizes.md`, `results/chia_sizes.json`
+- **Problem.** The table beside the Chia sizes gave each model's accuracy at a size as the
+  mean of the report's cell accuracies, each already rounded to three decimals, so 10 of its
+  values were one unit off in the last digit (for example gpt-4o-mini with prompt 3 at 7 flat
+  conditions printed 0.909; 131 of 144 is 0.910).
+- **Resolution in code.** Accuracy at a size is pooled from the cells' counts and rounded half
+  up, as in `results/cmpb/numbers.json`. The Chia shares are unchanged.

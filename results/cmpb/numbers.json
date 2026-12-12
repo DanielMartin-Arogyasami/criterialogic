@@ -1079,7 +1079,9 @@
    "7": {
     "n": 1008,
     "nulls": 116,
+    "wrong_null_wrong_n": 135,
     "wrong_null_false_n": 19,
+    "wrong_excl_null_n": 19,
     "null_share": 0.1151,
     "wrong_null_wrong": 0.1339,
     "wrong_null_false": 0.0188,
@@ -1088,7 +1090,9 @@
    "14": {
     "n": 10976,
     "nulls": 1265,
+    "wrong_null_wrong_n": 1727,
     "wrong_null_false_n": 468,
+    "wrong_excl_null_n": 462,
     "null_share": 0.1153,
     "wrong_null_wrong": 0.1573,
     "wrong_null_false": 0.0426,
@@ -1097,7 +1101,9 @@
    "28": {
     "n": 15232,
     "nulls": 1342,
+    "wrong_null_wrong_n": 2180,
     "wrong_null_false_n": 891,
+    "wrong_excl_null_n": 838,
     "null_share": 0.0881,
     "wrong_null_wrong": 0.1431,
     "wrong_null_false": 0.0585,
@@ -1106,7 +1112,9 @@
    "56": {
     "n": 43904,
     "nulls": 2738,
+    "wrong_null_wrong_n": 6470,
     "wrong_null_false_n": 3994,
+    "wrong_excl_null_n": 3732,
     "null_share": 0.0624,
     "wrong_null_wrong": 0.1474,
     "wrong_null_false": 0.091,
@@ -1115,7 +1123,9 @@
    "112": {
     "n": 60928,
     "nulls": 2660,
+    "wrong_null_wrong_n": 9497,
     "wrong_null_false_n": 7202,
+    "wrong_excl_null_n": 6837,
     "null_share": 0.0437,
     "wrong_null_wrong": 0.1559,
     "wrong_null_false": 0.1182,

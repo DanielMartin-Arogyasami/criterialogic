@@ -28,3 +28,13 @@ def test_committed_numbers_match_a_fresh_computation():
     assert fresh == committed
     assert fresh["per_condition"]["n_judgments"] == 132048
     assert fresh["shortcut"]["grid"]["max_abs_deviation_from_half"] == 0.0
+
+
+def test_supplement_has_every_section():
+    spec = importlib.util.spec_from_file_location("cmpb_supplement", ROOT / "scripts" / "cmpb_supplement.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    text = mod.build()
+    for n in range(1, 9):
+        assert f"\n## S{n}. " in text
+    assert "Table S3.1." in text and "Source: " in text
