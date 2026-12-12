@@ -131,26 +131,26 @@ Regression (centred depth and log2 leaves; SEs clustered by item):
 
 ### openai:gpt-6.2-sol:p3:effort-low
 
-Replicates: [0, 1]. Overall: 0.906 [0.89, 0.92].
+Replicates: [0, 1]. Overall: 0.977 [0.97, 0.98].
 
 | depth \ leaves | 14 | 28 | 56 | 112 |
 |---|---|---|---|---|
-| 2 | 0.975 [0.91, 0.99] | 0.988 [0.93, 1.00] | 0.537 [0.43, 0.64] | 0.988 [0.93, 1.00] |
-| 3 | 1.000 [0.95, 1.00] | 0.963 [0.90, 0.99] | 0.475 [0.37, 0.58] | 0.988 [0.93, 1.00] |
-| 4 | 1.000 [0.95, 1.00] | 1.000 [0.95, 1.00] | 0.550 [0.44, 0.65] | 0.912 [0.83, 0.96] |
-| 5 | 0.988 [0.93, 1.00] | 0.975 [0.91, 0.99] | 1.000 [0.95, 1.00] | 0.938 [0.86, 0.97] |
-| 6 | 0.975 [0.91, 0.99] | 0.925 [0.85, 0.96] | 1.000 [0.95, 1.00] | 0.950 [0.88, 0.98] |
+| 2 | 0.975 [0.91, 0.99] | 1.000 [0.95, 1.00] | 1.000 [0.95, 1.00] | 0.988 [0.93, 1.00] |
+| 3 | 1.000 [0.95, 1.00] | 0.963 [0.90, 0.99] | 0.963 [0.90, 0.99] | 0.988 [0.93, 1.00] |
+| 4 | 1.000 [0.95, 1.00] | 1.000 [0.95, 1.00] | 0.938 [0.86, 0.97] | 0.912 [0.83, 0.96] |
+| 5 | 1.000 [0.95, 1.00] | 0.988 [0.93, 1.00] | 1.000 [0.95, 1.00] | 0.938 [0.86, 0.97] |
+| 6 | 0.975 [0.91, 0.99] | 0.963 [0.90, 0.99] | 1.000 [0.95, 1.00] | 0.950 [0.88, 0.98] |
 
-By root operator and label: and met 0.907 [0.88, 0.93]; and not met 0.910 [0.88, 0.93]; or met 0.915 [0.88, 0.94]; or not met 0.892 [0.86, 0.92]
+By root operator and label: and met 0.978 [0.96, 0.99]; and not met 0.983 [0.96, 0.99]; or met 0.985 [0.97, 0.99]; or not met 0.963 [0.94, 0.98]
 
 Regression (centred depth and log2 leaves; SEs clustered by item):
-- depth: OR 1.443 [1.244, 1.673], p = 0.0000
-- log2 leaves: OR 0.650 [0.545, 0.776], p = 0.0000
-- depth x log2 leaves: OR 1.031 [0.902, 1.178], p = 0.6555
-- cell AND met: OR 0.969 [0.580, 1.619], p = 0.9041
-- cell OR met: OR 1.068 [0.631, 1.807], p = 0.8075
-- cell OR not met: OR 0.813 [0.488, 1.354], p = 0.4263
-- depth equivalence (TOST): 90% CI for OR per level [1.274, 1.634]; p = 0.9965; not shown equivalent.
+- depth: OR 0.891 [0.591, 1.344], p = 0.5831
+- log2 leaves: OR 0.610 [0.392, 0.951], p = 0.0290
+- depth x log2 leaves: OR 0.930 [0.640, 1.350], p = 0.7012
+- cell AND met: OR 0.772 [0.205, 2.906], p = 0.7023
+- cell OR met: OR 1.171 [0.271, 5.065], p = 0.8329
+- cell OR not met: OR 0.454 [0.136, 1.518], p = 0.1995
+- depth equivalence (TOST): 90% CI for OR per level [0.632, 1.258]; p = 0.41; not shown equivalent.
 
 ### openai_per_condition:gpt-4o-mini:p3-pc
 
@@ -213,18 +213,18 @@ Regression (centred depth and log2 leaves; SEs clustered by item):
 
 Reference model: openai:gpt-4o-mini:p3-cot.
 
-- depth: OR 1.054 [0.995, 1.117], p = 0.0757
-- log2 leaves: OR 0.703 [0.656, 0.754], p = 0.0000
-- depth x log2 leaves: OR 1.023 [0.973, 1.075], p = 0.3751
-- cell AND met: OR 0.044 [0.033, 0.059], p = 0.0000
-- cell OR met: OR 0.202 [0.150, 0.271], p = 0.0000
-- cell OR not met: OR 0.152 [0.113, 0.204], p = 0.0000
-- model openai:gpt-4o-mini:p3: OR 0.709 [0.589, 0.853], p = 0.0003
-- model openai:gpt-6-luna:p3:effort-high: OR 15.804 [11.311, 22.081], p = 0.0000
-- model openai:gpt-6-luna:p3:effort-none: OR 1.113 [0.919, 1.348], p = 0.2737
-- model openai:gpt-6.2-sol:p3:effort-low: OR 7.534 [5.830, 9.737], p = 0.0000
-- model openai_per_condition:gpt-4o-mini:p3-pc: OR 1.961 [1.606, 2.396], p = 0.0000
-- depth equivalence (TOST): p = 0.0001; equivalent within the margin.
+- depth: OR 1.016 [0.954, 1.081], p = 0.6224
+- log2 leaves: OR 0.700 [0.649, 0.756], p = 0.0000
+- depth x log2 leaves: OR 1.009 [0.955, 1.065], p = 0.7533
+- cell AND met: OR 0.032 [0.023, 0.045], p = 0.0000
+- cell OR met: OR 0.166 [0.118, 0.234], p = 0.0000
+- cell OR not met: OR 0.123 [0.088, 0.173], p = 0.0000
+- model openai:gpt-4o-mini:p3: OR 0.701 [0.579, 0.849], p = 0.0003
+- model openai:gpt-6-luna:p3:effort-high: OR 16.609 [11.786, 23.406], p = 0.0000
+- model openai:gpt-6-luna:p3:effort-none: OR 1.117 [0.917, 1.360], p = 0.2737
+- model openai:gpt-6.2-sol:p3:effort-low: OR 37.720 [23.319, 61.014], p = 0.0000
+- model openai_per_condition:gpt-4o-mini:p3-pc: OR 1.999 [1.627, 2.455], p = 0.0000
+- depth equivalence (TOST): p = 0.0; equivalent within the margin.
 
 ## flat
 
