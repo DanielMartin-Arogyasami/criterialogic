@@ -1,0 +1,5413 @@
+{
+  "task": "compositional",
+  "model": {
+    "name": "openai",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "prompt_version": "3",
+    "api_key_env": "OPENAI_API_KEY",
+    "requested_temperature": 0.0,
+    "effective_temperature": 0.0,
+    "dropped_parameters": [],
+    "replicate": 1,
+    "served_models": [
+      "gpt-4o-mini-2024-07-18"
+    ],
+    "system_fingerprints": [
+      "fp_28268b17a7",
+      "fp_2de068f8aa",
+      "fp_4a82ae720f",
+      "fp_4bcd97ebca",
+      "fp_7de3c68cb2",
+      "fp_9400314673",
+      "fp_9483e83037",
+      "fp_9724db4c07",
+      "fp_b2849ea4f4",
+      "fp_caa65510a9",
+      "fp_d6596ac0c0",
+      "fp_e61d09ff08"
+    ],
+    "usage_totals": {
+      "prompt_tokens": 248978,
+      "completion_tokens": 12111,
+      "total_tokens": 261089,
+      "reasoning_tokens": 0
+    },
+    "n_calls_logged": 240,
+    "n_cache_hits": 0
+  },
+  "n_items": 240,
+  "provenance": {
+    "sources": [
+      "ctgov"
+    ],
+    "polarities": [
+      "inclusion"
+    ],
+    "patients": "synthetic",
+    "composition": "synthetic",
+    "n_unanswerable_items": 0,
+    "atom_source": "ctgov",
+    "generator_seed": "29"
+  },
+  "metrics": {
+    "overall_accuracy": 0.5375,
+    "overall_wilson_95": [
+      0.4743,
+      0.5995
+    ],
+    "by_depth": {
+      "3": {
+        "accuracy": 0.5375,
+        "n": 240,
+        "wilson_95": [
+          0.4743,
+          0.5995
+        ]
+      }
+    },
+    "n_items_without_depth": 0
+  },
+  "failure_taxonomy": {
+    "labeller_version": "2",
+    "categories": {
+      "logical_composition": 35,
+      "negation_polarity": 62,
+      "numeric_threshold": 7,
+      "temporal": 7
+    },
+    "n_errors": 111,
+    "n_errors_scored": 111,
+    "n_errors_unanswerable": 0,
+    "unanswerable_categories_withheld": {},
+    "distinct_rationales": 110,
+    "largest_rationale_cluster": 2,
+    "unanswerable_excluded": true,
+    "prompt_version_assessed": "3",
+    "human_only_categories": [
+      "entity_conflation",
+      "fabrication",
+      "implicit_knowledge"
+    ]
+  },
+  "calibration": {
+    "ece": 0.36250000000000004,
+    "mean_confidence": 0.9,
+    "n_abstain": 0,
+    "usable_confidence_signal": false,
+    "selective_accuracy": {
+      "10%": 0.5375,
+      "20%": 0.5375,
+      "30%": 0.5375,
+      "40%": 0.5375,
+      "50%": 0.5375,
+      "60%": 0.5375,
+      "70%": 0.5375,
+      "80%": 0.5375,
+      "90%": 0.5375,
+      "100%": 0.5375,
+      "degenerate_single_bin": true
+    }
+  },
+  "per_item_predictions": [
+    {
+      "item_id": "notpair:L014:000:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for one of the OR clauses in the criterion, specifically the one involving diastolic blood pressure and osteoporosis, but the presence of a contraindication to prostacyclin pathway agents negates that clause, thus the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 685,
+          "completion_tokens": 68,
+          "total_tokens": 753,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:000:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having major bleeding within the past 3 months, therapeutic anticoagulation, and a platelet count just above the threshold, which triggers the first part of the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 689,
+          "completion_tokens": 55,
+          "total_tokens": 744,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:000:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of major bleeding within the past 3.0 months and the absence of influenza antiviral medications, which fails the first part of the AND condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 700,
+          "completion_tokens": 63,
+          "total_tokens": 763,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:001:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions within the NOT clause, specifically having pre-excitation syndrome, being 57.41 years old, having an ocular condition without risk factors for malignancy, and having haemoglobin below 8.0 g/dL, which collectively disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 584,
+          "completion_tokens": 73,
+          "total_tokens": 657,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:001:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has pre-excitation syndrome on baseline ECG, which directly violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 591,
+          "completion_tokens": 36,
+          "total_tokens": 627,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:001:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has pre-excitation syndrome on baseline ECG, which directly negates the first part of the criterion, and the other conditions do not provide sufficient negation to satisfy the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 604,
+          "completion_tokens": 53,
+          "total_tokens": 657,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:002:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has bleeding diathesis and is under psychiatric care, but is not over 70 years old and has triglycerides below the threshold, which does not satisfy the conditions for the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 578,
+          "completion_tokens": 54,
+          "total_tokens": 632,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:002:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a bleeding diathesis and is under 70 years old, with triglycerides close to the threshold, and is receiving psychiatric care, which violates the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 584,
+          "completion_tokens": 50,
+          "total_tokens": 634,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:002:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the criterion by having hypersensitivity present, which satisfies one of the conditions in the complex logical structure.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 38,
+          "total_tokens": 632,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:003:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is 0.07 years old, which does not meet the age requirement, thus failing the AND condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 581,
+          "completion_tokens": 39,
+          "total_tokens": 620,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:003:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is 0.07 years old, which is below the age threshold of 2.0 years, thus failing the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 583,
+          "completion_tokens": 43,
+          "total_tokens": 626,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:003:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the age criterion (0.07 years is not between 2.0 and 13.0 years) but does not have severe immunosuppression or major surgery within the past 4 weeks, and the platelet count is below 120.0, which does not satisfy the overall condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 80,
+          "total_tokens": 676,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:004:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the criteria for the first part of the NOT condition, specifically having hba1c > 8.0%, alpha-blockers, and a BMI below 30, which leads to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 659,
+          "completion_tokens": 61,
+          "total_tokens": 720,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:004:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the first part of the criterion, but fails the NOT condition due to having a diastolic blood pressure >= 80.0 mmHg and being under 65 years old.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 662,
+          "completion_tokens": 57,
+          "total_tokens": 719,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:004:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of significant findings such as hba1c > 8.0% and the absence of sle according to eular/acr guidelines.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 675,
+          "completion_tokens": 54,
+          "total_tokens": 729,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:005:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for significant thrombocytopenia and systolic blood pressure, but fails the exclusion criteria due to the presence of drug induced lichenoid lesion and the absence of organic diseases and stage ii-iv periodontitis.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 62,
+          "total_tokens": 694,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:005:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has significant thrombocytopenia limiting neuraxial anesthesia and a systolic blood pressure of 91.42 mmHg, which fails the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 637,
+          "completion_tokens": 51,
+          "total_tokens": 688,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:005:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has significant thrombocytopenia limiting neuraxial anesthesia, which directly negates the first part of the criterion, and the other conditions do not satisfy the remaining logical structure.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 648,
+          "completion_tokens": 52,
+          "total_tokens": 700,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:006:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet any of the conditions that would trigger the NOT clause in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 592,
+          "completion_tokens": 34,
+          "total_tokens": 626,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:006:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a body mass index of 33.55 kg/m\u00b2, which does not satisfy the condition of NOT (bmi > 35.0 kg/m2) in the second part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 59,
+          "total_tokens": 653,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:006:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a body mass index of 33.55, which does not satisfy the requirement of being between 18.5 and 29.9 kg/m\u00b2, and the age of 80.96 years does not meet the age criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 610,
+          "completion_tokens": 66,
+          "total_tokens": 676,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:007:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having a difficult airway and a systolic blood pressure greater than 180.0 mm, which leads to the criterion not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 581,
+          "completion_tokens": 47,
+          "total_tokens": 628,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:007:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a difficult airway, which is explicitly excluded by the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 583,
+          "completion_tokens": 30,
+          "total_tokens": 613,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:007:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a difficult airway (which is excluded by the criterion) and systolic blood pressure greater than 180 mm (which does not satisfy the condition).",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 47,
+          "total_tokens": 646,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:008:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the criteria for acute kidney injury and has a major psychiatric disorder, which combined with other findings leads to a failure of the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 648,
+          "completion_tokens": 45,
+          "total_tokens": 693,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:008:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a systolic blood pressure of 179.74 mm, which is greater than 180.0 mm, thus violating the first part of the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 654,
+          "completion_tokens": 50,
+          "total_tokens": 704,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:008:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement for the influenza vaccine within the past 6 weeks, as it was administered approximately 20.5 days ago, which is outside the 6-week window.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 666,
+          "completion_tokens": 54,
+          "total_tokens": 720,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:009:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for smoking and angle-closure glaucoma, and the age and hemoglobin values do not satisfy the necessary thresholds, leading to a failure of the overall NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 619,
+          "completion_tokens": 52,
+          "total_tokens": 671,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:009:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a history of smoking and angle-closure glaucoma, which disqualifies them from meeting the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 622,
+          "completion_tokens": 38,
+          "total_tokens": 660,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:009:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of smoking and angle-closure glaucoma, which are both required to be absent.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 633,
+          "completion_tokens": 42,
+          "total_tokens": 675,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:010:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions in the criterion, including weight, egfr, lung cancer requiring treatment, and others, which leads to a failure of the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 664,
+          "completion_tokens": 48,
+          "total_tokens": 712,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:010:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a violation of the criterion, specifically due to the presence of lung cancer requiring treatment and prohibited concomitant medication.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 663,
+          "completion_tokens": 45,
+          "total_tokens": 708,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:010:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has current lung cancer requiring treatment, which violates the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 685,
+          "completion_tokens": 29,
+          "total_tokens": 714,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:011:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having regular steroids currently active, which is part of the negated criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 633,
+          "completion_tokens": 36,
+          "total_tokens": 669,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:011:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having diastolic blood pressure >= 80.0 mmHg and topical corticosteroid eye drops within the past 90 days, which negates the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 635,
+          "completion_tokens": 54,
+          "total_tokens": 689,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:011:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion because the diastolic blood pressure is above 80.0 mmHg and metformin has been taken for less than 4 weeks.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 652,
+          "completion_tokens": 50,
+          "total_tokens": 702,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:012:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the negated criteria, specifically having egfr < 30.0 mL/min, significant thrombocytopenia, and the combination of ldl-c, long-acting sedative-hypnotics, and comorbid neuropathic pain, which leads to a failure of the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 82,
+          "total_tokens": 723,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:012:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an egfr of 28.45 mL/min, which does not satisfy the NOT condition for egfr < 30.0 mL/min, leading to a failure of the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 649,
+          "completion_tokens": 58,
+          "total_tokens": 707,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:012:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition because the presence of significant thrombocytopenia and the liver biopsy showing cirrhosis satisfies the nested conditions of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 657,
+          "completion_tokens": 46,
+          "total_tokens": 703,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:013:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for severe renal dysfunction and has a hemoglobin level below 100 g/L, which triggers the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 613,
+          "completion_tokens": 45,
+          "total_tokens": 658,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:013:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has hemoglobin below 100 g/L, egfr below 30 mL/min/1.73m\u00b2, and a history of seizure disorders, which satisfies the first part of the NOT condition, thus failing the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 619,
+          "completion_tokens": 64,
+          "total_tokens": 683,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:013:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has severe renal dysfunction, which directly negates the condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 32,
+          "total_tokens": 662,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:014:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has asthma but is under the age threshold of 6.0 years, and the presence of systemic corticosteroids and pegcetacoplan in an interventional study satisfies one of the conditions in the NOT clause.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 563,
+          "completion_tokens": 59,
+          "total_tokens": 622,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:014:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has asthma and is 5.82 years old, which does not meet the age requirement of >= 6.0 years, thus the condition does not hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 50,
+          "total_tokens": 617,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:014:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has asthma and is 5.82 years old, which does not satisfy the NOT condition for asthma, thus failing the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 580,
+          "completion_tokens": 43,
+          "total_tokens": 623,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:015:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the first part of the NOT clause, specifically having guillain-barr\u00e9 syndrome following influenza vaccination and other criteria, which leads to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 629,
+          "completion_tokens": 54,
+          "total_tokens": 683,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:015:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has guillain-barr\u00e9 syndrome following influenza vaccination, which triggers the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 38,
+          "total_tokens": 669,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:015:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has guillain-barr\u00e9 syndrome following influenza vaccination, which directly violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 39,
+          "total_tokens": 682,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:016:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an allergy to study medications, which is part of the condition that must be negated for the criterion to hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 627,
+          "completion_tokens": 41,
+          "total_tokens": 668,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:016:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an allergy to study medications, which combined with other findings meets the exclusion criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 34,
+          "total_tokens": 665,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:016:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a current allergy to study medications, a BMI of 26.14 which does not meet the threshold of 27.0, and has platelets below 100.0 G/L, failing the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 637,
+          "completion_tokens": 64,
+          "total_tokens": 701,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:017:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having a platelet count > 75.0, but the presence of vascular disease, investigational drug, and other factors lead to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 601,
+          "completion_tokens": 53,
+          "total_tokens": 654,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:017:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient's platelet count is above 75.0, and the conditions involving vascular disease, investigational drug, macrophage activation syndrome, and other factors do not satisfy the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 51,
+          "total_tokens": 651,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:017:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet any of the conditions in the criterion, as the platelet count is above 75.0, vascular disease is present, and the other conditions do not satisfy the logical structure.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 613,
+          "completion_tokens": 55,
+          "total_tokens": 668,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:018:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a true evaluation of the criterion, specifically having systemic steroid therapy, antiarrhythmic medication, and breast cancer, which collectively disqualify them.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 629,
+          "completion_tokens": 54,
+          "total_tokens": 683,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:018:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to disqualification, including having type 2 diabetes mellitus criteria and being on systemic steroid therapy.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 41,
+          "total_tokens": 673,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:018:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the age requirement and has a creatinine level above the threshold, which fails the overall condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 645,
+          "completion_tokens": 39,
+          "total_tokens": 684,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:019:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has short bowel syndrome and meets the conditions for acute kidney injury and other factors, which leads to a violation of the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 46,
+          "total_tokens": 642,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:019:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has evidence of active tuberculosis (current / ongoing) due to the presence of short bowel syndrome and the egfr is not greater than 30.0 %, which leads to a violation of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 57,
+          "total_tokens": 657,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:019:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has short bowel syndrome, which negates the condition in the second part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 613,
+          "completion_tokens": 35,
+          "total_tokens": 648,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:020:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has hemoglobin below the required threshold and is on glucagon-like peptide-1 receptor agonist, which fails the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 622,
+          "completion_tokens": 42,
+          "total_tokens": 664,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:020:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the first part of the criterion, but the presence of glucagon-like peptide-1 receptor agonist disqualifies them from the overall condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 624,
+          "completion_tokens": 50,
+          "total_tokens": 674,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:020:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the criterion due to the presence of irreversible pulpitis and the absence of non-small cell lung cancer, fulfilling the OR conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 644,
+          "completion_tokens": 51,
+          "total_tokens": 695,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:021:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the nested criteria, specifically having biologic therapy for IBD and H. pylori eradication therapy, which leads to a false outcome due to the NOT operator.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 54,
+          "total_tokens": 650,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:021:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having biologic therapy for IBD and H. pylori eradication therapy, which combined with the LDL level and age criteria, leads to a false outcome for the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 57,
+          "total_tokens": 656,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:021:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of biologic therapy for IBD and h. pylori eradication therapy, which fails the first part of the condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 611,
+          "completion_tokens": 51,
+          "total_tokens": 662,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:022:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has high-risk psd present, which satisfies one of the conditions in the NOT clause, thus the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 611,
+          "completion_tokens": 43,
+          "total_tokens": 654,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:022:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has high-risk psd present, which combined with other findings leads to a violation of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 621,
+          "completion_tokens": 37,
+          "total_tokens": 658,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:022:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has high-risk psd, but the presence of prohibited concomitant medication (not currently active) and hemoglobin <= 80.0 g/L does not satisfy the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 52,
+          "total_tokens": 683,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:023:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the first part of the criterion regarding platelet count, pneumonia, ldl-c, and the presence of vascular disease, which leads to the overall condition not holding due to the NOT operator.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 607,
+          "completion_tokens": 58,
+          "total_tokens": 665,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:023:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the first part of the NOT clause, which leads to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 610,
+          "completion_tokens": 38,
+          "total_tokens": 648,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:023:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of pneumonia and vascular disease, and the recent use of systemic corticosteroids.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 624,
+          "completion_tokens": 41,
+          "total_tokens": 665,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:024:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the conditions specified in the criterion due to the absence of HIV infection and the creatinine level being above 10.0 ml/min, thus satisfying the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 610,
+          "completion_tokens": 53,
+          "total_tokens": 663,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:024:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a creatinine level above 10.0 ml/min, but the presence of a body mass index between 30.0 and 50.0 kg/m\u00b2 and an ejection fraction of 35.35% does not satisfy the criterion, leading to a false outcome.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 614,
+          "completion_tokens": 74,
+          "total_tokens": 688,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:024:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having a body mass index between 30.0 and 50.0 kg/m\u00b2, an ejection fraction not less than 35.0%, and does not have a weight-loss device, satisfying one of the OR conditions in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 624,
+          "completion_tokens": 71,
+          "total_tokens": 695,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:025:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions that lead to the negation of the criterion due to the presence of multiple findings that satisfy the nested OR conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 585,
+          "completion_tokens": 43,
+          "total_tokens": 628,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:025:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion because the condition involving 'icosapent ethyl' does not hold as it was taken more than 12 months ago.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 587,
+          "completion_tokens": 47,
+          "total_tokens": 634,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:025:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement for mental illnesses, which is necessary for the first part of the OR condition, and the second part of the OR condition fails due to the presence of colorectal cancer and pneumonia.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 601,
+          "completion_tokens": 57,
+          "total_tokens": 658,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:026:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet any of the conditions that would trigger the NOT clause, as all relevant findings are either absent or do not satisfy the thresholds.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 45,
+          "total_tokens": 677,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:026:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has hepatic impairment and diabetic ketoacidosis, which disqualifies them from meeting the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 638,
+          "completion_tokens": 36,
+          "total_tokens": 674,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:026:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions of the criterion as they do not have adrenal insufficiency or acute severe ulcerative colitis, and they satisfy the alternative conditions regarding LDL, BMI, anticoagulants, and other factors.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 648,
+          "completion_tokens": 58,
+          "total_tokens": 706,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:027:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for exclusion due to having a diastolic blood pressure greater than 110.0 mmHg and chronic diabetes-related complications, along with being under the age of 21.0 years.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 591,
+          "completion_tokens": 58,
+          "total_tokens": 649,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:027:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a diastolic blood pressure greater than 110.0 mmHg and meets the conditions of chronic diabetes-related complications and liver disease, while also being under 21 years old, which violates the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 600,
+          "completion_tokens": 59,
+          "total_tokens": 659,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:027:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient's diastolic blood pressure exceeds 110.0 mmHg, and they do not meet the age requirement of 21.0 years, thus failing the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 611,
+          "completion_tokens": 50,
+          "total_tokens": 661,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:028:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the criteria for type 2 diabetes and systemic estrogen within the past 3 months, has an ldl-c value below 12.0 mmol/L, and does not meet any of the conditions in the complex OR statement, thus the NOT condition does not hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 588,
+          "completion_tokens": 71,
+          "total_tokens": 659,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:028:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has type 2 diabetes present, systemic estrogen within the past 3 months, and ldl-c value below the threshold, which leads to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 595,
+          "completion_tokens": 51,
+          "total_tokens": 646,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:028:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has type 2 diabetes present, which negates the first part of the OR condition, and the other conditions do not satisfy the remaining parts of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 603,
+          "completion_tokens": 49,
+          "total_tokens": 652,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:029:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions in the criterion, including having adrenal insufficiency, atherosclerotic cardiovascular disease, being over the age limit, having low hemoglobin, and current steroid use, which collectively disqualify them.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 60,
+          "total_tokens": 690,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:029:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has adrenal insufficiency, short bowel syndrome, and atherosclerotic cardiovascular disease, which fails the NOT condition in the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 633,
+          "completion_tokens": 47,
+          "total_tokens": 680,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:029:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has adrenal insufficiency and atherosclerotic cardiovascular disease, which disqualifies the first part of the OR condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 41,
+          "total_tokens": 684,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:030:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an egfr of 29.06 ml.min-1.1.73m-, which is less than 30.0, thus satisfying the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 54,
+          "total_tokens": 696,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:030:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an egfr of 29.06 ml.min-1.1.73m- (which is less than 30.0), but the systolic blood pressure is 111.68 mmHg (which does not meet the NOT condition), thus failing the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 645,
+          "completion_tokens": 74,
+          "total_tokens": 719,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:030:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an egfr of 29.06 ml.min-1.1.73m-, but the systolic blood pressure is above the threshold of 110.0 mmHg, which violates the AND condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 657,
+          "completion_tokens": 60,
+          "total_tokens": 717,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:031:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a hemoglobin level of 91.25 g/L, which meets the criterion for hemoglobin >= 90.0 g/L, thus the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 639,
+          "completion_tokens": 53,
+          "total_tokens": 692,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:031:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the age requirement of being between 18.0 and 40.0 years, which invalidates the condition regarding pre-eclampsia and psychotropic medications.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 53,
+          "total_tokens": 696,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:031:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a contraindication to sildenafil dose escalation due to the presence of psychotropic medications and pre-eclampsia, which does not satisfy the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 654,
+          "completion_tokens": 47,
+          "total_tokens": 701,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:032:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has had laryngeal surgery, which directly negates the condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 606,
+          "completion_tokens": 35,
+          "total_tokens": 641,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:032:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has laryngeal surgery present, but does not meet the BMI, investigational drugs, age, and pre-excitation syndrome criteria, leading to a failure in the overall condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 54,
+          "total_tokens": 663,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:032:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the criterion due to the presence of laryngeal surgery, current investigational drugs, and the absence of pre-excitation syndrome, while also not having cirrhosis ascites sbp.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 621,
+          "completion_tokens": 58,
+          "total_tokens": 679,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:033:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has newly diagnosed diffuse large b-cell lymphoma, which negates the condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 577,
+          "completion_tokens": 35,
+          "total_tokens": 612,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:033:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has oral contraceptives and thrombophilia, which combined with the presence of newly diagnosed diffuse large b-cell lymphoma, pheochromocytoma, and colorectal cancer, leads to a violation of the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 581,
+          "completion_tokens": 63,
+          "total_tokens": 644,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:033:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has newly diagnosed diffuse large b-cell lymphoma but also has pheochromocytoma, colorectal cancer, and crisugabalin capsules, which disqualifies them from that part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 593,
+          "completion_tokens": 56,
+          "total_tokens": 649,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:034:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having an allergy to study medications and evidence of active tuberculosis, which triggers the first part of the NOT condition, thus failing the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 657,
+          "completion_tokens": 49,
+          "total_tokens": 706,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:034:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an allergy to study medications and evidence of active tuberculosis, which violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 660,
+          "completion_tokens": 38,
+          "total_tokens": 698,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:034:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an allergy to study medications, which does not satisfy the NOT condition, and also has evidence of active tuberculosis, which fails the second NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 669,
+          "completion_tokens": 47,
+          "total_tokens": 716,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:035:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for intravenous thrombolysis alone with diastolic blood pressure < 110 mmHg and ejection fraction < 50%, and has a history of pre-eclampsia absent, thus the NOT condition fails.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 632,
+          "completion_tokens": 63,
+          "total_tokens": 695,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:035:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the pre-eclampsia requirement, which is necessary for the criterion to hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 634,
+          "completion_tokens": 37,
+          "total_tokens": 671,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:035:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the pre-eclampsia criterion, which is required for the condition to hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 37,
+          "total_tokens": 684,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:036:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for multiple endocrine neoplasia syndrome type 2 and has not met the criteria for the other conditions due to the absence of current icosapent ethyl use.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 665,
+          "completion_tokens": 54,
+          "total_tokens": 719,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:036:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having a creatinine level below 30.0 ml/min and an ocular malignancy, which collectively invalidate the eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 669,
+          "completion_tokens": 47,
+          "total_tokens": 716,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:036:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of multiple factors that disqualify them, including the presence of ocular malignancy, autoimmune disease requiring systemic immunosuppressive treatment, and being over the age threshold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 679,
+          "completion_tokens": 60,
+          "total_tokens": 739,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:037:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is under 35 years old, which does not satisfy the age requirement in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 670,
+          "completion_tokens": 35,
+          "total_tokens": 705,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:037:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the conditions for the first part of the criterion due to age and diastolic blood pressure, but fails the overall condition due to the presence of subarachnoid hemorrhage.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 674,
+          "completion_tokens": 54,
+          "total_tokens": 728,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:037:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the age criterion and has multiple exclusions that prevent the overall condition from holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 689,
+          "completion_tokens": 35,
+          "total_tokens": 724,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:038:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has extensive colorectal resection absent, malignant tumors present, and meets other conditions that lead to the criterion being false.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 636,
+          "completion_tokens": 40,
+          "total_tokens": 676,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:038:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has extensive colorectal resection absent, malignant tumors present, and meets other conditions that lead to a violation of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 41,
+          "total_tokens": 682,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:038:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has malignant tumors and extensive colorectal resection is absent, but the presence of prohibited concomitant medication and the elevated creatinine level disqualify them from meeting the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 51,
+          "total_tokens": 698,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:039:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has received systemic corticosteroids within the past 1.0 months and has an egfr of 18.92 ml/min/1.73, which satisfies the first part of the NOT condition, thus the overall condition does not hold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 626,
+          "completion_tokens": 65,
+          "total_tokens": 691,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:039:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having systemic corticosteroids within the past 1.0 months and an egfr < 20.0 ml/min/1.73, which fails the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 55,
+          "total_tokens": 686,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L014:039:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is currently on systemic corticosteroids, which violates the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 33,
+          "total_tokens": 674,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:000:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to a violation of the NOT clause in the criterion, particularly due to the presence of severe psychiatric disorders and other significant health issues.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1400,
+          "completion_tokens": 48,
+          "total_tokens": 1448,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:000:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has severe psychiatric disorders within the past 2 years, which violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1404,
+          "completion_tokens": 45,
+          "total_tokens": 1449,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:000:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has type 2 diabetes, which is explicitly excluded by the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1463,
+          "completion_tokens": 39,
+          "total_tokens": 1502,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:001:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that are part of the NOT clause, specifically having a strong p-glycoprotein inhibitor and an ejection fraction < 35.0%, which leads to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1374,
+          "completion_tokens": 59,
+          "total_tokens": 1433,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:001:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having both a strong p-glycoprotein inhibitor and an ejection fraction < 35.0%, which is part of the disallowed criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1379,
+          "completion_tokens": 52,
+          "total_tokens": 1431,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:001:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of a strong p-glycoprotein inhibitor and an ejection fraction below 35%, which fails the first condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1432,
+          "completion_tokens": 59,
+          "total_tokens": 1491,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:002:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has atherosclerotic cardiovascular disease, an ejection fraction of 50.74%, and is currently on systemic immunosuppressive agents, which does not satisfy the NOT condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1418,
+          "completion_tokens": 57,
+          "total_tokens": 1475,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:002:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has atherosclerotic cardiovascular disease and an ejection fraction of 50.74%, which does not meet the exclusion criteria, but the presence of multiple other conditions leads to a failure to satisfy the overall eligibility criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1425,
+          "completion_tokens": 69,
+          "total_tokens": 1494,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:002:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a body mass index of 38.76, which does not meet the requirement of being greater than 40.0 kg/m\u00b2, and other conditions in the criterion are not satisfied either.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1480,
+          "completion_tokens": 65,
+          "total_tokens": 1545,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:003:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a violation of the NOT clause in the criterion, particularly due to the presence of diabetes, major bleeding, and other factors.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1391,
+          "completion_tokens": 48,
+          "total_tokens": 1439,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:003:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has multiple findings that trigger the NOT conditions in the criterion, particularly the presence of major bleeding within the past 3 months and the combination of other findings that lead to disqualification.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 1398,
+          "completion_tokens": 53,
+          "total_tokens": 1451,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:003:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has central nervous system depressants present within the past 3 months, which violates the criterion's requirement for NOT having them.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1452,
+          "completion_tokens": 50,
+          "total_tokens": 1502,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:004:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having osteoporosis established by the treating rheumatologist absent, but the presence of multiple other findings leads to the overall condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1370,
+          "completion_tokens": 47,
+          "total_tokens": 1417,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:004:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has osteoporosis established by the treating rheumatologist absent, but hemoglobin is <= 80.0 g/L, which fails the NOT condition in the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1377,
+          "completion_tokens": 53,
+          "total_tokens": 1430,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:004:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has osteoporosis established by the treating rheumatologist absent, but fails the condition due to the presence of both an aromatase inhibitor and venous thromboembolism, which does not satisfy the OR conditions in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1443,
+          "completion_tokens": 70,
+          "total_tokens": 1513,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:005:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria including having stage ii-iv periodontitis, a BMI of 27.47, thrombophilia, and other conditions that collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1481,
+          "completion_tokens": 55,
+          "total_tokens": 1536,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:005:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has stage ii-iv periodontitis and a BMI of 27.47, which does not satisfy the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 1492,
+          "completion_tokens": 45,
+          "total_tokens": 1537,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:005:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has stage ii-iv periodontitis and a BMI of 27.47, which does not satisfy the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1540,
+          "completion_tokens": 45,
+          "total_tokens": 1585,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:006:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to disqualification, including current use of rilpivirine-containing products and having a platelet count below 100.0.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1496,
+          "completion_tokens": 47,
+          "total_tokens": 1543,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:006:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to a violation of the NOT clause in the criterion, particularly due to the presence of hepatic impairment, ejection fraction >= 50.0%, and the presence of at least one antiseizure medication.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 1504,
+          "completion_tokens": 63,
+          "total_tokens": 1567,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:006:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement of NOT having at least 1 antiseizure medication, as this finding is present.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1569,
+          "completion_tokens": 48,
+          "total_tokens": 1617,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:007:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has breast cancer, which is present at any time in history, thus failing the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1503,
+          "completion_tokens": 39,
+          "total_tokens": 1542,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:007:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having breast cancer, a platelet count <= 75.0, and being under 18 years of age, which disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1511,
+          "completion_tokens": 53,
+          "total_tokens": 1564,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:007:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has breast cancer, which violates the first condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1554,
+          "completion_tokens": 30,
+          "total_tokens": 1584,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:008:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has severe depression (due to the presence of ICU delirium) and diastolic blood pressure > 110.0 mmHg, which violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1437,
+          "completion_tokens": 53,
+          "total_tokens": 1490,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:008:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has severe depression (due to the presence of diastolic blood pressure > 110.0 mmHg and platelet count < 75.0), which violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1445,
+          "completion_tokens": 56,
+          "total_tokens": 1501,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:008:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has severe depression (as indicated by the presence of hypersensitivity and other findings), which violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1497,
+          "completion_tokens": 50,
+          "total_tokens": 1547,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:009:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has both 'hiv infection' and 'another active malignancy' which triggers the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1437,
+          "completion_tokens": 40,
+          "total_tokens": 1477,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:009:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has both 'hiv infection' and 'another active malignancy' which disqualifies them based on the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_b2849ea4f4",
+        "usage": {
+          "prompt_tokens": 1446,
+          "completion_tokens": 49,
+          "total_tokens": 1495,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:009:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a current HIV infection and another active malignancy, which disqualifies them from meeting the eligibility criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1503,
+          "completion_tokens": 39,
+          "total_tokens": 1542,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:010:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that fall under the NOT clause of the criterion, specifically having pheochromocytoma, secondary hypertension requiring disease-specific therapy, and other relevant findings.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1377,
+          "completion_tokens": 50,
+          "total_tokens": 1427,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:010:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several exclusion criteria, including having pheochromocytoma and secondary hypertension requiring disease-specific therapy, which disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1384,
+          "completion_tokens": 45,
+          "total_tokens": 1429,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:010:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has pheochromocytoma, which does not satisfy the NOT condition in the criterion, leading to a failure to meet the overall eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1446,
+          "completion_tokens": 45,
+          "total_tokens": 1491,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:011:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that fall under the NOT clause of the criterion, specifically having both hypersensitivity to bleomycin and leprosy, which disqualifies them.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1396,
+          "completion_tokens": 50,
+          "total_tokens": 1446,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:011:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has multiple findings that violate the complex conditions outlined in the criterion, including the presence of hepatic impairment and other disqualifying factors.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1402,
+          "completion_tokens": 43,
+          "total_tokens": 1445,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:011:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a creatinine level of 175.65 \u03bcmol/L, which does not meet the required threshold of > 177.0 \u03bcmol/L, thus failing the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1458,
+          "completion_tokens": 61,
+          "total_tokens": 1519,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:012:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a violation of the NOT condition in the criterion, particularly due to the presence of hypersensitivity to amide-type local anesthetics and fluocinolone acetonide in the study eye, along with other findings.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1336,
+          "completion_tokens": 74,
+          "total_tokens": 1410,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:012:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has hypersensitivity to amide-type local anesthetics, which disqualifies them from meeting the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1346,
+          "completion_tokens": 38,
+          "total_tokens": 1384,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:012:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has hypersensitivity to amide-type local anesthetics and fluocinolone acetonide in the study eye, which does not satisfy the criterion's conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1409,
+          "completion_tokens": 57,
+          "total_tokens": 1466,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:013:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having current psychotropic medications and does not meet the exclusion criteria due to the presence of sedative medication use being absent, but the presence of anticoagulant therapy and other factors leads to a complex evaluation that ultimately does not satisfy the entire NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9483e83037",
+        "usage": {
+          "prompt_tokens": 1450,
+          "completion_tokens": 71,
+          "total_tokens": 1521,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:013:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is currently taking psychotropic medications, which does not satisfy the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1460,
+          "completion_tokens": 35,
+          "total_tokens": 1495,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:013:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is currently taking psychotropic medications, which negates the first part of the OR condition, and the other conditions do not satisfy the complex nested criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1524,
+          "completion_tokens": 47,
+          "total_tokens": 1571,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:014:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an ocular condition and a hemoglobin level below 90.0 g/L, which fails the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1317,
+          "completion_tokens": 43,
+          "total_tokens": 1360,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:014:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has an ocular condition and a hemoglobin level below 90.0 g/L, which fails the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1319,
+          "completion_tokens": 51,
+          "total_tokens": 1370,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:014:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the hemoglobin threshold of >= 90.0 g/L, as their hemoglobin is 87.71 g/L.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1371,
+          "completion_tokens": 53,
+          "total_tokens": 1424,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:015:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a hemoglobin level of 78.44 g/L, which does not meet the criterion's requirement of hemoglobin being greater than 80.0 g/L, thus failing the eligibility condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1459,
+          "completion_tokens": 57,
+          "total_tokens": 1516,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:015:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a hemoglobin level of 78.44 g/L, which does not meet the criterion's requirement of hemoglobin being greater than 80.0 g/L, thus failing the eligibility condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1470,
+          "completion_tokens": 57,
+          "total_tokens": 1527,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:015:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has diabetic kidney disease stage 5, which directly violates the criterion's condition that states NOT (diabetic kidney disease stage 5).",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1519,
+          "completion_tokens": 53,
+          "total_tokens": 1572,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:016:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has human immunodeficiency virus present, which directly violates the NOT condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1414,
+          "completion_tokens": 35,
+          "total_tokens": 1449,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:016:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has human immunodeficiency virus present, which combined with the absence of severe immunosuppression does not satisfy the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1423,
+          "completion_tokens": 46,
+          "total_tokens": 1469,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:016:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has a history of human immunodeficiency virus, which does not satisfy the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1479,
+          "completion_tokens": 46,
+          "total_tokens": 1525,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:017:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to a violation of the NOT clause in the criterion, specifically due to the presence of chronic diabetes-related complications and hepatic impairment.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1423,
+          "completion_tokens": 47,
+          "total_tokens": 1470,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:017:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a false outcome, including having a diastolic blood pressure of 108.68 mmHg and being on analgesics, which satisfies one of the disqualifying conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 58,
+          "total_tokens": 1494,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:017:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement for 'NOT (diastolic blood pressure >= 110.0 mmHg)' as their diastolic blood pressure is 108.68 mmHg, which is close but still does not satisfy the condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1496,
+          "completion_tokens": 73,
+          "total_tokens": 1569,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:018:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to disqualification, including having a hemoglobin level below 80.0 g/L and being on investigational drugs.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1458,
+          "completion_tokens": 46,
+          "total_tokens": 1504,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:018:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having a hemoglobin level below 80 g/L and being on NSAIDs affecting platelet function, which disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1467,
+          "completion_tokens": 50,
+          "total_tokens": 1517,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:018:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement of having hemoglobin >= 80.0 g/L, as their hemoglobin is 78.3 g/L, and they are currently on systemic corticosteroids, which affects the eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1516,
+          "completion_tokens": 68,
+          "total_tokens": 1584,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:019:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions in the criterion, but the presence of 'creatinine < 10.0 ml/min' is not satisfied as the creatinine level is 10.65 ml/min.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1354,
+          "completion_tokens": 56,
+          "total_tokens": 1410,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:019:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets several exclusion criteria, including current steroid use, presence of osteoporosis, and a platelet count below the threshold, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1365,
+          "completion_tokens": 48,
+          "total_tokens": 1413,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:019:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of osteoporosis established by the treating rheumatologist and current steroid use, which disqualifies them from multiple conditions in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1423,
+          "completion_tokens": 52,
+          "total_tokens": 1475,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:020:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has liver disease, which directly violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1392,
+          "completion_tokens": 31,
+          "total_tokens": 1423,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:020:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several exclusion criteria, including having a hemoglobin level below 80.0 g/L and a history of suicide attempts, which disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1395,
+          "completion_tokens": 50,
+          "total_tokens": 1445,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:020:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the hemoglobin requirement and has a history of suicide attempts, which disqualifies them from the eligibility criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1454,
+          "completion_tokens": 42,
+          "total_tokens": 1496,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:021:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having venous thromboembolism, antiarrhythmic medication, and hypersensitivity to bleomycin, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1481,
+          "completion_tokens": 55,
+          "total_tokens": 1536,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:021:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria including having venous thromboembolism, antiarrhythmic medication, hypersensitivity to bleomycin, and another active malignancy, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1486,
+          "completion_tokens": 59,
+          "total_tokens": 1545,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:021:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a history of venous thromboembolism, which does not satisfy the NOT condition in the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1538,
+          "completion_tokens": 51,
+          "total_tokens": 1589,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:022:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has gastrointestinal ulcerative disease and prostate cancer, which disqualifies them from the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1432,
+          "completion_tokens": 35,
+          "total_tokens": 1467,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:022:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has gastrointestinal ulcerative disease and prostate cancer, which triggers the NOT condition in the criterion, leading to a false outcome.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1436,
+          "completion_tokens": 41,
+          "total_tokens": 1477,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:022:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has gastrointestinal ulcerative disease and prostate cancer, which does not satisfy the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1495,
+          "completion_tokens": 37,
+          "total_tokens": 1532,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:023:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having newly diagnosed diffuse large b-cell lymphoma, which is explicitly excluded by the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1468,
+          "completion_tokens": 42,
+          "total_tokens": 1510,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:023:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has newly diagnosed diffuse large b-cell lymphoma, which directly contradicts the criterion's conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1475,
+          "completion_tokens": 35,
+          "total_tokens": 1510,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:023:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the weight requirement of greater than 5.0% as their weight change is only 2.78%.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1524,
+          "completion_tokens": 51,
+          "total_tokens": 1575,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:024:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several exclusion criteria, including having significant thrombocytopenia and a history of liver disease, which disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1479,
+          "completion_tokens": 44,
+          "total_tokens": 1523,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:024:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has significant findings such as acute severe ulcerative colitis and ongoing fulminant colitis, which violate the criterion's conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1488,
+          "completion_tokens": 43,
+          "total_tokens": 1531,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:024:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the BMI requirement of >= 35.0 kg/m\u00b2, as their BMI is 34.32 kg/m\u00b2.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1539,
+          "completion_tokens": 45,
+          "total_tokens": 1584,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:025:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a major psychiatric disorder, which disqualifies them from meeting the criterion's conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1506,
+          "completion_tokens": 43,
+          "total_tokens": 1549,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:025:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has multiple findings that do not meet the specified conditions in the criterion, particularly the presence of major psychiatric disorder and non-small cell lung cancer, which disqualifies them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1508,
+          "completion_tokens": 61,
+          "total_tokens": 1569,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:025:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet any of the complex conditions outlined in the criterion, particularly failing to satisfy the necessary thresholds and exclusions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1565,
+          "completion_tokens": 48,
+          "total_tokens": 1613,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:026:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that fall under the OR clauses of the criterion, specifically related to the presence of significant thrombocytopenia and other factors, which disqualifies them.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1391,
+          "completion_tokens": 51,
+          "total_tokens": 1442,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:026:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the exclusion criteria due to the presence of long-acting sedative-hypnotics within the past 3 months and significant findings related to tuberculosis and angle-closure glaucoma.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1396,
+          "completion_tokens": 53,
+          "total_tokens": 1449,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:026:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has significant findings such as current broad-spectrum antibiotics, active tuberculosis, and angle-closure glaucoma, which do not satisfy the criterion's conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1455,
+          "completion_tokens": 53,
+          "total_tokens": 1508,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:027:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to a violation of the NOT clause in the criterion, particularly due to the presence of heart failure being absent, but the presence of high-risk psd and hepatic impairment, which together with other findings, fulfill the conditions of the nested OR statements.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1414,
+          "completion_tokens": 71,
+          "total_tokens": 1485,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:027:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has both lumateperone and hepatic impairment present, which violates the first NOT condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1421,
+          "completion_tokens": 46,
+          "total_tokens": 1467,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:027:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has lumateperone present, which violates the NOT condition in the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1474,
+          "completion_tokens": 45,
+          "total_tokens": 1519,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:028:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having a contraindication to sildenafil dose escalation, renal impairment, and hypersensitivity to amide-type local anesthetics, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1449,
+          "completion_tokens": 55,
+          "total_tokens": 1504,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:028:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria including contraindications to sildenafil dose escalation, renal impairment, and hypersensitivity to amide-type local anesthetics, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1458,
+          "completion_tokens": 52,
+          "total_tokens": 1510,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:028:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has multiple findings that do not satisfy the complex eligibility criterion, including contraindications and conditions that are present or not met.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1517,
+          "completion_tokens": 41,
+          "total_tokens": 1558,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:029:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a diastolic blood pressure of 100.64 mmHg, which triggers the complex conditions that do not satisfy the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1439,
+          "completion_tokens": 44,
+          "total_tokens": 1483,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:029:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a diastolic blood pressure of 100.64 mmHg, which does not satisfy the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 43,
+          "total_tokens": 1496,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:029:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient's diastolic blood pressure is above 100 mmHg, which fails the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1509,
+          "completion_tokens": 46,
+          "total_tokens": 1555,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:030:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to a true statement in the nested logic, specifically due to the presence of drug-induced psoriasis (current / ongoing) and other findings that do not satisfy the NOT condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1391,
+          "completion_tokens": 56,
+          "total_tokens": 1447,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:030:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having drug-induced psoriasis currently active, optic nerve pathology, and contraindications that collectively lead to the condition not holding.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1400,
+          "completion_tokens": 46,
+          "total_tokens": 1446,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:030:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has drug-induced psoriasis currently ongoing, which negates the first part of the OR condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1454,
+          "completion_tokens": 38,
+          "total_tokens": 1492,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:031:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that fall under the NOT clause, specifically the combination of systemic corticosteroids within the past 4 weeks, heart failure, and acute kidney injury, which collectively disqualifies them.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1503,
+          "completion_tokens": 56,
+          "total_tokens": 1559,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:031:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having systemic corticosteroids within the past 4 weeks, chronic liver disease, heart failure, and current fulminant colitis, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1509,
+          "completion_tokens": 58,
+          "total_tokens": 1567,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:031:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient is currently on systemic corticosteroids, which violates the criterion's requirement of not having them within the past 4 weeks.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1559,
+          "completion_tokens": 49,
+          "total_tokens": 1608,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:032:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has fluocinolone acetonide present in the study eye, which directly violates the NOT condition in the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1461,
+          "completion_tokens": 41,
+          "total_tokens": 1502,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:032:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has severe psychiatric disorders within the past 2.0 years and is on anticoagulant therapy, which does not meet the eligibility criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1464,
+          "completion_tokens": 45,
+          "total_tokens": 1509,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:032:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient is on anticoagulant therapy, which violates the first part of the criterion, and other conditions do not satisfy the complex logical structure.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1523,
+          "completion_tokens": 52,
+          "total_tokens": 1575,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:033:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a true evaluation of the criterion, specifically the presence of major psychiatric disorder, diabetic ketoacidosis, and other findings that fulfill the nested conditions.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4a82ae720f",
+        "usage": {
+          "prompt_tokens": 1433,
+          "completion_tokens": 52,
+          "total_tokens": 1485,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:033:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple exclusion criteria, including having a platelet count above 100.0, a major psychiatric disorder, and diabetic ketoacidosis, which collectively disqualify them from eligibility.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1439,
+          "completion_tokens": 53,
+          "total_tokens": 1492,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:033:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a platelet count of 100.33, which does not satisfy the criterion of NOT (platelet count > 100.0), and also has a current prohibited concomitant medication, which violates the eligibility criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1492,
+          "completion_tokens": 69,
+          "total_tokens": 1561,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:034:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having af requiring oral anticoagulation therapy and dialysis, which triggers the exclusion criteria in the complex logical structure.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1441,
+          "completion_tokens": 43,
+          "total_tokens": 1484,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:034:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having atrial fibrillation requiring oral anticoagulation therapy and has significant findings that disqualify them based on the nested criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1449,
+          "completion_tokens": 47,
+          "total_tokens": 1496,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:034:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient has 'af requiring oral anticoagulation therapy' present, which violates the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_7de3c68cb2",
+        "usage": {
+          "prompt_tokens": 1506,
+          "completion_tokens": 46,
+          "total_tokens": 1552,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:035:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that fall under the NOT clause of the criterion, specifically due to the presence of mental illnesses and lumateperone, which leads to a violation of the eligibility criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1371,
+          "completion_tokens": 54,
+          "total_tokens": 1425,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:035:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient meets multiple conditions that lead to a violation of the NOT criteria, particularly due to the presence of severe depression and the platelet count being below the threshold.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1381,
+          "completion_tokens": 55,
+          "total_tokens": 1436,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:035:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has a BMI of 33.47, which does not satisfy the NOT (bmi > 35.0 kg/m\u00b2) condition.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1432,
+          "completion_tokens": 54,
+          "total_tokens": 1486,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:036:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having a strong p-glycoprotein inhibitor and hemoglobin <= 80.0 g/L, which is part of the NOT clause, thus failing the overall criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1468,
+          "completion_tokens": 64,
+          "total_tokens": 1532,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:036:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having a strong p-glycoprotein inhibitor and hemoglobin <= 80.0 g/L, which is part of the disallowed criteria.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_4bcd97ebca",
+        "usage": {
+          "prompt_tokens": 1472,
+          "completion_tokens": 59,
+          "total_tokens": 1531,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:036:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of a strong p-glycoprotein inhibitor and a hemoglobin level of 78.1 g/L, which fails the first condition of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1530,
+          "completion_tokens": 66,
+          "total_tokens": 1596,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:037:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the criterion due to the presence of multiple disqualifying factors, including the use of oral hypoglycemic drugs within the past 90 days and a diastolic blood pressure of 98.22 mmHg.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_d6596ac0c0",
+        "usage": {
+          "prompt_tokens": 1387,
+          "completion_tokens": 71,
+          "total_tokens": 1458,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:037:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the weight requirement (weight < 20.0 pounds) and has multiple findings that violate the nested conditions of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_caa65510a9",
+        "usage": {
+          "prompt_tokens": 1394,
+          "completion_tokens": 53,
+          "total_tokens": 1447,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:037:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the weight requirement of >= 20.0 pounds, which is necessary for the first part of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1453,
+          "completion_tokens": 50,
+          "total_tokens": 1503,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:038:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets several conditions that lead to a false outcome based on the complex logical structure of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9400314673",
+        "usage": {
+          "prompt_tokens": 1367,
+          "completion_tokens": 36,
+          "total_tokens": 1403,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:038:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient meets the condition of having systemic corticosteroids within the past 1.0 months, liver cirrhosis absent, and has a diastolic blood pressure > 110.0 mmHg, which leads to a failure of the criterion.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_9724db4c07",
+        "usage": {
+          "prompt_tokens": 1376,
+          "completion_tokens": 74,
+          "total_tokens": 1450,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:038:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": false,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement for 'NOT (major bleeding (within the past 3.0 months))' as major bleeding occurred approximately 61 days ago.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1431,
+          "completion_tokens": 57,
+          "total_tokens": 1488,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:039:whole",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has systemic estrogen present within the past 3 months and an ejection fraction of 41.65%, which satisfies the first part of the criterion, leading to a false outcome.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_e61d09ff08",
+        "usage": {
+          "prompt_tokens": 1444,
+          "completion_tokens": 53,
+          "total_tokens": 1497,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:039:one_level",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient has systemic estrogen present but it was last administered over 3 months ago, and the presence of colorectal cancer is required but is absent.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_2de068f8aa",
+        "usage": {
+          "prompt_tokens": 1459,
+          "completion_tokens": 44,
+          "total_tokens": 1503,
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "item_id": "notpair:L056:039:to_atoms",
+      "depth": 3,
+      "group": null,
+      "gold": "not_met",
+      "predicted": "not_met",
+      "confidence": 0.9,
+      "abstain": false,
+      "correct": true,
+      "unanswerable": false,
+      "rationale": "The patient does not meet the requirement of not having systemic corticosteroids within the past 4 weeks, as they were present ~17.8 days ago.",
+      "call": {
+        "served_model": "gpt-4o-mini-2024-07-18",
+        "system_fingerprint": "fp_28268b17a7",
+        "usage": {
+          "prompt_tokens": 1506,
+          "completion_tokens": 54,
+          "total_tokens": 1560,
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "versions": {
+    "schema": "0.1.0",
+    "failure_labeller": "2",
+    "prompt_renderer": "3"
+  },
+  "repro": {
+    "seed": 29,
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "timestamp_utc": "2026-12-05T20:48:39+00:00"
+  },
+  "v3": {
+    "design": "not_pairs",
+    "replicate": 1,
+    "items_file": "data/processed/v3/not_pairs.json",
+    "generator": "balanced_v3",
+    "generator_version": "1",
+    "atom_set_sha256": "fbc512c2500a39af0907dce87df173d6f793f13219fbe1ba78cb19dabf8dd4a6"
+  }
+}
